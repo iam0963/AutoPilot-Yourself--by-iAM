@@ -1,0 +1,2511 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AutoPilot Yourself - YOU are the 🔑 &bull; Focus Creates Magic</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts Inter & Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Plus+Jakarta+Sans:wght@700;800&display=swap" rel="stylesheet">
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <!-- Canvas Confetti -->
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            display: ['"Plus Jakarta Sans"', 'Inter', 'sans-serif'],
+          },
+          colors: {
+            navy: {
+              950: '#070d1e', // Ultra deep midnight navy
+              900: '#0b132b', // Deep navy primary background
+              850: '#111c3d', // Card navy background
+              800: '#1c2541', // Card surface border / elevated
+              700: '#2b3964', // Interactive navy borders
+              600: '#3a4c7e',
+            },
+            cyan: {
+              350: '#5ce1e6',
+              450: '#00d2d3',
+              500: '#06b6d4',
+              600: '#0891b2',
+            },
+            amber: {
+              400: '#fbbf24',
+              500: '#f59e0b',
+            },
+            whatsapp: {
+              base: '#25D366',
+              dark: '#128C7E',
+            }
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: #0b132b; }
+    ::-webkit-scrollbar-thumb { background: #2b3964; border-radius: 9999px; }
+    .badge-glow { box-shadow: 0 0 18px rgba(6, 182, 212, 0.45); }
+    .trophy-gold { filter: drop-shadow(0 0 12px rgba(245, 158, 11, 0.6)); }
+    .navy-glass {
+      background: rgba(10, 24, 62, 0.72);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(251, 191, 36, 0.18);
+      box-shadow: 0 8px 32px 0 rgba(2, 6, 23, 0.45);
+    }
+    
+    /* Interactive stardust canvas background */
+    #starfield-canvas {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100vw;
+      height: 100vh;
+      z-index: 0;
+      pointer-events: none;
+    }
+  </style>
+</head>
+<body class="bg-gradient-to-b from-[#061436] via-[#092055] to-[#040e27] text-slate-100 min-h-screen flex flex-col font-sans selection:bg-amber-400 selection:text-slate-950 pb-14 relative overflow-x-hidden">
+
+  <!-- Interactive Background Canvas for Golden Stardust Dots -->
+  <canvas id="starfield-canvas"></canvas>
+
+  <!-- Wrapper to ensure UI sits on top of golden stardust -->
+  <div class="relative z-10 flex flex-col min-h-screen flex-grow">
+
+  <!-- ================= TOP NAVIGATION BAR ================= -->
+  <header class="sticky top-0 z-40 bg-[#061436]/85 backdrop-blur-md border-b border-amber-500/25 shadow-lg">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+      <div class="flex items-center space-x-3">
+        <div class="h-10 w-10 rounded-xl bg-gradient-to-tr from-amber-500 via-amber-400 to-yellow-200 flex items-center justify-center shadow-lg shadow-amber-500/20 text-slate-950 font-black text-xl">
+          <i data-lucide="award" class="w-6 h-6"></i>
+        </div>
+        <div>
+          <span class="font-display text-sm sm:text-base md:text-lg font-extrabold tracking-tight bg-gradient-to-r from-amber-300 via-yellow-100 to-cyan-300 bg-clip-text text-transparent flex items-center gap-1.5">
+            AutoPilot Yourself - YOU are the 🔑
+          </span>
+          <span class="hidden sm:inline-block text-[11px] font-semibold px-2 py-0.5 rounded-full bg-navy-950/80 text-amber-300 border border-amber-500/30 shadow-sm mt-0.5">
+            Executive Cohort
+          </span>
+        </div>
+      </div>
+
+      <div class="flex items-center space-x-3">
+        <div id="nav-user-indicator" class="hidden sm:flex items-center space-x-2 text-sm bg-navy-850 px-3 py-1.5 rounded-lg border border-navy-700/80 shadow-inner">
+          <div id="nav-user-avatar" class="w-6 h-6 rounded-full bg-cyan-500 text-slate-950 flex items-center justify-center text-xs font-black">U</div>
+          <span id="nav-user-name" class="font-medium text-slate-200 truncate max-w-[130px]">Guest</span>
+          <span id="nav-user-role-badge" class="hidden text-[10px] font-extrabold uppercase px-1.5 py-0.5 rounded bg-amber-500/20 text-amber-300 border border-amber-500/40">Admin</span>
+          <span id="nav-user-score" class="font-bold text-amber-400 ml-1">0 pts</span>
+          <button onclick="promptChangePasswordModal(false)" title="Change Password / PIN" class="p-1 hover:text-amber-300 text-slate-400 transition ml-1">
+            <i data-lucide="key-round" class="w-3.5 h-3.5"></i>
+          </button>
+        </div>
+
+        <!-- Super Admin Control Panel Button (Ashish Mittal Only) -->
+        <button id="btn-admin-panel" onclick="toggleAdminPanelModal()" class="hidden items-center space-x-1.5 text-xs sm:text-sm font-bold bg-amber-500/20 hover:bg-amber-500/30 text-amber-300 border border-amber-500/50 px-3 py-1.5 rounded-lg transition shadow-md shadow-amber-950/40 relative">
+          <i data-lucide="shield" class="w-4 h-4 text-amber-400"></i>
+          <span>Admin Portal</span>
+          <span id="admin-pending-badge" class="hidden absolute -top-1.5 -right-1.5 bg-rose-600 text-white font-extrabold text-[10px] w-5 h-5 rounded-full flex items-center justify-center animate-pulse border border-rose-400">0</span>
+        </button>
+
+        <!-- Live Google Sheets Sync Button & Status Indicator -->
+        <button id="btn-cloud-sync" onclick="syncWithGoogleSheet(true)" class="flex items-center space-x-1.5 text-xs font-semibold bg-navy-850 hover:bg-navy-800 text-slate-300 border border-emerald-500/40 px-2.5 py-1.5 rounded-lg transition" title="Sync live with Google Sheets">
+          <i data-lucide="cloud" class="w-4 h-4 text-emerald-400" id="sync-icon"></i>
+          <span id="sync-status-label" class="hidden md:inline text-emerald-300 text-[11px]">Cloud Synced</span>
+        </button>
+
+        <button id="btn-auth-action" onclick="authModalOpen()" class="flex items-center space-x-1.5 text-xs sm:text-sm font-semibold bg-gradient-to-r from-cyan-600 to-cyan-500 hover:from-cyan-500 hover:to-cyan-400 text-slate-950 px-3.5 py-1.5 rounded-lg transition duration-150 shadow-md shadow-cyan-900/40 font-bold">
+          <i data-lucide="user-check" class="w-4 h-4"></i>
+          <span id="btn-auth-text">Sign In / Switch</span>
+        </button>
+
+        <button onclick="toggleDataModal()" title="Data Settings & Backup" class="p-2 rounded-lg bg-navy-850 hover:bg-navy-800 text-slate-300 border border-navy-700 transition">
+          <i data-lucide="settings" class="w-4 h-4"></i>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ================= HERO & COHORT MILESTONES BANNER ================= -->
+  <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-6 w-full">
+    <div class="relative overflow-hidden rounded-2xl bg-gradient-to-r from-[#0a1e4a]/90 via-[#0d2a6b]/80 to-[#071638]/90 p-5 sm:p-7 border border-amber-500/30 shadow-2xl">
+      <div class="relative z-10 flex flex-col lg:flex-row items-start lg:items-center justify-between gap-6">
+        <div>
+          <div class="flex items-center gap-2 text-amber-300 font-semibold text-xs tracking-wider uppercase">
+            <span class="w-2 h-2 rounded-full bg-amber-400 animate-ping"></span>
+            Executive Cohort Sprint &bull; AutoPilot Yourself - YOU are the 🔑
+          </div>
+          <h1 class="text-2xl sm:text-3xl font-extrabold text-white font-display mt-1.5 tracking-tight">
+            Practice, Get Feedback, Adapt, Repeat.
+          </h1>
+          <p class="text-amber-200/90 text-sm font-medium mt-1">
+            Embrace The Journey. <span class="text-cyan-300 font-bold">Believe In The Process.</span>
+          </p>
+          <p class="text-slate-300 text-xs max-w-xl mt-1">
+            Log your daily habits, devotion time &amp; reading. Clear periodic targets (TAM, ERP/FMS, Scheduling) to lead the cohort!
+          </p>
+        </div>
+
+        <!-- Group Goal Progress Box -->
+        <div class="w-full lg:w-96 bg-navy-950/90 rounded-xl p-4 border border-navy-700 shadow-xl">
+          <div class="flex justify-between items-center text-xs font-semibold mb-2">
+            <span class="text-slate-300 flex items-center gap-1.5">
+              <i data-lucide="target" class="w-4 h-4 text-cyan-400"></i>
+              Collective Group Target (This Week)
+            </span>
+            <span id="group-target-label" class="text-cyan-400 font-bold">0 / 250 habits</span>
+          </div>
+          <div class="w-full bg-navy-900 rounded-full h-3 overflow-hidden border border-navy-800">
+            <div id="group-target-bar" class="bg-gradient-to-r from-cyan-500 via-sky-400 to-amber-400 h-full rounded-full transition-all duration-700 ease-out" style="width: 0%"></div>
+          </div>
+          <div class="flex justify-between text-[11px] text-slate-400 mt-2">
+            <span>Group Goal: 250 this week</span>
+            <span id="group-target-pct" class="font-bold text-white">0% completed</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= MAIN LAYOUT ================= -->
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-8 w-full flex-grow">
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+      
+      <!-- LEFT COLUMN: DAILY & PERIODIC HABIT PORTAL (lg:col-span-7) -->
+      <div class="lg:col-span-7 space-y-6">
+        
+        <!-- SECTION 1: DAILY HABITS TRACKER -->
+        <div class="navy-glass rounded-2xl p-5 sm:p-6 shadow-xl border border-navy-700/80">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between pb-4 border-b border-navy-700/80 gap-3">
+            <div>
+              <h2 class="text-xl font-bold text-white flex items-center gap-2">
+                <i data-lucide="check-circle-2" class="w-5 h-5 text-cyan-400"></i>
+                Daily Habits
+              </h2>
+              <p class="text-xs text-slate-400">Daily check-ins (+10 pts each, +15 sweep bonus)</p>
+            </div>
+            
+            <!-- Date Navigator -->
+            <div class="flex items-center space-x-2 bg-navy-950 rounded-lg p-1 border border-navy-700 self-start sm:self-auto">
+              <button onclick="changeDate(-1)" class="p-1 hover:bg-navy-800 text-slate-300 rounded transition" title="Previous Day">
+                <i data-lucide="chevron-left" class="w-4 h-4"></i>
+              </button>
+              <input type="date" id="active-date-picker" onchange="onDateSelected(this.value)" class="bg-transparent text-xs font-semibold text-slate-200 outline-none px-1 cursor-pointer">
+              <button onclick="changeDate(1)" class="p-1 hover:bg-navy-800 text-slate-300 rounded transition" title="Next Day">
+                <i data-lucide="chevron-right" class="w-4 h-4"></i>
+              </button>
+            </div>
+          </div>
+
+          <!-- Current Day Score Summary Bar -->
+          <div class="grid grid-cols-3 gap-3 my-4">
+            <div class="bg-navy-950/70 p-3 rounded-xl border border-navy-800 text-center">
+              <div class="text-[11px] text-slate-400 uppercase tracking-wider font-semibold">Today's Score</div>
+              <div id="today-points-badge" class="text-xl font-extrabold text-cyan-400 mt-0.5">0 pts</div>
+            </div>
+            <div class="bg-navy-950/70 p-3 rounded-xl border border-navy-800 text-center">
+              <div class="text-[11px] text-slate-400 uppercase tracking-wider font-semibold">Daily Completed</div>
+              <div id="today-habits-count" class="text-xl font-extrabold text-sky-300 mt-0.5">0 / 0</div>
+            </div>
+            <div class="bg-navy-950/70 p-3 rounded-xl border border-navy-800 text-center">
+              <div class="text-[11px] text-slate-400 uppercase tracking-wider font-semibold">Active Streak</div>
+              <div id="user-streak-badge" class="text-xl font-extrabold text-amber-400 mt-0.5 flex items-center justify-center gap-1">
+                <span>🔥</span> <span id="streak-count-val">0</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Habit Checklist Items Container -->
+          <div id="daily-checklist-container" class="space-y-3.5 mt-4">
+            <!-- Dynamically Rendered -->
+          </div>
+
+          <!-- Clean Sweep Alert Notice -->
+          <div id="clean-sweep-banner" class="hidden mt-4 p-3.5 rounded-xl bg-gradient-to-r from-navy-950 to-cyan-950/80 border border-cyan-500/50 flex items-center justify-between text-sm shadow-lg">
+            <div class="flex items-center space-x-2.5">
+              <span class="text-2xl">⚡</span>
+              <div>
+                <span class="font-bold text-cyan-300">Clean Sweep Bonus Unlocked!</span>
+                <p class="text-xs text-cyan-200/80">+15 extra points added to your score today!</p>
+              </div>
+            </div>
+            <span class="text-xs font-bold uppercase tracking-wide bg-cyan-500/20 text-cyan-300 px-2.5 py-1 rounded-md border border-cyan-500/40">
+              100% Cleared
+            </span>
+          </div>
+
+          <!-- Add Personal Daily Habit Form -->
+          <div class="mt-5 pt-4 border-t border-navy-700/80">
+            <div class="text-xs font-semibold text-slate-300 mb-2 flex items-center gap-1.5">
+              <i data-lucide="plus-circle" class="w-4 h-4 text-cyan-400"></i>
+              Add Personal Daily Habit (Item #6)
+            </div>
+            <div class="flex flex-col sm:flex-row gap-2">
+              <input type="text" id="new-daily-habit-input" placeholder="e.g. 10m Journaling, No Sugar, 10k Steps" class="flex-grow bg-navy-950 border border-navy-700 rounded-lg px-3.5 py-2 text-sm text-slate-200 focus:outline-none focus:border-cyan-500">
+              <button onclick="addNewPersonalDailyHabit()" class="px-4 py-2 bg-gradient-to-r from-cyan-600 to-cyan-500 hover:from-cyan-500 hover:to-cyan-400 text-slate-950 rounded-lg text-xs sm:text-sm font-bold flex items-center justify-center gap-1.5 transition shadow">
+                <i data-lucide="plus" class="w-4 h-4"></i> Add Habit
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- SECTION 2: PERIODIC / TARGET HABITS -->
+        <div class="navy-glass rounded-2xl p-5 sm:p-6 shadow-xl border border-navy-700/80">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between pb-4 border-b border-navy-700/80 gap-2">
+            <div>
+              <h2 class="text-xl font-bold text-white flex items-center gap-2">
+                <i data-lucide="calendar-check" class="w-5 h-5 text-amber-400"></i>
+                Periodic &amp; Implementation Targets
+              </h2>
+              <p class="text-xs text-slate-400">Toggleable frequency: Weekly, Monthly, or Date-based targets</p>
+            </div>
+            <span class="text-[11px] px-2.5 py-1 rounded-full bg-navy-950 text-amber-300 border border-amber-500/40 font-semibold self-start sm:self-auto">
+              +25 pts / milestone
+            </span>
+          </div>
+
+          <div id="periodic-targets-container" class="space-y-3.5 mt-4">
+            <!-- Dynamically Rendered -->
+          </div>
+
+          <!-- Add Personal Periodic Target Form -->
+          <div class="mt-5 pt-4 border-t border-navy-700/80">
+            <div class="text-xs font-semibold text-slate-300 mb-2 flex items-center gap-1.5">
+              <i data-lucide="plus-circle" class="w-4 h-4 text-amber-400"></i>
+              Add Personal Target (Item #5)
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-12 gap-2">
+              <input type="text" id="new-periodic-title" placeholder="Target Name (e.g. Sales Funnel Review, Team 1-on-1s)" class="sm:col-span-6 bg-navy-950 border border-navy-700 rounded-lg px-3 py-2 text-xs text-slate-200 focus:outline-none focus:border-amber-400">
+              <select id="new-periodic-freq" class="sm:col-span-3 bg-navy-950 border border-navy-700 rounded-lg px-2 py-2 text-xs text-slate-300 focus:outline-none">
+                <option value="weekly">Weekly</option>
+                <option value="monthly">Monthly</option>
+                <option value="date">Date-based</option>
+              </select>
+              <button onclick="addNewPersonalPeriodicTarget()" class="sm:col-span-3 px-3 py-2 bg-gradient-to-r from-amber-500 to-amber-600 hover:from-amber-400 hover:to-amber-500 text-slate-950 rounded-lg text-xs font-bold transition flex items-center justify-center gap-1 shadow">
+                <i data-lucide="plus" class="w-3.5 h-3.5"></i> Add Target
+              </button>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- RIGHT COLUMN: LEADERBOARD & EXPORTER (lg:col-span-5) -->
+      <div class="lg:col-span-5 space-y-6">
+        
+        <!-- Live Alumni Leaderboard Card -->
+        <div class="navy-glass rounded-2xl p-5 sm:p-6 shadow-xl border border-navy-700/80 flex flex-col">
+          <div class="flex items-center justify-between pb-4 border-b border-navy-700/80">
+            <div>
+              <h2 class="text-xl font-bold text-white flex items-center gap-2">
+                <i data-lucide="trophy" class="w-5 h-5 text-amber-400 trophy-gold"></i>
+                Cohort Leaderboard
+              </h2>
+              <p class="text-xs text-slate-400">Score = Daily Checks + Targets + Book Bonuses</p>
+            </div>
+            
+            <!-- Leaderboard Period Filter -->
+            <div class="flex bg-navy-950 p-0.5 rounded-lg border border-navy-700 text-xs font-semibold">
+              <button onclick="setLeaderboardFilter('week')" id="filter-btn-week" class="px-2.5 py-1 rounded-md bg-cyan-600 text-slate-950 font-bold transition">Week</button>
+              <button onclick="setLeaderboardFilter('month')" id="filter-btn-month" class="px-2.5 py-1 rounded-md text-slate-400 hover:text-white transition">Month</button>
+              <button onclick="setLeaderboardFilter('all')" id="filter-btn-all" class="px-2.5 py-1 rounded-md text-slate-400 hover:text-white transition">All</button>
+            </div>
+          </div>
+
+          <!-- Podium Area (Top 3 Visuals) -->
+          <div id="podium-container" class="grid grid-cols-3 gap-2 pt-5 pb-3 items-end text-center">
+            <!-- Dynamically injected podium -->
+          </div>
+
+          <!-- Ranked List Container -->
+          <div id="leaderboard-list" class="space-y-2 mt-2 max-h-[360px] overflow-y-auto pr-1">
+            <!-- Leaderboard rows injected here -->
+          </div>
+        </div>
+
+        <!-- User Reading Bookshelf Card -->
+        <div class="navy-glass rounded-2xl p-5 sm:p-6 shadow-xl border border-navy-700/80">
+          <div class="flex items-center justify-between pb-3 border-b border-navy-700/80">
+            <h3 class="text-sm font-bold text-white flex items-center gap-2">
+              <i data-lucide="book-open" class="w-4 h-4 text-amber-400"></i>
+              Active Reading &amp; Bookshelf
+            </h3>
+            <span id="shelf-books-completed-badge" class="text-xs font-bold px-2 py-0.5 rounded-full bg-navy-950 text-amber-300 border border-amber-500/40">
+              0 Books Read
+            </span>
+          </div>
+          
+          <div class="mt-3">
+            <div class="text-xs text-slate-400">Currently Reading:</div>
+            <div id="shelf-current-book-title" class="text-sm font-bold text-cyan-300 mt-0.5">The ONE Thing</div>
+            <div id="shelf-completed-list" class="mt-3 space-y-1.5 text-xs text-slate-300 max-h-28 overflow-y-auto pr-1">
+              <!-- Completed books pills -->
+            </div>
+          </div>
+        </div>
+
+        <!-- Cohort Broadcast & Group Sharer Box (ONLY VISIBLE TO ADMIN ASHISH MITTAL) -->
+        <div id="admin-whatsapp-export-card" class="hidden bg-gradient-to-br from-navy-850 to-navy-950 rounded-2xl p-5 sm:p-6 border border-cyan-500/40 shadow-xl">
+          <div class="flex items-center justify-between mb-3">
+            <div class="flex items-center space-x-2">
+              <div class="w-8 h-8 rounded-lg bg-cyan-600 flex items-center justify-center text-slate-950 font-black">
+                <i data-lucide="share-2" class="w-5 h-5"></i>
+              </div>
+              <div>
+                <h3 class="font-bold text-white text-base">Export Group Digest <span class="text-[10px] uppercase font-extrabold bg-amber-500/20 text-amber-300 border border-amber-500/40 px-1.5 py-0.5 rounded ml-1">Admin Only</span></h3>
+                <p class="text-xs text-cyan-300">Ready-to-post summary with podium &amp; books</p>
+              </div>
+            </div>
+            <button onclick="generateWhatsAppDigest()" class="text-xs bg-navy-800 hover:bg-navy-700 text-slate-200 px-2.5 py-1.5 rounded-md flex items-center gap-1 border border-navy-700">
+              <i data-lucide="refresh-cw" class="w-3.5 h-3.5"></i> Refresh
+            </button>
+          </div>
+
+          <div class="relative">
+            <textarea id="whatsapp-preview-box" rows="7" readonly class="w-full bg-navy-950/90 text-xs font-mono text-cyan-200 p-3 rounded-xl border border-navy-700 focus:outline-none resize-none select-all"></textarea>
+          </div>
+
+          <div class="grid grid-cols-2 gap-3 mt-3.5">
+            <button onclick="copyWhatsAppDigest()" id="btn-copy-digest" class="w-full py-2.5 px-3 bg-navy-800 hover:bg-navy-700 text-white rounded-xl text-xs sm:text-sm font-semibold flex items-center justify-center gap-1.5 transition border border-navy-700 shadow">
+              <i data-lucide="copy" class="w-4 h-4"></i> Copy Summary
+            </button>
+            <button onclick="openWhatsAppDirect()" class="w-full py-2.5 px-3 bg-gradient-to-r from-amber-500 to-amber-600 hover:from-amber-400 hover:to-amber-500 text-slate-950 rounded-xl text-xs sm:text-sm font-bold flex items-center justify-center gap-1.5 transition shadow-lg shadow-amber-950/50">
+              <i data-lucide="send" class="w-4 h-4"></i> Share Digest
+            </button>
+          </div>
+        </div>
+
+        <!-- Non-Admin Broadcast Notice Card -->
+        <div id="member-whatsapp-notice-card" class="navy-glass rounded-2xl p-4 border border-navy-700/60 text-xs text-slate-400 flex items-center gap-3">
+          <div class="w-8 h-8 rounded-lg bg-navy-900 border border-navy-700 flex items-center justify-center text-slate-400 flex-shrink-0">
+            <i data-lucide="lock" class="w-4 h-4"></i>
+          </div>
+          <div>
+            <span class="font-semibold text-slate-300">Cohort Standings Digest</span>
+            <p class="text-[11px] text-slate-400 mt-0.5">Official performance summaries and digests are published exclusively by Admin (Ashish Mittal).</p>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </main>
+
+  <!-- ================= BOOK COMPLETION CELEBRATION MODAL ================= -->
+  <div id="book-complete-modal" class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-navy-950/85 backdrop-blur-md hidden">
+    <div class="bg-navy-900 rounded-2xl border border-amber-500/50 max-w-md w-full p-6 shadow-2xl relative text-center">
+      <div class="w-16 h-16 rounded-full bg-amber-500/20 text-amber-400 flex items-center justify-center mx-auto mb-3 border border-amber-500/40 text-3xl">
+        🏆
+      </div>
+      <h3 class="text-2xl font-black text-white font-display">Congratulations!</h3>
+      <p class="text-sm text-amber-300 font-semibold mt-1">Book Completed &bull; +50 Bonus Points Added!</p>
+      <p class="text-xs text-slate-300 mt-2">
+        You finished <strong id="modal-finished-book-name" class="text-white">The ONE Thing</strong>. Keep this learning momentum going!
+      </p>
+
+      <!-- Prompt Start Next Book -->
+      <div class="mt-5 p-4 rounded-xl bg-navy-850 border border-navy-700 text-left">
+        <label class="block text-xs font-bold text-slate-200 mb-1.5">What is your next book to read?</label>
+        <div class="space-y-2">
+          <select id="modal-next-book-dropdown" onchange="onModalBookDropdownChange(this.value)" class="w-full bg-navy-950 border border-navy-700 rounded-lg px-3 py-2 text-xs text-slate-200 focus:outline-none focus:border-amber-400">
+            <option value="">-- Choose from suggested library --</option>
+            <option value="Atomic Habits - James Clear">Atomic Habits - James Clear</option>
+            <option value="The E-Myth Revisited - Michael Gerber">The E-Myth Revisited - Michael Gerber</option>
+            <option value="The Advice Trap - Michael Bungay Stanier">The Advice Trap - Michael Bungay Stanier</option>
+            <option value="Deep Work - Cal Newport">Deep Work - Cal Newport</option>
+            <option value="Psychology of Money - Morgan Housel">Psychology of Money - Morgan Housel</option>
+            <option value="Extreme Ownership - Jocko Willink">Extreme Ownership - Jocko Willink</option>
+            <option value="Good to Great - Jim Collins">Good to Great - Jim Collins</option>
+            <option value="__CUSTOM__">✍️ Enter custom book title...</option>
+          </select>
+          <input type="text" id="modal-next-book-custom" placeholder="Type custom book title..." class="hidden w-full bg-navy-950 border border-navy-700 rounded-lg px-3 py-2 text-xs text-slate-200 focus:outline-none focus:border-amber-400">
+        </div>
+      </div>
+
+      <div class="grid grid-cols-2 gap-3 mt-5">
+        <button onclick="closeBookCompleteModal()" class="py-2.5 px-3 bg-navy-800 hover:bg-navy-700 text-slate-300 rounded-xl text-xs font-semibold border border-navy-700">
+          Decide Later
+        </button>
+        <button onclick="saveNextBookFromModal()" class="py-2.5 px-3 bg-gradient-to-r from-amber-500 to-cyan-400 hover:from-amber-400 hover:to-cyan-300 text-slate-950 font-black rounded-xl text-xs shadow-lg">
+          Start Next Book 🚀
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= AUTHENTICATION / QUICK SWITCH MODAL ================= -->
+  <div id="auth-modal" class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-navy-950/85 backdrop-blur-md hidden">
+    <div class="bg-navy-900 rounded-2xl border border-navy-700 max-w-md w-full p-6 shadow-2xl relative">
+      <button onclick="authModalClose()" class="absolute top-4 right-4 text-slate-400 hover:text-white">
+        <i data-lucide="x" class="w-5 h-5"></i>
+      </button>
+
+      <div class="text-center mb-6">
+        <div class="w-12 h-12 rounded-2xl bg-cyan-500/20 text-cyan-400 flex items-center justify-center mx-auto mb-2 border border-cyan-500/30">
+          <i data-lucide="user-check" class="w-6 h-6"></i>
+        </div>
+        <h3 id="auth-modal-title" class="text-xl font-bold text-white font-display">Login For Self-Discipline</h3>
+        <p class="text-xs text-slate-400 mt-1">Sign in with Name/Mobile + PIN, or register a new account</p>
+      </div>
+
+      <!-- Auth Switch Tabs (Quick Switch is strictly restricted to Admin Ashish Mittal) -->
+      <div class="flex bg-navy-950 p-1 rounded-xl mb-4 text-xs font-semibold border border-navy-800">
+        <button id="tab-login" onclick="setAuthTab('login')" class="flex-1 py-1.5 rounded-lg bg-cyan-600 text-slate-950 font-bold">Sign In</button>
+        <button id="tab-register" onclick="setAuthTab('register')" class="flex-1 py-1.5 rounded-lg text-slate-400 hover:text-white">New Sign Up</button>
+        <button id="tab-switch" onclick="setAuthTab('quick')" class="hidden flex-1 py-1.5 rounded-lg text-slate-400 hover:text-white">Quick Switch 👑</button>
+      </div>
+
+      <!-- Form (Login / Register) -->
+      <form id="auth-form" onsubmit="handleAuthSubmit(event)" class="space-y-3.5">
+        <div>
+          <label class="block text-xs font-medium text-slate-300 mb-1">Full Name</label>
+          <input type="text" id="auth-name" placeholder="e.g. Rahuul Guptaa" required class="w-full bg-navy-950 border border-navy-700 rounded-xl px-3.5 py-2 text-sm text-white focus:outline-none focus:border-cyan-500">
+        </div>
+
+        <div>
+          <label class="block text-xs font-medium text-slate-300 mb-1">Mobile Number</label>
+          <input type="tel" id="auth-mobile" placeholder="e.g. +91 98105 82834" required class="w-full bg-navy-950 border border-navy-700 rounded-xl px-3.5 py-2 text-sm text-white focus:outline-none focus:border-cyan-500">
+        </div>
+
+        <div>
+          <label class="block text-xs font-medium text-slate-300 mb-1">Passcode / PIN</label>
+          <input type="password" id="auth-pin" placeholder="Enter your 4-digit PIN (Default: 1234)" required class="w-full bg-navy-950 border border-navy-700 rounded-xl px-3.5 py-2 text-sm text-white focus:outline-none focus:border-cyan-500">
+        </div>
+
+        <div id="auth-error-msg" class="hidden text-xs text-rose-400 bg-rose-950/50 p-2.5 rounded-lg border border-rose-800"></div>
+
+        <button type="submit" id="auth-submit-btn" class="w-full py-2.5 bg-gradient-to-r from-cyan-600 to-cyan-500 hover:from-cyan-500 hover:to-cyan-400 text-slate-950 font-black rounded-xl text-sm transition shadow-lg shadow-cyan-950/50">
+          Sign In
+        </button>
+      </form>
+
+      <!-- Quick Switch Alumni Roster View (Admin Ashish Mittal only) -->
+      <div id="quick-switch-panel" class="hidden space-y-2 max-h-64 overflow-y-auto pr-1">
+        <p class="text-xs text-amber-300/80 mb-2 font-medium">Admin Quick Switch: Select any cohort member to inspect check-ins:</p>
+        <div id="quick-user-list" class="space-y-1.5"></div>
+      </div>
+
+      <div id="auth-logout-section" class="hidden mt-4 pt-4 border-t border-navy-800 flex items-center justify-between">
+        <button onclick="promptChangePasswordModal(false)" class="text-xs text-amber-300 hover:text-amber-200 underline font-medium">
+          Change Password / PIN
+        </button>
+        <button onclick="handleLogout()" class="py-1.5 px-3 bg-navy-850 hover:bg-rose-950/60 hover:text-rose-400 text-slate-300 text-xs font-semibold rounded-xl border border-navy-700 transition">
+          Sign Out
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= PASSWORD UPGRADE / SECURITY PROMPT MODAL ================= -->
+  <div id="password-upgrade-modal" class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-navy-950/90 backdrop-blur-md hidden">
+    <div class="bg-navy-900 rounded-2xl border border-amber-500/60 max-w-md w-full p-6 shadow-2xl relative">
+      <button id="close-password-modal-btn" onclick="closePasswordUpgradeModal()" class="absolute top-4 right-4 text-slate-400 hover:text-white">
+        <i data-lucide="x" class="w-5 h-5"></i>
+      </button>
+
+      <div class="text-center mb-5">
+        <div class="w-12 h-12 rounded-2xl bg-amber-500/20 text-amber-400 flex items-center justify-center mx-auto mb-2 border border-amber-500/40">
+          <i data-lucide="shield-alert" class="w-6 h-6"></i>
+        </div>
+        <h3 id="pwd-modal-title" class="text-lg font-bold text-white font-display">Upgrade Your Login Password</h3>
+        <p id="pwd-modal-subtitle" class="text-xs text-amber-200/90 mt-1">You are currently using the default PIN (1234). Set a strong personalized password or PIN to secure your account &amp; habit records.</p>
+      </div>
+
+      <form id="password-change-form" onsubmit="handlePasswordChangeSubmit(event)" class="space-y-3.5">
+        <div>
+          <label class="block text-xs font-medium text-slate-300 mb-1">New Password / Strong PIN</label>
+          <input type="password" id="new-password-input" placeholder="Min. 4 characters (e.g. Pass@9810 or 7890)" required oninput="evaluatePasswordStrength(this.value)" class="w-full bg-navy-950 border border-navy-700 rounded-xl px-3.5 py-2 text-sm text-white focus:outline-none focus:border-amber-400">
+          
+          <!-- Strength Meter -->
+          <div class="mt-2">
+            <div class="flex justify-between text-[10px] text-slate-400 mb-1">
+              <span>Password Strength:</span>
+              <span id="strength-label" class="font-bold text-slate-400">Too Short</span>
+            </div>
+            <div class="w-full bg-navy-950 h-1.5 rounded-full overflow-hidden border border-navy-800">
+              <div id="strength-bar" class="h-full bg-rose-500 transition-all duration-300" style="width: 15%"></div>
+            </div>
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-xs font-medium text-slate-300 mb-1">Confirm New Password / PIN</label>
+          <input type="password" id="confirm-password-input" placeholder="Re-enter new password" required class="w-full bg-navy-950 border border-navy-700 rounded-xl px-3.5 py-2 text-sm text-white focus:outline-none focus:border-amber-400">
+        </div>
+
+        <div id="password-error-msg" class="hidden text-xs text-rose-400 bg-rose-950/50 p-2.5 rounded-lg border border-rose-800"></div>
+
+        <div class="flex gap-2.5 pt-2">
+          <button type="button" id="pwd-remind-later-btn" onclick="closePasswordUpgradeModal()" class="flex-1 py-2.5 bg-navy-800 hover:bg-navy-750 text-slate-300 text-xs font-semibold rounded-xl border border-navy-700 transition">
+            Remind Me Later
+          </button>
+          <button type="submit" class="flex-1 py-2.5 bg-gradient-to-r from-amber-500 to-amber-600 hover:from-amber-400 hover:to-amber-500 text-slate-950 font-black rounded-xl text-xs sm:text-sm transition shadow-lg shadow-amber-950/50">
+            Save Password ✓
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ================= SUPER ADMIN MANAGEMENT PANEL MODAL ================= -->
+  <div id="admin-panel-modal" class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-navy-950/85 backdrop-blur-md hidden">
+    <div class="bg-navy-900 rounded-2xl border border-amber-500/60 max-w-2xl w-full p-6 shadow-2xl relative max-h-[90vh] flex flex-col">
+      <button onclick="toggleAdminPanelModal()" class="absolute top-4 right-4 text-slate-400 hover:text-white">
+        <i data-lucide="x" class="w-5 h-5"></i>
+      </button>
+
+      <div class="flex items-center space-x-3 mb-4 pb-3 border-b border-navy-800">
+        <div class="w-10 h-10 rounded-xl bg-amber-500/20 text-amber-400 flex items-center justify-center border border-amber-500/40 font-black">
+          <i data-lucide="shield-check" class="w-6 h-6"></i>
+        </div>
+        <div>
+          <h3 class="text-lg font-bold text-white font-display flex items-center gap-2">
+            Super Admin Portal &bull; Ashish Mittal
+          </h3>
+          <p class="text-xs text-amber-300/80">Manage alumni members, adjust bonus points, reset passcodes &amp; broadcast</p>
+        </div>
+      </div>
+
+      <!-- Quick Announcement Banner Tool -->
+      <div class="bg-navy-950/70 p-3 rounded-xl border border-navy-800 mb-4">
+        <label class="block text-xs font-semibold text-slate-300 mb-1 flex items-center gap-1.5">
+          <i data-lucide="megaphone" class="w-3.5 h-3.5 text-amber-400"></i>
+          Cohort Announcement (Appears in Group Digest):
+        </label>
+        <div class="flex gap-2">
+          <input type="text" id="admin-announcement-input" placeholder="e.g. Saturday 8 PM zoom review meeting!" class="flex-grow bg-navy-900 border border-navy-700 rounded-lg px-3 py-1.5 text-xs text-slate-200 focus:outline-none focus:border-amber-400">
+          <button onclick="saveAdminAnnouncement()" class="px-3 py-1.5 bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold rounded-lg text-xs transition">
+            Update Notice
+          </button>
+        </div>
+      </div>
+
+      <!-- Alumni Roster Management Table -->
+      <div class="flex-grow overflow-y-auto pr-1 space-y-4">
+
+        <!-- Pending Approval Queue (Visible if applicants exist) -->
+        <div id="admin-pending-section" class="bg-rose-950/40 border border-rose-500/40 rounded-xl p-3 hidden">
+          <div class="flex items-center justify-between mb-2">
+            <span class="text-xs font-bold text-rose-300 flex items-center gap-1.5">
+              <i data-lucide="user-check" class="w-3.5 h-3.5 text-rose-400"></i>
+              Pending Member Approvals
+            </span>
+            <span id="pending-count-tag" class="text-[10px] bg-rose-500/20 border border-rose-500/40 text-rose-300 px-2 py-0.5 rounded-full font-bold">0 Pending</span>
+          </div>
+          <div id="pending-applicants-list" class="space-y-2">
+            <!-- Dynamically populated pending cards -->
+          </div>
+        </div>
+
+        <div>
+          <div class="text-[11px] font-semibold text-slate-300 mb-1.5 flex items-center gap-1">
+            <i data-lucide="users" class="w-3.5 h-3.5 text-cyan-400"></i> Active Cohort Members
+          </div>
+          <table class="w-full text-left text-xs text-slate-300">
+            <thead class="text-[11px] uppercase tracking-wider text-slate-400 bg-navy-950/80 sticky top-0">
+              <tr>
+                <th class="p-2 rounded-l-lg">Alumni Member</th>
+                <th class="p-2">Role</th>
+                <th class="p-2">PIN / Password</th>
+                <th class="p-2">Book Bonus</th>
+                <th class="p-2 rounded-r-lg text-right">Status</th>
+              </tr>
+            </thead>
+            <tbody id="admin-member-tbody" class="divide-y divide-navy-800/80">
+              <!-- Dynamically populated rows -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="mt-4 pt-3 border-t border-navy-800 flex justify-between items-center text-xs">
+        <span class="text-slate-400">Admin Mode &bull; Exclusively Ashish Mittal</span>
+        <button onclick="toggleAdminPanelModal()" class="px-4 py-2 bg-navy-800 hover:bg-navy-700 text-white rounded-xl font-semibold border border-navy-700">
+          Close
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= DATA MANAGEMENT & BACKUP MODAL ================= -->
+  <div id="data-modal" class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-navy-950/85 backdrop-blur-md hidden">
+    <div class="bg-navy-900 rounded-2xl border border-navy-700 max-w-md w-full p-6 shadow-2xl relative">
+      <button onclick="toggleDataModal()" class="absolute top-4 right-4 text-slate-400 hover:text-white">
+        <i data-lucide="x" class="w-5 h-5"></i>
+      </button>
+
+      <div class="text-center mb-5">
+        <div class="w-12 h-12 rounded-2xl bg-cyan-500/20 text-cyan-400 flex items-center justify-center mx-auto mb-2 border border-cyan-500/30">
+          <i data-lucide="database" class="w-6 h-6"></i>
+        </div>
+        <h3 class="text-xl font-bold text-white font-display">Data Management</h3>
+        <p class="text-xs text-slate-400">Zero backend: All records stored in your browser localStorage.</p>
+      </div>
+
+      <div class="space-y-3">
+        <button onclick="exportDataJSON()" class="w-full py-2.5 px-4 bg-navy-850 hover:bg-navy-800 text-white rounded-xl text-xs font-semibold flex items-center justify-between border border-navy-700 transition">
+          <span class="flex items-center gap-2"><i data-lucide="download" class="w-4 h-4 text-cyan-400"></i> Export Backup (.JSON)</span>
+          <span class="text-[10px] text-slate-400">Download</span>
+        </button>
+
+        <label class="w-full py-2.5 px-4 bg-navy-850 hover:bg-navy-800 text-white rounded-xl text-xs font-semibold flex items-center justify-between border border-navy-700 cursor-pointer transition">
+          <span class="flex items-center gap-2"><i data-lucide="upload" class="w-4 h-4 text-amber-400"></i> Import Backup File</span>
+          <span class="text-[10px] text-slate-400">Select .JSON</span>
+          <input type="file" id="import-json-input" accept=".json" onchange="importDataJSON(event)" class="hidden">
+        </label>
+
+        <button onclick="resetToSampleData()" class="w-full py-2.5 px-4 bg-navy-850 hover:bg-rose-950/70 text-slate-300 hover:text-rose-300 rounded-xl text-xs font-semibold flex items-center justify-between border border-navy-700 transition">
+          <span class="flex items-center gap-2"><i data-lucide="rotate-ccw" class="w-4 h-4 text-amber-400"></i> Reset to Default Alumni Roster</span>
+          <span class="text-[10px] text-slate-400">Restore</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification Message Box -->
+  <div id="toast-msg" class="fixed bottom-5 right-5 z-50 transform translate-y-20 opacity-0 transition-all duration-300 bg-navy-850 border border-cyan-500/50 text-white text-xs sm:text-sm font-semibold px-4 py-3 rounded-xl shadow-2xl flex items-center gap-2">
+    <i data-lucide="info" class="w-4 h-4 text-cyan-400" id="toast-icon"></i>
+    <span id="toast-text">Notification</span>
+  </div>
+
+  <!-- Bottom Right Corner Attribution Badge -->
+  <div class="fixed bottom-2.5 right-3 z-30 pointer-events-auto select-none">
+    <div class="bg-navy-950/85 backdrop-blur-md px-3 py-1.5 rounded-full border border-amber-500/30 text-[11px] sm:text-xs text-slate-300 flex items-center gap-1.5 shadow-xl shadow-navy-950/80">
+      <span>Inspired by <strong class="text-amber-300 font-bold">SN Sir</strong> 🙏</span>
+      <span class="text-slate-500">•</span>
+      <span>Created by <strong class="text-cyan-300 font-bold">iAM</strong></span>
+      <span class="inline-block text-amber-400 drop-shadow-[0_0_8px_rgba(251,191,36,0.9)] animate-pulse">💛</span>
+    </div>
+  </div>
+
+  </div> <!-- End relative z-10 container -->
+
+  <!-- ================= APPLICATION ENGINE ================= -->
+  <script>
+    const STORAGE_KEY = 'SN_AYB_ALUMNI_HABIT_APP_V3';
+    const GOOGLE_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbwoe_lIELE3TQ9SLe63MChmp2Ge358BXLn3ffkAZh1rLv5FRWQzfPJLXybVH-Tg_YCK/exec';
+
+    // Curated starter reading recommendations
+    const SUGGESTED_BOOKS = [
+      "The ONE Thing - Gary Keller",
+      "Atomic Habits - James Clear",
+      "The E-Myth Revisited - Michael Gerber",
+      "The Advice Trap - Michael Bungay Stanier",
+      "Deep Work - Cal Newport",
+      "Psychology of Money - Morgan Housel"
+    ];
+
+    // Seed Cohort Members - Ashish Mittal is the ONLY Admin. 
+    const SEED_USERS = [
+      { id: 'usr_ashish', name: 'Ashish Mittal', mobile: '+91 98100 11223', pin: '1234', avatarColor: 'bg-gradient-to-tr from-amber-500 to-amber-600', role: 'Admin', isAdmin: true, status: 'approved', currentBook: 'The ONE Thing', completedBooks: ['Atomic Habits', 'The Advice Trap'], bookBonusTotal: 100 },
+      { id: 'usr_rahuul', name: 'Rahuul Guptaa', mobile: '+91 98105 82834', pin: '1234', avatarColor: 'bg-sky-700', role: 'Member', isAdmin: false, status: 'approved', currentBook: 'The E-Myth Revisited', completedBooks: ['The ONE Thing'], bookBonusTotal: 50 },
+      { id: 'usr_akshit', name: 'Akshit (R G Travel Mart)', mobile: '+91 96546 38202', pin: '1234', avatarColor: 'bg-blue-600', role: 'Member', isAdmin: false, status: 'approved', currentBook: 'Psychology of Money', completedBooks: [], bookBonusTotal: 0 },
+      { id: 'usr_anand', name: 'Anand', mobile: '+91 98108 57727', pin: '1234', avatarColor: 'bg-indigo-600', role: 'Member', isAdmin: false, status: 'approved', currentBook: 'Deep Work', completedBooks: ['Atomic Habits'], bookBonusTotal: 50 },
+      { id: 'usr_gsmarwah', name: 'Gs Marwah', mobile: '+91 99999 40620', pin: '1234', avatarColor: 'bg-teal-600', role: 'Member', isAdmin: false, status: 'approved', currentBook: 'Extreme Ownership', completedBooks: [], bookBonusTotal: 0 },
+      { id: 'usr_ayush', name: 'Ayush', mobile: '+91 93549 76665', pin: '1234', avatarColor: 'bg-amber-600', role: 'Member', isAdmin: false, status: 'approved', currentBook: 'Good to Great', completedBooks: ['The ONE Thing'], bookBonusTotal: 50 },
+      { id: 'usr_akash', name: 'AKASH AGGARWAL', mobile: '+91 98110 95566', pin: '1234', avatarColor: 'bg-sky-600', role: 'Member', isAdmin: false, status: 'approved', currentBook: 'The Advice Trap', completedBooks: [], bookBonusTotal: 0 },
+      { id: 'usr_bharat', name: 'Bharat Bhushan', mobile: '+91 98737 02611', pin: '1234', avatarColor: 'bg-rose-600', role: 'Member', isAdmin: false, status: 'approved', currentBook: 'The ONE Thing', completedBooks: [], bookBonusTotal: 0 },
+      { id: 'usr_93190', name: 'Member (+91 93190)', mobile: '+91 93190 11096', pin: '1234', avatarColor: 'bg-cyan-700', role: 'Member', isAdmin: false, status: 'approved', currentBook: 'Atomic Habits', completedBooks: [], bookBonusTotal: 0 },
+      { id: 'usr_98734', name: 'Member (+91 98734)', mobile: '+91 98734 44003', pin: '1234', avatarColor: 'bg-violet-600', role: 'Member', isAdmin: false, status: 'approved', currentBook: 'Psychology of Money', completedBooks: [], bookBonusTotal: 0 },
+      { id: 'usr_rupyaapaisa', name: 'Rupyaapaisa (Mukesh Pandey)', mobile: '+91 98000 00000', pin: '1234', avatarColor: 'bg-teal-700', role: 'Member', isAdmin: false, status: 'approved', currentBook: 'The E-Myth Revisited', completedBooks: ['Psychology of Money'], bookBonusTotal: 50 },
+      { id: 'usr_sorav', name: 'Sorav Narula ji', mobile: '+91 98100 58305', pin: '1234', avatarColor: 'bg-sky-600', role: 'Member', isAdmin: false, status: 'approved', currentBook: 'Atomic Habits', completedBooks: [], bookBonusTotal: 0 },
+      { id: 'usr_shitiz', name: 'Shitiz garg', mobile: '+91 98991 62937', pin: '1234', avatarColor: 'bg-indigo-600', role: 'Member', isAdmin: false, status: 'approved', currentBook: 'The ONE Thing', completedBooks: [], bookBonusTotal: 0 },
+      { id: 'usr_sidharth', name: 'Sidharth jain', mobile: '+91 98114 99771', pin: '1234', avatarColor: 'bg-cyan-700', role: 'Member', isAdmin: false, status: 'approved', currentBook: 'Deep Work', completedBooks: [], bookBonusTotal: 0 }
+    ];
+
+    // Standard Daily Habits
+    const BASE_DAILY_HABITS = [
+      { id: 'd_early', title: '1 hr early rising up', icon: '⏰', desc: 'Awaken 60 minutes earlier than normal routine' },
+      { id: 'd_meditation', title: 'Meditation', icon: '🧘', desc: 'Mindfulness & breathwork session', hasGratitudeInput: true },
+      { id: 'd_physical', title: 'Physical activity and time devoted', icon: '🏃', desc: 'Workout, badminton, gym, walk or sports', hasCustomInput: true },
+      { id: 'd_book', title: 'Read book (per-user editable)', icon: '📖', desc: 'Read active book pages today', isBookHabit: true },
+      { id: 'd_daily_schedule', title: 'Daily scheduling', icon: '📝', desc: 'Plan priorities & time blocks for the day' }
+    ];
+
+    // Periodic / Implementation Targets
+    const BASE_PERIODIC_TARGETS = [
+      { id: 'p_weekly_sched', title: 'Weekly scheduling', isFixedWeekly: true, frequency: 'weekly', desc: 'Strict weekly cadence review & planning' },
+      { id: 'p_tam', title: 'TAM (Target Account Management / Review)', isFixedWeekly: false, frequency: 'weekly', desc: 'Review & pipeline audit for priority accounts' },
+      { id: 'p_erp_fms', title: 'Dashboard / ERP / FMS Implementation', isFixedWeekly: false, frequency: 'weekly', desc: 'Process execution, FMS tracking & metrics review' },
+      { id: 'p_monthly_sched', title: 'Monthly scheduling', isFixedWeekly: false, frequency: 'monthly', desc: 'High-level 30-day goals, revenue & milestone roadmaps' }
+    ];
+
+    function formatLocalDate(d) {
+      const year = d.getFullYear();
+      const month = String(d.getMonth() + 1).padStart(2, '0');
+      const day = String(d.getDate()).padStart(2, '0');
+      return `${year}-${month}-${day}`;
+    }
+
+    function getWeekKey(d = new Date()) {
+      const date = new Date(d);
+      const day = date.getDay();
+      const diff = date.getDate() - day + (day === 0 ? -6 : 1);
+      const monday = new Date(date.setDate(diff));
+      return `W_${monday.getFullYear()}_${monday.getMonth() + 1}_${monday.getDate()}`;
+    }
+
+    function getMonthKey(d = new Date()) {
+      return `M_${d.getFullYear()}_${d.getMonth() + 1}`;
+    }
+
+    // Helper to format role badges with SN Team support
+    function renderRoleBadge(role, isAshish) {
+      if (isAshish) {
+        return '<span class="text-[9px] bg-amber-500/20 text-amber-300 border border-amber-500/40 px-1.5 py-0.5 rounded font-extrabold uppercase">Admin</span>';
+      }
+      if (role === 'SN Team') {
+        return '<span class="text-[9px] bg-violet-500/20 text-violet-300 border border-violet-500/40 px-1.5 py-0.5 rounded font-extrabold uppercase flex items-center gap-0.5"><span>⚡</span> SN Team</span>';
+      }
+      return '';
+    }
+
+    // Seed check-in generator for realism
+    function generateSeedLogs() {
+      const logs = {}; // key: userId_YYYY-MM-DD -> [habitIds...]
+      const now = new Date();
+      SEED_USERS.forEach((u, uIdx) => {
+        const rate = [0.9, 0.82, 0.75, 0.68, 0.62, 0.55, 0.50, 0.45, 0.40, 0.35, 0.70][uIdx] || 0.6;
+        for (let i = 0; i < 14; i++) {
+          const d = new Date();
+          d.setDate(now.getDate() - i);
+          const dateStr = formatLocalDate(d);
+          const key = `${u.id}_${dateStr}`;
+          const userChecked = [];
+          
+          BASE_DAILY_HABITS.forEach((h, hIdx) => {
+            if ((Math.sin(uIdx * 7 + i * 2 + hIdx) + 1) / 2 < rate) {
+              userChecked.push(h.id);
+            }
+          });
+          logs[key] = userChecked;
+        }
+      });
+      return logs;
+    }
+
+    // State object
+    let appState = {
+      currentUser: null,
+      selectedDate: formatLocalDate(new Date()),
+      users: [...SEED_USERS],
+      dailyHabits: [...BASE_DAILY_HABITS],
+      periodicTargets: [...BASE_PERIODIC_TARGETS],
+      logs: generateSeedLogs(), // userId_YYYY-MM-DD: [habitId]
+      physicalActivityData: {}, // userId_YYYY-MM-DD: { type, duration }
+      gratitudeData: {}, // userId_YYYY-MM-DD: string text
+      periodicLogs: {}, // userId_targetId_periodKey: boolean
+      filter: 'week',
+      adminAnnouncement: 'Let us stay 100% consistent with morning rising & reading targets!'
+    };
+
+    let currentAuthTab = 'login';
+
+    function setAuthTab(tab) {
+      // If someone tries to activate 'quick' without being Admin Ashish, force back to 'login'
+      if (tab === 'quick' && !isUserAdmin(appState.currentUser)) {
+        tab = 'login';
+      }
+      currentAuthTab = tab;
+      const tLogin = document.getElementById('tab-login');
+      const tRegister = document.getElementById('tab-register');
+      const tSwitch = document.getElementById('tab-switch');
+      const form = document.getElementById('auth-form');
+      const quickPanel = document.getElementById('quick-switch-panel');
+      const submitBtn = document.getElementById('auth-submit-btn');
+      const errBox = document.getElementById('auth-error-msg');
+
+      errBox.classList.add('hidden');
+
+      [tLogin, tRegister, tSwitch].forEach(b => {
+        if (b) b.className = 'flex-1 py-1.5 rounded-lg text-slate-400 hover:text-white';
+      });
+
+      if (tab === 'login') {
+        tLogin.className = 'flex-1 py-1.5 rounded-lg bg-cyan-600 text-slate-950 font-bold';
+        form.classList.remove('hidden');
+        quickPanel.classList.add('hidden');
+        submitBtn.innerText = 'Sign In';
+      } else if (tab === 'register') {
+        tRegister.className = 'flex-1 py-1.5 rounded-lg bg-cyan-600 text-slate-950 font-bold';
+        form.classList.remove('hidden');
+        quickPanel.classList.add('hidden');
+        submitBtn.innerText = 'Register (Pending Admin Approval)';
+      } else if (tab === 'quick') {
+        tSwitch.className = 'flex-1 py-1.5 rounded-lg bg-cyan-600 text-slate-950 font-bold';
+        form.classList.add('hidden');
+        quickPanel.classList.remove('hidden');
+        renderQuickUserList();
+      }
+    }
+
+    function authModalOpen() {
+      const modal = document.getElementById('auth-modal');
+      const logoutSec = document.getElementById('auth-logout-section');
+      const tSwitch = document.getElementById('tab-switch');
+      document.getElementById('auth-error-msg').classList.add('hidden');
+      
+      if (appState.currentUser) {
+        logoutSec.classList.remove('hidden');
+      } else {
+        logoutSec.classList.add('hidden');
+      }
+
+      // Quick Switch tab is ONLY revealed if Admin (Ashish Mittal) is currently logged in
+      if (isUserAdmin(appState.currentUser)) {
+        tSwitch.classList.remove('hidden');
+      } else {
+        tSwitch.classList.add('hidden');
+      }
+
+      setAuthTab('login');
+      modal.classList.remove('hidden');
+      lucide.createIcons();
+    }
+
+    function authModalClose() {
+      document.getElementById('auth-modal').classList.add('hidden');
+    }
+
+    /* -------------------------------------------------------------
+       PASSWORD UPGRADE & SECURITY SYSTEM
+    -------------------------------------------------------------- */
+    function promptChangePasswordModal(isFirstLogin = false) {
+      if (!appState.currentUser) return;
+      const modal = document.getElementById('password-upgrade-modal');
+      const title = document.getElementById('pwd-modal-title');
+      const subtitle = document.getElementById('pwd-modal-subtitle');
+      const remindBtn = document.getElementById('pwd-remind-later-btn');
+      const errBox = document.getElementById('password-error-msg');
+      const inputNew = document.getElementById('new-password-input');
+      const inputConfirm = document.getElementById('confirm-password-input');
+
+      inputNew.value = '';
+      inputConfirm.value = '';
+      errBox.classList.add('hidden');
+      evaluatePasswordStrength('');
+
+      if (isFirstLogin) {
+        title.innerText = "Secure Your Account: Set A Strong Password";
+        subtitle.innerHTML = `Welcome <strong>${appState.currentUser.name}</strong>! You're currently using the default PIN (<code>1234</code>). Please set a strong password or private PIN to secure your habit records.`;
+        remindBtn.innerText = "Remind Me Later";
+      } else {
+        title.innerText = "Change Login Password / PIN";
+        subtitle.innerText = `Update your credentials for ${appState.currentUser.name}. Changes sync directly with the Google Sheet.`;
+        remindBtn.innerText = "Cancel";
+      }
+
+      modal.classList.remove('hidden');
+      lucide.createIcons();
+    }
+
+    function closePasswordUpgradeModal() {
+      document.getElementById('password-upgrade-modal').classList.add('hidden');
+    }
+
+    function evaluatePasswordStrength(val) {
+      const bar = document.getElementById('strength-bar');
+      const label = document.getElementById('strength-label');
+      if (!bar || !label) return;
+
+      if (!val || val.length === 0) {
+        bar.style.width = '10%';
+        bar.className = 'h-full bg-slate-600 transition-all duration-300';
+        label.innerText = 'Required';
+        label.className = 'font-bold text-slate-400';
+        return;
+      }
+
+      let score = 0;
+      if (val.length >= 4) score += 1;
+      if (val.length >= 6) score += 1;
+      if (/[A-Z]/.test(val)) score += 1;
+      if (/[0-9]/.test(val)) score += 1;
+      if (/[^A-Za-z0-9]/.test(val)) score += 1;
+
+      // Special check: default pin is weak
+      if (val === '1234' || val === '0000') {
+        bar.style.width = '20%';
+        bar.className = 'h-full bg-rose-500 transition-all duration-300';
+        label.innerText = 'Default (Weak)';
+        label.className = 'font-bold text-rose-400';
+        return;
+      }
+
+      if (score <= 2) {
+        bar.style.width = '35%';
+        bar.className = 'h-full bg-amber-500 transition-all duration-300';
+        label.innerText = 'Moderate (Fair)';
+        label.className = 'font-bold text-amber-400';
+      } else if (score <= 4) {
+        bar.style.width = '70%';
+        bar.className = 'h-full bg-cyan-400 transition-all duration-300';
+        label.innerText = 'Strong';
+        label.className = 'font-bold text-cyan-300';
+      } else {
+        bar.style.width = '100%';
+        bar.className = 'h-full bg-emerald-400 transition-all duration-300';
+        label.innerText = 'Very Strong 🛡️';
+        label.className = 'font-bold text-emerald-300';
+      }
+    }
+
+    function handlePasswordChangeSubmit(e) {
+      e.preventDefault();
+      if (!appState.currentUser) return;
+
+      const newPass = document.getElementById('new-password-input').value.trim();
+      const confirmPass = document.getElementById('confirm-password-input').value.trim();
+      const errBox = document.getElementById('password-error-msg');
+
+      if (newPass.length < 4) {
+        errBox.innerText = "Password / PIN must be at least 4 characters long.";
+        errBox.classList.remove('hidden');
+        return;
+      }
+
+      if (newPass === '1234') {
+        errBox.innerText = "Please choose a password different from the default '1234'.";
+        errBox.classList.remove('hidden');
+        return;
+      }
+
+      if (newPass !== confirmPass) {
+        errBox.innerText = "Passwords do not match. Please re-enter.";
+        errBox.classList.remove('hidden');
+        return;
+      }
+
+      // Save to current user and cohort roster
+      appState.currentUser.pin = newPass;
+      const idx = appState.users.findIndex(u => u.id === appState.currentUser.id);
+      if (idx !== -1) {
+        appState.users[idx].pin = newPass;
+      }
+      saveState();
+
+      // Sync change immediately to Google Sheet (Members Tab Column D)
+      sendPasscodeChangeToCloud(appState.currentUser.name, newPass);
+
+      closePasswordUpgradeModal();
+      showToast(`Password successfully updated & synced to Google Sheet!`, 'shield-check');
+      triggerConfettiCelebration();
+    }
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (parsed && parsed.users) {
+            appState = { ...appState, ...parsed };
+
+            // Ensure any new seed members are merged into existing local storage
+            SEED_USERS.forEach(seedUser => {
+              const exists = appState.users.some(u => 
+                u.id === seedUser.id || 
+                u.mobile.replace(/\s+/g, '') === seedUser.mobile.replace(/\s+/g, '')
+              );
+              if (!exists) {
+                appState.users.push(seedUser);
+              }
+            });
+
+            // STRICT RULE: Only Ashish Mittal is Admin. 
+            // Support 'SN Team' and 'Member' for other roles.
+            appState.users.forEach(u => {
+              const isAshish = (u.id === 'usr_ashish' || u.name.trim().toLowerCase() === 'ashish mittal');
+              u.isAdmin = isAshish;
+              if (isAshish) {
+                u.role = 'Admin';
+              } else if (u.role !== 'SN Team') {
+                u.role = 'Member';
+              }
+              if (!u.status) u.status = 'approved';
+            });
+          }
+        }
+      } catch (e) {
+        console.error("Failed loading state:", e);
+      }
+
+      // Ensure meditation habit has hasGratitudeInput
+      const medHabit = appState.dailyHabits.find(h => h.id === 'd_meditation');
+      if (medHabit) {
+        medHabit.hasGratitudeInput = true;
+      }
+      if (!appState.gratitudeData) {
+        appState.gratitudeData = {};
+      }
+
+      // Default active logged-in user is Ashish Mittal
+      if (!appState.currentUser || !isUserAdmin(appState.currentUser)) {
+        const ashish = appState.users.find(u => u.id === 'usr_ashish') || appState.users[0];
+        appState.currentUser = ashish;
+      }
+    }
+
+    function isUserAdmin(user) {
+      if (!user) return false;
+      return user.id === 'usr_ashish' || user.name.trim().toLowerCase() === 'ashish mittal';
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
+      } catch (e) {
+        console.error("Storage save failed:", e);
+      }
+    }
+
+    /* -------------------------------------------------------------
+       SCORING ALGORITHMS
+    -------------------------------------------------------------- */
+    function getDailyScore(userId, dateStr) {
+      const key = `${userId}_${dateStr}`;
+      const checked = appState.logs[key] || [];
+      let pts = checked.length * 10;
+      if (checked.length > 0 && checked.length === appState.dailyHabits.length) {
+        pts += 15; // Clean Sweep Bonus
+      }
+      return pts;
+    }
+
+    function calculateStreak(userId) {
+      let streak = 0;
+      let cur = new Date();
+      const todayStr = formatLocalDate(cur);
+      const todayCount = (appState.logs[`${userId}_${todayStr}`] || []).length;
+      if (todayCount === 0) {
+        cur.setDate(cur.getDate() - 1);
+      }
+      while (true) {
+        const dStr = formatLocalDate(cur);
+        const count = (appState.logs[`${userId}_${dStr}`] || []).length;
+        if (count > 0) {
+          streak++;
+          cur.setDate(cur.getDate() - 1);
+        } else {
+          break;
+        }
+      }
+      return streak;
+    }
+
+    function getStartOfWeek(d = new Date()) {
+      const date = new Date(d);
+      const day = date.getDay();
+      const diff = date.getDate() - day + (day === 0 ? -6 : 1);
+      const monday = new Date(date.setDate(diff));
+      monday.setHours(0,0,0,0);
+      return monday;
+    }
+
+    function getUserTotalScore(userId, period = 'week') {
+      const user = appState.users.find(u => u.id === userId);
+      const bookBonus = (user && user.bookBonusTotal) ? user.bookBonusTotal : 0;
+      let totalPts = 0;
+      let habitsCount = 0;
+
+      const now = new Date();
+      const startOfWeek = getStartOfWeek(now);
+      const curMonth = now.getMonth();
+      const curYear = now.getFullYear();
+
+      // 1. Daily logs scoring
+      Object.keys(appState.logs).forEach(key => {
+        if (!key.startsWith(`${userId}_`)) return;
+        const dateStr = key.replace(`${userId}_`, '');
+        const dObj = new Date(dateStr + 'T00:00:00');
+
+        let match = false;
+        if (period === 'all') match = true;
+        else if (period === 'week') match = dObj >= startOfWeek;
+        else if (period === 'month') match = (dObj.getMonth() === curMonth && dObj.getFullYear() === curYear);
+
+        if (match) {
+          const checked = appState.logs[key] || [];
+          habitsCount += checked.length;
+          totalPts += checked.length * 10;
+          if (checked.length > 0 && checked.length === appState.dailyHabits.length) {
+            totalPts += 15;
+          }
+        }
+      });
+
+      // 2. Periodic targets hits scoring (+25 pts each)
+      Object.keys(appState.periodicLogs).forEach(key => {
+        if (!key.startsWith(`${userId}_`)) return;
+        if (appState.periodicLogs[key]) {
+          totalPts += 25;
+        }
+      });
+
+      // 3. Add book completion bonuses to overall score
+      totalPts += bookBonus;
+
+      return { totalPts, habitsCount };
+    }
+
+    /* -------------------------------------------------------------
+       UI RENDERING
+    -------------------------------------------------------------- */
+    function renderApp() {
+      renderNav();
+      renderDatePicker();
+      renderDailyChecklist();
+      renderPeriodicTargets();
+      renderLeaderboard();
+      renderBookshelf();
+      renderGroupProgress();
+      generateWhatsAppDigest();
+      lucide.createIcons();
+    }
+
+    function renderNav() {
+      const user = appState.currentUser;
+      const navIndicator = document.getElementById('nav-user-indicator');
+      const authBtnText = document.getElementById('btn-auth-text');
+      const roleBadge = document.getElementById('nav-user-role-badge');
+      const adminBtn = document.getElementById('btn-admin-panel');
+      const pendingBadge = document.getElementById('admin-pending-badge');
+      const whatsappCard = document.getElementById('admin-whatsapp-export-card');
+      const memberWhatsappNotice = document.getElementById('member-whatsapp-notice-card');
+
+      const isAdmin = isUserAdmin(user);
+      const pendingCount = appState.users.filter(u => u.status === 'pending').length;
+
+      if (user) {
+        navIndicator.classList.remove('hidden');
+        document.getElementById('nav-user-name').innerText = user.name;
+        document.getElementById('nav-user-avatar').innerText = user.name.charAt(0).toUpperCase();
+        const score = getUserTotalScore(user.id, 'week').totalPts;
+        document.getElementById('nav-user-score').innerText = `${score} pts`;
+        authBtnText.innerText = 'Switch Profile';
+
+        if (isAdmin) {
+          roleBadge.className = 'text-[10px] font-extrabold uppercase px-1.5 py-0.5 rounded bg-amber-500/20 text-amber-300 border border-amber-500/40';
+          roleBadge.innerText = 'Admin';
+          roleBadge.classList.remove('hidden');
+          adminBtn.classList.remove('hidden');
+          adminBtn.classList.add('flex');
+          if (pendingCount > 0) {
+            pendingBadge.classList.remove('hidden');
+            pendingBadge.innerText = pendingCount;
+          } else {
+            pendingBadge.classList.add('hidden');
+          }
+        } else if (user.role === 'SN Team') {
+          roleBadge.className = 'text-[10px] font-extrabold uppercase px-1.5 py-0.5 rounded bg-violet-500/20 text-violet-300 border border-violet-500/40 flex items-center gap-0.5';
+          roleBadge.innerHTML = '<span>⚡</span> SN Team';
+          roleBadge.classList.remove('hidden');
+          adminBtn.classList.add('hidden');
+          adminBtn.classList.remove('flex');
+        } else {
+          roleBadge.classList.add('hidden');
+          adminBtn.classList.add('hidden');
+          adminBtn.classList.remove('flex');
+        }
+      } else {
+        navIndicator.classList.add('hidden');
+        adminBtn.classList.add('hidden');
+        adminBtn.classList.remove('flex');
+        authBtnText.innerText = 'Sign In';
+      }
+
+      // WhatsApp Export Visibility: Strictly visible ONLY to Ashish Mittal
+      if (whatsappCard && memberWhatsappNotice) {
+        if (isAdmin) {
+          whatsappCard.classList.remove('hidden');
+          memberWhatsappNotice.classList.add('hidden');
+        } else {
+          whatsappCard.classList.add('hidden');
+          memberWhatsappNotice.classList.remove('hidden');
+        }
+      }
+    }
+
+    function renderDatePicker() {
+      const picker = document.getElementById('active-date-picker');
+      if (picker) {
+        picker.value = appState.selectedDate;
+      }
+    }
+
+    function renderDailyChecklist() {
+      const container = document.getElementById('daily-checklist-container');
+      if (!container) return;
+      container.innerHTML = '';
+
+      const user = appState.currentUser;
+      const dateStr = appState.selectedDate;
+      const key = user ? `${user.id}_${dateStr}` : `guest_${dateStr}`;
+      const checkedHabits = appState.logs[key] || [];
+
+      // Update summary cards
+      const dailyScore = user ? getDailyScore(user.id, dateStr) : 0;
+      document.getElementById('today-points-badge').innerText = `${dailyScore} pts`;
+      document.getElementById('today-habits-count').innerText = `${checkedHabits.length} / ${appState.dailyHabits.length}`;
+      document.getElementById('streak-count-val').innerText = user ? calculateStreak(user.id) : 0;
+
+      const cleanSweepBanner = document.getElementById('clean-sweep-banner');
+      if (checkedHabits.length > 0 && checkedHabits.length === appState.dailyHabits.length) {
+        cleanSweepBanner.classList.remove('hidden');
+      } else {
+        cleanSweepBanner.classList.add('hidden');
+      }
+
+      appState.dailyHabits.forEach((habit) => {
+        const isChecked = checkedHabits.includes(habit.id);
+        const card = document.createElement('div');
+        card.className = `p-3.5 rounded-xl border transition-all ${
+          isChecked 
+            ? 'bg-navy-950/90 border-cyan-500/60 shadow-lg shadow-cyan-950/40' 
+            : 'bg-navy-950/50 border-navy-800 hover:border-navy-700'
+        }`;
+
+        let extraContent = '';
+
+        // Meditation: Gratitude & Affirmations typing space with the logged-in user's name
+        if (habit.hasGratitudeInput && user) {
+          const gratKey = `${user.id}_${dateStr}`;
+          const currentGratitude = (appState.gratitudeData && appState.gratitudeData[gratKey]) ? appState.gratitudeData[gratKey] : '';
+          const userNameDisplay = user.name ? user.name.split(' ')[0] : 'Your';
+          extraContent = `
+            <div class="mt-2.5 pt-2.5 border-t border-navy-800/80">
+              <label class="block text-[11px] font-semibold text-amber-300 mb-1 flex items-center justify-between">
+                <span class="flex items-center gap-1">
+                  <span>✨</span> ${userNameDisplay}'s Gratitude &amp; Affirmations:
+                </span>
+                <span class="text-[10px] text-slate-400 font-normal">Auto-saved for ${dateStr}</span>
+              </label>
+              <textarea 
+                rows="2" 
+                placeholder="I am grateful for... | My affirmation for today: I am disciplined, focused and growing..." 
+                oninput="updateUserGratitude(this.value)"
+                class="w-full bg-navy-900/90 border border-navy-700 rounded-lg px-3 py-1.5 text-xs text-amber-100 placeholder-slate-500 focus:outline-none focus:border-amber-400 transition resize-none">${currentGratitude}</textarea>
+            </div>
+          `;
+        }
+
+        // Physical activity extra inputs
+        if (habit.hasCustomInput && user) {
+          const actKey = `${user.id}_${dateStr}`;
+          const currentAct = appState.physicalActivityData[actKey] || { type: '', duration: '' };
+          extraContent = `
+            <div class="mt-2.5 pt-2.5 border-t border-navy-800/80 grid grid-cols-2 gap-2 text-xs">
+              <input type="text" placeholder="Activity (e.g. Gym, Walk, Badminton)" 
+                value="${currentAct.type || ''}" 
+                onchange="updatePhysicalActivity('type', this.value)" 
+                class="bg-navy-900 border border-navy-700 rounded-lg px-2.5 py-1 text-slate-200 focus:outline-none focus:border-cyan-500">
+              <input type="text" placeholder="Duration (e.g. 45 mins)" 
+                value="${currentAct.duration || ''}" 
+                onchange="updatePhysicalActivity('duration', this.value)" 
+                class="bg-navy-900 border border-navy-700 rounded-lg px-2.5 py-1 text-slate-200 focus:outline-none focus:border-cyan-500">
+            </div>
+          `;
+        }
+
+        // Book reading extra controls
+        if (habit.isBookHabit && user) {
+          const bookTitle = user.currentBook || 'The ONE Thing';
+          extraContent = `
+            <div class="mt-2.5 pt-2.5 border-t border-navy-800/80 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2 text-xs">
+              <div class="flex items-center gap-1.5 text-slate-300 w-full sm:w-auto">
+                <span class="text-slate-400">Book:</span>
+                <input type="text" value="${bookTitle}" onchange="updateUserBookTitle(this.value)" class="bg-navy-900 border border-navy-700 rounded-lg px-2 py-0.5 text-cyan-300 font-medium focus:outline-none focus:border-cyan-400 text-xs flex-grow sm:w-56">
+              </div>
+              <button onclick="triggerBookCompleted()" class="px-2.5 py-1 rounded-lg bg-amber-500/20 hover:bg-amber-500/30 text-amber-300 border border-amber-500/40 font-bold transition flex items-center gap-1 text-[11px] whitespace-nowrap">
+                <span>🏆 Completed Book (+50 pts)</span>
+              </button>
+            </div>
+          `;
+        }
+
+        card.innerHTML = `
+          <div class="flex items-center justify-between">
+            <div class="flex items-center space-x-3 cursor-pointer flex-grow" onclick="toggleDailyHabit('${habit.id}')">
+              <div class="w-7 h-7 rounded-lg flex items-center justify-center text-sm ${isChecked ? 'bg-cyan-500 text-slate-950 font-black' : 'bg-navy-900 text-slate-400 border border-navy-700'}">
+                ${isChecked ? '<i data-lucide="check" class="w-4 h-4"></i>' : habit.icon || '▫️'}
+              </div>
+              <div>
+                <span class="text-sm font-semibold ${isChecked ? 'text-cyan-300 line-through opacity-90' : 'text-slate-200'}">
+                  ${habit.title}
+                </span>
+                <p class="text-[11px] text-slate-400">${habit.desc || ''}</p>
+              </div>
+            </div>
+            <span class="text-xs font-bold ${isChecked ? 'text-cyan-400' : 'text-slate-500'} ml-2">+10 pts</span>
+          </div>
+          ${extraContent}
+        `;
+        container.appendChild(card);
+      });
+    }
+
+    function toggleDailyHabit(habitId) {
+      if (!appState.currentUser) {
+        authModalOpen();
+        return;
+      }
+      const user = appState.currentUser;
+      const key = `${user.id}_${appState.selectedDate}`;
+      if (!appState.logs[key]) appState.logs[key] = [];
+
+      const idx = appState.logs[key].indexOf(habitId);
+      const isChecking = (idx === -1);
+      if (isChecking) {
+        appState.logs[key].push(habitId);
+      } else {
+        appState.logs[key].splice(idx, 1);
+      }
+
+      saveState();
+      renderApp();
+
+      if (isChecking) {
+        const habitObj = appState.dailyHabits.find(h => h.id === habitId) || { title: habitId };
+        
+        let detailText = 'Daily check-in';
+        if (habitId === 'd_meditation') {
+          const gratKey = `${user.id}_${appState.selectedDate}`;
+          const grat = (appState.gratitudeData && appState.gratitudeData[gratKey]) ? appState.gratitudeData[gratKey] : '';
+          if (grat) detailText = `Gratitude & Affirmation: ${grat.substring(0, 100)}`;
+        }
+
+        sendHabitToCloud(user.name, appState.selectedDate, habitId, habitObj.title, 10, detailText);
+
+        if (appState.logs[key].length === appState.dailyHabits.length) {
+          triggerConfettiCelebration();
+          sendHabitToCloud(user.name, appState.selectedDate, 'd_clean_sweep', 'Clean Sweep Daily Bonus', 15, 'All daily habits completed');
+          showToast('⚡ Clean sweep bonus unlocked! +15 extra points', 'sparkles');
+        } else {
+          showToast('Habit completed! +10 pts', 'check-circle');
+        }
+      }
+    }
+
+    function renderPeriodicTargets() {
+      const container = document.getElementById('periodic-targets-container');
+      if (!container) return;
+      container.innerHTML = '';
+
+      const user = appState.currentUser;
+
+      appState.periodicTargets.forEach(target => {
+        let periodKey = '';
+        if (target.frequency === 'monthly') {
+          periodKey = getMonthKey();
+        } else if (target.frequency === 'date') {
+          periodKey = appState.selectedDate;
+        } else {
+          periodKey = getWeekKey();
+        }
+
+        const logKey = user ? `${user.id}_${target.id}_${periodKey}` : `guest_${target.id}_${periodKey}`;
+        const isDone = !!appState.periodicLogs[logKey];
+
+        const div = document.createElement('div');
+        div.className = `p-3.5 rounded-xl border transition-all ${
+          isDone ? 'bg-navy-950/90 border-amber-500/60 shadow-lg shadow-amber-950/40' : 'bg-navy-950/50 border-navy-800 hover:border-navy-700'
+        }`;
+
+        let cadenceControl = '';
+        if (target.isFixedWeekly) {
+          cadenceControl = `<span class="text-[10px] font-bold text-amber-400 bg-amber-500/10 border border-amber-500/30 px-2 py-0.5 rounded">Fixed Weekly</span>`;
+        } else {
+          cadenceControl = `
+            <select onchange="updateTargetFrequency('${target.id}', this.value)" class="bg-navy-900 border border-navy-700 text-slate-300 text-[10px] rounded px-1.5 py-0.5 focus:outline-none">
+              <option value="weekly" ${target.frequency === 'weekly' ? 'selected' : ''}>Weekly</option>
+              <option value="monthly" ${target.frequency === 'monthly' ? 'selected' : ''}>Monthly</option>
+              <option value="date" ${target.frequency === 'date' ? 'selected' : ''}>Date-based</option>
+            </select>
+          `;
+        }
+
+        div.innerHTML = `
+          <div class="flex items-center justify-between">
+            <div class="flex items-center space-x-3 cursor-pointer flex-grow" onclick="togglePeriodicTarget('${target.id}', '${periodKey}')">
+              <div class="w-7 h-7 rounded-lg flex items-center justify-center text-sm ${isDone ? 'bg-amber-500 text-slate-950 font-black' : 'bg-navy-900 text-slate-400 border border-navy-700'}">
+                ${isDone ? '<i data-lucide="check" class="w-4 h-4"></i>' : '<i data-lucide="calendar" class="w-3.5 h-3.5"></i>'}
+              </div>
+              <div>
+                <span class="text-sm font-semibold ${isDone ? 'text-amber-300 line-through opacity-90' : 'text-slate-200'}">
+                  ${target.title}
+                </span>
+                <p class="text-[11px] text-slate-400">${target.desc || ''}</p>
+              </div>
+            </div>
+            <div class="flex items-center space-x-2 ml-2">
+              ${cadenceControl}
+              <span class="text-xs font-bold ${isDone ? 'text-amber-400' : 'text-slate-500'}">+25 pts</span>
+            </div>
+          </div>
+        `;
+        container.appendChild(div);
+      });
+    }
+
+    function renderLeaderboard() {
+      const listContainer = document.getElementById('leaderboard-list');
+      const podiumContainer = document.getElementById('podium-container');
+      if (!listContainer || !podiumContainer) return;
+
+      listContainer.innerHTML = '';
+      podiumContainer.innerHTML = '';
+
+      // Only include approved members in the leaderboard
+      const ranked = appState.users.filter(u => u.status !== 'pending').map(u => {
+        const stats = getUserTotalScore(u.id, appState.filter);
+        return {
+          ...u,
+          score: stats.totalPts,
+          habitsCount: stats.habitsCount,
+          streak: calculateStreak(u.id),
+          booksCount: (u.completedBooks || []).length
+        };
+      }).sort((a, b) => b.score - a.score);
+
+      // Render Podium (Top 3)
+      const top3 = [ranked[1], ranked[0], ranked[2]];
+      const podiumOrderConfig = [
+        { place: 2, height: 'h-24', color: 'from-slate-400 to-slate-600', medal: '🥈', label: '2nd' },
+        { place: 1, height: 'h-32', color: 'from-amber-400 to-amber-600', medal: '🥇', label: '1st' },
+        { place: 3, height: 'h-20', color: 'from-amber-700 to-amber-900', medal: '🥉', label: '3rd' }
+      ];
+
+      podiumOrderConfig.forEach((cfg, idx) => {
+        const user = top3[idx];
+        const col = document.createElement('div');
+        col.className = 'flex flex-col items-center justify-end';
+
+        if (user) {
+          col.innerHTML = `
+            <div class="text-center mb-1.5">
+              <span class="text-xl">${cfg.medal}</span>
+              <div class="font-bold text-xs text-slate-200 truncate max-w-[85px] mx-auto">${user.name}</div>
+              <div class="text-[11px] font-extrabold text-amber-400">${user.score} pts</div>
+            </div>
+            <div class="w-full ${cfg.height} bg-gradient-to-t ${cfg.color} rounded-t-xl flex items-center justify-center font-display font-black text-slate-950 text-sm shadow-lg">
+              ${cfg.label}
+            </div>
+          `;
+        } else {
+          col.innerHTML = `
+            <div class="w-full ${cfg.height} bg-navy-900/60 rounded-t-xl border border-navy-800 flex items-center justify-center text-slate-600 text-xs">
+              -
+            </div>
+          `;
+        }
+        podiumContainer.appendChild(col);
+      });
+
+      // Render Full Ranked List
+      ranked.forEach((user, index) => {
+        const isCurrent = appState.currentUser && appState.currentUser.id === user.id;
+        const isAshish = isUserAdmin(user);
+        const row = document.createElement('div');
+        row.className = `flex items-center justify-between p-2.5 rounded-xl border transition ${
+          isCurrent 
+            ? 'bg-cyan-950/70 border-cyan-500/80 shadow-md' 
+            : 'bg-navy-950/60 border-navy-800/80 hover:bg-navy-950'
+        }`;
+
+        let rankBadge = `<span class="w-5 text-center font-mono font-bold text-slate-400 text-xs">${index + 1}</span>`;
+        if (index === 0) rankBadge = `<span class="w-5 text-center text-sm">🥇</span>`;
+        if (index === 1) rankBadge = `<span class="w-5 text-center text-sm">🥈</span>`;
+        if (index === 2) rankBadge = `<span class="w-5 text-center text-sm">🥉</span>`;
+
+        const roleTag = renderRoleBadge(user.role, isAshish);
+
+        row.innerHTML = `
+          <div class="flex items-center space-x-2.5">
+            ${rankBadge}
+            <div class="w-7 h-7 rounded-lg ${user.avatarColor || 'bg-navy-700'} text-white flex items-center justify-center text-xs font-bold">
+              ${user.name.charAt(0)}
+            </div>
+            <div>
+              <div class="font-bold flex items-center gap-1.5 ${isCurrent ? 'text-cyan-300' : 'text-slate-200'}">
+                ${user.name}
+                ${roleTag}
+                ${isCurrent ? '<span class="text-[9px] bg-cyan-500/30 text-cyan-300 px-1.5 py-0.2 rounded font-normal">You</span>' : ''}
+              </div>
+              <div class="text-[10px] text-slate-400 flex items-center gap-2">
+                <span>${user.habitsCount} checks</span>
+                <span>&bull;</span>
+                <span class="text-amber-400">🔥 ${user.streak}d</span>
+                <span>&bull;</span>
+                <span class="text-cyan-400">📚 ${user.booksCount} books</span>
+              </div>
+            </div>
+          </div>
+          <div class="text-right">
+            <span class="text-sm font-extrabold text-cyan-400">${user.score}</span>
+            <span class="text-[10px] text-slate-400 block -mt-0.5">pts</span>
+          </div>
+        `;
+        listContainer.appendChild(row);
+      });
+    }
+
+    function renderBookshelf() {
+      const user = appState.currentUser;
+      const countBadge = document.getElementById('shelf-books-completed-badge');
+      const titleEl = document.getElementById('shelf-current-book-title');
+      const completedList = document.getElementById('shelf-completed-list');
+
+      if (!user) return;
+      const completed = user.completedBooks || [];
+      countBadge.innerText = `${completed.length} Books Read`;
+      titleEl.innerText = user.currentBook || 'The ONE Thing';
+
+      completedList.innerHTML = '';
+      if (completed.length === 0) {
+        completedList.innerHTML = '<span class="text-slate-500 italic">No completed books yet. Finish your first book for +50 pts!</span>';
+      } else {
+        completed.forEach(b => {
+          const pill = document.createElement('div');
+          pill.className = 'flex items-center gap-1.5 text-slate-300 bg-navy-950/80 px-2.5 py-1 rounded-lg border border-navy-800';
+          pill.innerHTML = `<span class="text-amber-400 text-xs">✓</span> <span class="truncate">${b}</span> <span class="text-amber-400 text-[10px] ml-auto font-bold">+50</span>`;
+          completedList.appendChild(pill);
+        });
+      }
+    }
+
+    function renderGroupProgress() {
+      let totalCompletedThisWeek = 0;
+      const now = new Date();
+      const startOfWeek = getStartOfWeek(now);
+
+      Object.keys(appState.logs).forEach(key => {
+        const parts = key.split('_');
+        const dateStr = parts.slice(1).join('_');
+        const dObj = new Date(dateStr + 'T00:00:00');
+        if (dObj >= startOfWeek) {
+          totalCompletedThisWeek += (appState.logs[key] || []).length;
+        }
+      });
+
+      const target = 250;
+      const pct = Math.min(100, Math.round((totalCompletedThisWeek / target) * 100));
+      document.getElementById('group-target-label').innerText = `${totalCompletedThisWeek} / ${target} habits`;
+      document.getElementById('group-target-bar').style.width = `${pct}%`;
+      document.getElementById('group-target-pct').innerText = `${pct}% completed`;
+    }
+
+    function updatePhysicalActivity(field, value) {
+      if (!appState.currentUser) return;
+      const key = `${appState.currentUser.id}_${appState.selectedDate}`;
+      if (!appState.physicalActivityData[key]) {
+        appState.physicalActivityData[key] = { type: '', duration: '' };
+      }
+      appState.physicalActivityData[key][field] = value;
+      saveState();
+      showToast('Activity details updated', 'check');
+    }
+
+    function updateUserGratitude(val) {
+      if (!appState.currentUser) return;
+      if (!appState.gratitudeData) appState.gratitudeData = {};
+      const gratKey = `${appState.currentUser.id}_${appState.selectedDate}`;
+      appState.gratitudeData[gratKey] = val;
+      saveState();
+    }
+
+    /* -------------------------------------------------------------
+       SUPER ADMIN MANAGEMENT PORTAL (ASHISH MITTAL EXCLUSIVE)
+    -------------------------------------------------------------- */
+    function toggleAdminPanelModal() {
+      if (!isUserAdmin(appState.currentUser)) {
+        showToast('Admin Portal is strictly restricted to Ashish Mittal', 'alert-circle');
+        return;
+      }
+      const modal = document.getElementById('admin-panel-modal');
+      const isOpening = modal.classList.contains('hidden');
+      if (isOpening) {
+        modal.classList.remove('hidden');
+        document.getElementById('admin-announcement-input').value = appState.adminAnnouncement || '';
+        renderAdminMemberList();
+      } else {
+        modal.classList.add('hidden');
+      }
+      lucide.createIcons();
+    }
+
+    function renderAdminMemberList() {
+      const tbody = document.getElementById('admin-member-tbody');
+      const pendingSection = document.getElementById('admin-pending-section');
+      const pendingList = document.getElementById('pending-applicants-list');
+      const pendingTag = document.getElementById('pending-count-tag');
+      
+      tbody.innerHTML = '';
+      pendingList.innerHTML = '';
+
+      const pendingUsers = appState.users.filter(u => u.status === 'pending');
+      const approvedUsers = appState.users.filter(u => u.status !== 'pending');
+
+      // 1. Render Pending Approvals Queue
+      if (pendingUsers.length > 0) {
+        pendingSection.classList.remove('hidden');
+        pendingTag.innerText = `${pendingUsers.length} Pending`;
+        pendingUsers.forEach(u => {
+          const item = document.createElement('div');
+          item.className = 'flex items-center justify-between p-2.5 bg-navy-950/80 rounded-lg border border-rose-500/30';
+          item.innerHTML = `
+            <div>
+              <div class="font-bold text-slate-100 flex items-center gap-1.5 text-xs">
+                ${u.name}
+                <span class="text-[9px] bg-rose-500/20 text-rose-300 border border-rose-500/40 px-1 py-0.2 rounded font-extrabold uppercase">Needs Approval</span>
+              </div>
+              <div class="text-[10px] text-slate-400">${u.mobile} &bull; Requested on ${u.registeredDate || 'Recently'}</div>
+            </div>
+            <div class="flex items-center space-x-2">
+              <button onclick="adminRejectUser('${u.id}')" class="px-2.5 py-1 bg-navy-800 hover:bg-rose-950 text-rose-300 border border-rose-800/60 rounded-lg text-[11px] font-semibold transition">
+                Reject
+              </button>
+              <button onclick="adminApproveUser('${u.id}')" class="px-3 py-1 bg-gradient-to-r from-emerald-500 to-emerald-600 hover:from-emerald-400 hover:to-emerald-500 text-slate-950 rounded-lg text-[11px] font-extrabold transition shadow">
+                Approve ✓
+              </button>
+            </div>
+          `;
+          pendingList.appendChild(item);
+        });
+      } else {
+        pendingSection.classList.add('hidden');
+      }
+
+      // 2. Render Approved Members
+      approvedUsers.forEach((u) => {
+        const isAshish = isUserAdmin(u);
+        const tr = document.createElement('tr');
+        tr.className = "hover:bg-navy-950/60";
+
+        let roleBadgeSnippet = '<span class="px-1.5 py-0.5 rounded text-[10px] font-bold bg-navy-800 text-slate-400">Member</span>';
+        if (isAshish) {
+          roleBadgeSnippet = '<span class="px-1.5 py-0.5 rounded text-[10px] font-bold bg-amber-500/20 text-amber-300 border border-amber-500/40">Admin</span>';
+        } else if (u.role === 'SN Team') {
+          roleBadgeSnippet = '<span class="px-1.5 py-0.5 rounded text-[10px] font-bold bg-violet-500/20 text-violet-300 border border-violet-500/40">SN Team</span>';
+        }
+
+        tr.innerHTML = `
+          <td class="p-2">
+            <div class="font-bold text-slate-200 flex items-center gap-1">
+              ${u.name}
+              ${isAshish ? '<span class="text-[9px] bg-amber-500/30 text-amber-300 border border-amber-500/50 px-1 rounded font-black">ADMIN</span>' : ''}
+              ${!isAshish && u.role === 'SN Team' ? '<span class="text-[9px] bg-violet-500/20 text-violet-300 border border-violet-500/40 px-1 rounded font-black">SN TEAM</span>' : ''}
+            </div>
+            <div class="text-[10px] text-slate-400">${u.mobile}</div>
+          </td>
+          <td class="p-2">
+            ${roleBadgeSnippet}
+          </td>
+          <td class="p-2 font-mono text-cyan-300">
+            <input type="text" value="${u.pin || '1234'}" onchange="adminUpdateUserPin('${u.id}', this.value)" class="w-20 bg-navy-950 border border-navy-700 rounded px-1.5 py-0.5 text-center text-xs focus:outline-none focus:border-amber-400">
+          </td>
+          <td class="p-2 text-amber-400 font-bold">
+            <div class="flex items-center gap-1">
+              <span>+${u.bookBonusTotal || 0}</span>
+              <button onclick="adminAdjustBonus('${u.id}', 50)" title="Add +50 bonus" class="p-0.5 bg-navy-800 hover:bg-navy-700 rounded text-cyan-300 text-[10px] font-bold px-1">+50</button>
+            </div>
+          </td>
+          <td class="p-2 text-right">
+            ${isAshish ? '<span class="text-[10px] text-amber-400 font-bold">Primary Admin</span>' : '<span class="text-[10px] text-emerald-400 font-medium">Active</span>'}
+          </td>
+        `;
+        tbody.appendChild(tr);
+      });
+    }
+
+    function adminApproveUser(userId) {
+      if (!isUserAdmin(appState.currentUser)) return;
+      const u = appState.users.find(x => x.id === userId);
+      if (u) {
+        u.status = 'approved';
+        saveState();
+        renderAdminMemberList();
+        renderApp();
+        showToast(`Approved ${u.name}! They can now log in and track habits.`, 'check-circle');
+      }
+    }
+
+    function adminRejectUser(userId) {
+      if (!isUserAdmin(appState.currentUser)) return;
+      const idx = appState.users.findIndex(x => x.id === userId);
+      if (idx !== -1) {
+        const name = appState.users[idx].name;
+        appState.users.splice(idx, 1);
+        saveState();
+        renderAdminMemberList();
+        renderApp();
+        showToast(`Rejected & removed applicant ${name}.`, 'x-circle');
+      }
+    }
+
+    function adminUpdateUserPin(userId, newPin) {
+      if (!isUserAdmin(appState.currentUser)) return;
+      const u = appState.users.find(x => x.id === userId);
+      if (u) {
+        u.pin = newPin.trim();
+        saveState();
+        sendPasscodeChangeToCloud(u.name, u.pin);
+        showToast(`Passcode updated for ${u.name} & synced to Google Sheet`, 'shield-check');
+      }
+    }
+
+    function adminAdjustBonus(userId, delta) {
+      if (!isUserAdmin(appState.currentUser)) return;
+      const u = appState.users.find(x => x.id === userId);
+      if (u) {
+        u.bookBonusTotal = (u.bookBonusTotal || 0) + delta;
+        saveState();
+        sendHabitToCloud(u.name, appState.selectedDate, 'admin_bonus', 'Admin Milestone Bonus', delta, 'Manual admin award');
+        renderAdminMemberList();
+        renderApp();
+        showToast(`Added +${delta} bonus pts to ${u.name}`, 'award');
+      }
+    }
+
+    function saveAdminAnnouncement() {
+      if (!isUserAdmin(appState.currentUser)) return;
+      const text = document.getElementById('admin-announcement-input').value.trim();
+      appState.adminAnnouncement = text;
+      saveState();
+      generateWhatsAppDigest();
+      showToast('Cohort announcement updated & added to group digest!', 'megaphone');
+    }
+
+    function updateUserBookTitle(newTitle) {
+      if (!appState.currentUser) return;
+      appState.currentUser.currentBook = newTitle;
+      const userIdx = appState.users.findIndex(u => u.id === appState.currentUser.id);
+      if (userIdx !== -1) {
+        appState.users[userIdx].currentBook = newTitle;
+      }
+      saveState();
+      renderApp();
+      showToast('Current book updated!', 'book-open');
+    }
+
+    function triggerBookCompleted() {
+      if (!appState.currentUser) return;
+      const currentBook = appState.currentUser.currentBook || 'The ONE Thing';
+      document.getElementById('modal-finished-book-name').innerText = currentBook;
+      document.getElementById('book-complete-modal').classList.remove('hidden');
+      triggerConfettiCelebration();
+    }
+
+    function closeBookCompleteModal() {
+      document.getElementById('book-complete-modal').classList.add('hidden');
+    }
+
+    function onModalBookDropdownChange(val) {
+      const customInput = document.getElementById('modal-next-book-custom');
+      if (val === '__CUSTOM__') {
+        customInput.classList.remove('hidden');
+        customInput.focus();
+      } else {
+        customInput.classList.add('hidden');
+      }
+    }
+
+    function saveNextBookFromModal() {
+      if (!appState.currentUser) return;
+      const user = appState.currentUser;
+      const finished = user.currentBook || 'Current Book';
+
+      user.bookBonusTotal = (user.bookBonusTotal || 0) + 50;
+      if (!user.completedBooks) user.completedBooks = [];
+      user.completedBooks.push(finished);
+
+      sendHabitToCloud(user.name, appState.selectedDate, 'book_completed', `Completed Book: ${finished}`, 50, 'Finished reading book');
+
+      const dropdownVal = document.getElementById('modal-next-book-dropdown').value;
+      const customVal = document.getElementById('modal-next-book-custom').value.trim();
+      let nextBook = 'The ONE Thing';
+
+      if (dropdownVal === '__CUSTOM__' && customVal) {
+        nextBook = customVal;
+      } else if (dropdownVal && dropdownVal !== '__CUSTOM__') {
+        nextBook = dropdownVal;
+      } else {
+        nextBook = 'Atomic Habits - James Clear';
+      }
+
+      user.currentBook = nextBook;
+
+      const uIdx = appState.users.findIndex(u => u.id === user.id);
+      if (uIdx !== -1) {
+        appState.users[uIdx] = user;
+      }
+
+      saveState();
+      closeBookCompleteModal();
+      renderApp();
+      showToast(`🏆 Book finished! +50 bonus pts added. Next up: ${nextBook}`, 'sparkles');
+    }
+
+    function addNewPersonalDailyHabit() {
+      const input = document.getElementById('new-daily-habit-input');
+      const title = input.value.trim();
+      if (!title) return;
+
+      const newHabit = {
+        id: 'd_p_' + Date.now(),
+        title: title,
+        icon: '⭐',
+        desc: 'Personal daily habit'
+      };
+
+      appState.dailyHabits.push(newHabit);
+      saveState();
+      input.value = '';
+      renderApp();
+      showToast('Personal daily habit added', 'plus-circle');
+    }
+
+    function togglePeriodicTarget(targetId, periodKey) {
+      if (!appState.currentUser) {
+        authModalOpen();
+        return;
+      }
+      const logKey = `${appState.currentUser.id}_${targetId}_${periodKey}`;
+      const currentState = !!appState.periodicLogs[logKey];
+      appState.periodicLogs[logKey] = !currentState;
+      saveState();
+      renderApp();
+      if (!currentState) {
+        triggerConfettiCelebration();
+        const tObj = appState.periodicTargets.find(t => t.id === targetId) || { title: targetId };
+        sendHabitToCloud(appState.currentUser.name, appState.selectedDate, targetId, tObj.title, 25, `Periodic cadence: ${periodKey}`);
+        showToast('🎯 Target milestone cleared! +25 pts synced', 'check-circle');
+      }
+    }
+
+    function updateTargetFrequency(targetId, freq) {
+      const target = appState.periodicTargets.find(t => t.id === targetId);
+      if (target && !target.isFixedWeekly) {
+        target.frequency = freq;
+        saveState();
+        renderApp();
+        showToast(`Target set to ${freq} cadence`, 'clock');
+      }
+    }
+
+    function addNewPersonalPeriodicTarget() {
+      const titleInput = document.getElementById('new-periodic-title');
+      const freqSelect = document.getElementById('new-periodic-freq');
+      const title = titleInput.value.trim();
+      if (!title) return;
+
+      const newTarget = {
+        id: 'p_custom_' + Date.now(),
+        title: title,
+        isFixedWeekly: false,
+        frequency: freqSelect.value,
+        desc: 'Personal milestone cadence'
+      };
+
+      appState.periodicTargets.push(newTarget);
+      saveState();
+      titleInput.value = '';
+      renderApp();
+      showToast('Personal periodic target created', 'plus');
+    }
+
+    function changeDate(delta) {
+      const cur = new Date(appState.selectedDate + 'T00:00:00');
+      cur.setDate(cur.getDate() + delta);
+      appState.selectedDate = formatLocalDate(cur);
+      renderApp();
+    }
+
+    function onDateSelected(val) {
+      if (val) {
+        appState.selectedDate = val;
+        renderApp();
+      }
+    }
+
+    function setLeaderboardFilter(filter) {
+      appState.filter = filter;
+      ['week', 'month', 'all'].forEach(f => {
+        const btn = document.getElementById(`filter-btn-${f}`);
+        btn.className = (f === filter) 
+          ? "px-2.5 py-1 rounded-md bg-cyan-600 text-slate-950 font-bold transition" 
+          : "px-2.5 py-1 rounded-md text-slate-400 hover:text-white transition";
+      });
+      renderLeaderboard();
+    }
+
+    /* -------------------------------------------------------------
+       COHORT DIGEST GENERATOR (ADMIN ASHISH MITTAL EXCLUSIVE)
+    -------------------------------------------------------------- */
+    function generateWhatsAppDigest() {
+      if (!isUserAdmin(appState.currentUser)) {
+        return "";
+      }
+
+      const now = new Date();
+      const dateStr = now.toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric' });
+      
+      const ranked = appState.users.map(u => ({
+        name: u.name,
+        role: u.role,
+        score: getUserTotalScore(u.id, 'week').totalPts,
+        streak: calculateStreak(u.id),
+        books: (u.completedBooks || []).length
+      })).sort((a, b) => b.score - a.score);
+
+      const medals = ['🥇', '🥈', '🥉', '4️⃣', '5️⃣', '6️⃣', '7️⃣'];
+      let listText = '';
+      ranked.slice(0, 6).forEach((u, i) => {
+        const roleNote = u.role === 'SN Team' ? ' [SN Team]' : '';
+        listText += `${medals[i] || '▫️'} *${u.name}${roleNote}* — ${u.score} pts (🔥 ${u.streak}d streak | 📚 ${u.books} books)\n`;
+      });
+
+      const announcementSection = appState.adminAnnouncement ? `\n📢 *Admin Announcement (Ashish Mittal):*\n_${appState.adminAnnouncement}_\n` : '';
+
+      const digest = 
+`🏆 *AUTOPILOT YOURSELF - YOU ARE THE 🔑 — EXECUTIVE COHORT LEADERBOARD* 🏆
+✨ _Focus Creates Magic. Together We Grow._
+📅 *Date:* ${dateStr}
+👑 *Admin:* Ashish Mittal
+${announcementSection}
+*Current Week Standings:*
+${listText}
+⚡ *Daily Habits:* Early rising, Meditation, Physical activity, Book reading, Scheduling (+10 pts each, +15 sweep bonus)
+📚 *Book Finished:* +50 bonus points
+🎯 *Periodic Targets:* Weekly Sched, TAM, ERP/FMS (+25 pts each)
+
+👉 *Log your daily check-in now:*
+https://alumnihabits.app/
+
+_“Small disciplines repeated with consistency every day lead to great achievements.”_`;
+
+      const previewBox = document.getElementById('whatsapp-preview-box');
+      if (previewBox) previewBox.value = digest;
+      return digest;
+    }
+
+    function copyWhatsAppDigest() {
+      if (!isUserAdmin(appState.currentUser)) {
+        showToast('Only Admin (Ashish Mittal) can export digests', 'lock');
+        return;
+      }
+      const digest = generateWhatsAppDigest();
+      if (document.execCommand) {
+        const textarea = document.getElementById('whatsapp-preview-box');
+        textarea.select();
+        document.execCommand('copy');
+      } else {
+        navigator.clipboard.writeText(digest);
+      }
+      showToast('Cohort digest copied to clipboard!', 'copy');
+    }
+
+    function openWhatsAppDirect() {
+      if (!isUserAdmin(appState.currentUser)) {
+        showToast('Only Admin (Ashish Mittal) can broadcast digests', 'lock');
+        return;
+      }
+      const digest = generateWhatsAppDigest();
+      if (navigator.share) {
+        navigator.share({
+          title: 'AutoPilot Yourself - YOU are the 🔑',
+          text: digest
+        }).catch(() => {});
+      } else {
+        copyWhatsAppDigest();
+      }
+    }
+
+    /* -------------------------------------------------------------
+       GOOGLE SHEETS CLOUD INTEGRATION
+    -------------------------------------------------------------- */
+    async function sendHabitToCloud(memberName, date, habitKey, habitName, points, details = "") {
+      if (!GOOGLE_SCRIPT_URL) return;
+      setSyncStatus('syncing', 'Syncing...');
+      try {
+        await fetch(GOOGLE_SCRIPT_URL, {
+          method: 'POST',
+          mode: 'no-cors',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            action: 'LOG_HABIT',
+            memberName: memberName,
+            date: date,
+            habitKey: habitKey,
+            habitName: habitName,
+            points: points,
+            details: details
+          })
+        });
+        setSyncStatus('synced', 'Synced with Sheets');
+      } catch (err) {
+        console.warn('Background sync error (persisted locally):', err);
+        setSyncStatus('offline', 'Offline Mode');
+      }
+    }
+
+    async function sendPasscodeChangeToCloud(memberName, newPasscode) {
+      if (!GOOGLE_SCRIPT_URL) return;
+      setSyncStatus('syncing', 'Updating PIN...');
+      try {
+        await fetch(GOOGLE_SCRIPT_URL, {
+          method: 'POST',
+          mode: 'no-cors',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            action: 'UPDATE_PASSCODE',
+            memberName: memberName,
+            newPasscode: newPasscode
+          })
+        });
+        setSyncStatus('synced', 'PIN Synced');
+      } catch (err) {
+        console.warn('Passcode cloud update failed:', err);
+        setSyncStatus('offline', 'Offline Mode');
+      }
+    }
+
+    async function syncWithGoogleSheet(showFeedback = false) {
+      if (!GOOGLE_SCRIPT_URL) return;
+      setSyncStatus('syncing', 'Fetching from Sheets...');
+      try {
+        const response = await fetch(GOOGLE_SCRIPT_URL);
+        const data = await response.json();
+
+        if (data && data.status === 'success') {
+          // 1. Sync Members, Roles & Passcodes from Sheet
+          if (data.members && Array.isArray(data.members)) {
+            data.members.forEach(sm => {
+              const localUser = appState.users.find(u => 
+                u.name.trim().toLowerCase() === sm.name.trim().toLowerCase() ||
+                (sm.phone && u.mobile.replace(/\D/g, '') === sm.phone.toString().replace(/\D/g, ''))
+              );
+              if (localUser) {
+                if (sm.passcode) localUser.pin = sm.passcode.toString();
+                // If role in sheet is 'SN Team', reflect it locally (Ashish remains Admin)
+                if (!isUserAdmin(localUser)) {
+                  if (sm.role && sm.role.trim().toLowerCase() === 'sn team') {
+                    localUser.role = 'SN Team';
+                  } else {
+                    localUser.role = 'Member';
+                  }
+                }
+              } else {
+                // If new member in sheet not present locally, add them
+                const isAshish = sm.name.trim().toLowerCase() === 'ashish mittal';
+                const assignedRole = isAshish ? 'Admin' : (sm.role && sm.role.trim().toLowerCase() === 'sn team' ? 'SN Team' : 'Member');
+                appState.users.push({
+                  id: 'usr_' + Date.now() + Math.floor(Math.random() * 100),
+                  name: sm.name,
+                  mobile: sm.phone ? sm.phone.toString() : '',
+                  pin: sm.passcode ? sm.passcode.toString() : '1234',
+                  avatarColor: assignedRole === 'SN Team' ? 'bg-violet-600' : 'bg-slate-700',
+                  role: assignedRole,
+                  isAdmin: isAshish,
+                  status: 'approved',
+                  currentBook: 'The ONE Thing',
+                  completedBooks: [],
+                  bookBonusTotal: 0
+                });
+              }
+            });
+          }
+
+          // 2. Ingest Logs from Sheet into appState
+          if (data.logs && Array.isArray(data.logs)) {
+            data.logs.forEach(log => {
+              const user = appState.users.find(u => u.name.trim().toLowerCase() === log.memberName.trim().toLowerCase());
+              if (!user) return;
+
+              let dateStr = log.date;
+              if (dateStr instanceof Date || (typeof dateStr === 'string' && dateStr.includes('T'))) {
+                dateStr = formatLocalDate(new Date(dateStr));
+              }
+
+              if (log.habitKey === 'book_completed') {
+                if (!user.completedBooks) user.completedBooks = [];
+                const bookTitle = log.habitName.replace('Completed Book:', '').trim();
+                if (bookTitle && !user.completedBooks.includes(bookTitle)) {
+                  user.completedBooks.push(bookTitle);
+                }
+                user.bookBonusTotal = Math.max(user.bookBonusTotal || 0, user.completedBooks.length * 50);
+              } else if (log.habitKey.startsWith('d_')) {
+                const dayKey = `${user.id}_${dateStr}`;
+                if (!appState.logs[dayKey]) appState.logs[dayKey] = [];
+                if (!appState.logs[dayKey].includes(log.habitKey) && log.habitKey !== 'd_clean_sweep') {
+                  appState.logs[dayKey].push(log.habitKey);
+                }
+
+                if (log.habitKey === 'd_meditation' && log.details && log.details.startsWith('Gratitude & Affirmation:')) {
+                  const gratText = log.details.replace('Gratitude & Affirmation:', '').trim();
+                  if (!appState.gratitudeData) appState.gratitudeData = {};
+                  appState.gratitudeData[`${user.id}_${dateStr}`] = gratText;
+                }
+              } else if (log.habitKey.startsWith('p_')) {
+                const pKey = `${user.id}_${log.habitKey}_${getWeekKey()}`;
+                appState.periodicLogs[pKey] = true;
+              }
+            });
+          }
+
+          saveState();
+          renderApp();
+          setSyncStatus('synced', 'Synced with Sheets');
+          if (showFeedback) showToast('Live data successfully synced from Google Sheets!', 'cloud-check');
+        }
+      } catch (err) {
+        console.warn('Could not read from Google Sheets:', err);
+        setSyncStatus('offline', 'Offline (Local Only)');
+        if (showFeedback) showToast('Could not reach Google Sheets. Working in offline mode.', 'wifi-off');
+      }
+    }
+
+    function setSyncStatus(state, label) {
+      const icon = document.getElementById('sync-icon');
+      const text = document.getElementById('sync-status-label');
+      if (!icon || !text) return;
+
+      text.innerText = label;
+      if (state === 'syncing') {
+        icon.setAttribute('data-lucide', 'loader-2');
+        icon.className = 'w-4 h-4 text-amber-400 animate-spin';
+        text.className = 'hidden md:inline text-amber-300 text-[11px]';
+      } else if (state === 'synced') {
+        icon.setAttribute('data-lucide', 'cloud-check');
+        icon.className = 'w-4 h-4 text-emerald-400';
+        text.className = 'hidden md:inline text-emerald-300 text-[11px]';
+      } else {
+        icon.setAttribute('data-lucide', 'cloud-off');
+        icon.className = 'w-4 h-4 text-slate-400';
+        text.className = 'hidden md:inline text-slate-400 text-[11px]';
+      }
+      lucide.createIcons();
+    }
+
+    function handleAuthSubmit(e) {
+      e.preventDefault();
+      const name = document.getElementById('auth-name').value.trim();
+      const mobile = document.getElementById('auth-mobile').value.trim();
+      const pin = document.getElementById('auth-pin').value.trim();
+      const errBox = document.getElementById('auth-error-msg');
+
+      if (!name || !mobile || !pin) {
+        errBox.innerText = "Please fill name, mobile, and passcode.";
+        errBox.classList.remove('hidden');
+        return;
+      }
+
+      if (currentAuthTab === 'login') {
+        const found = appState.users.find(u => 
+          (u.mobile.replace(/\s+/g, '') === mobile.replace(/\s+/g, '') || u.name.toLowerCase() === name.toLowerCase()) &&
+          u.pin === pin
+        );
+
+        if (!found) {
+          errBox.innerText = "Invalid credentials. Use PIN '1234' for seed alumni or click Sign Up.";
+          errBox.classList.remove('hidden');
+          return;
+        }
+
+        if (found.status === 'pending') {
+          errBox.innerHTML = `⏳ <strong>Account Pending Approval</strong><br>Your registration is submitted and awaiting review from Admin (Ashish Mittal). Please contact Ashish directly.`;
+          errBox.classList.remove('hidden');
+          return;
+        }
+
+        appState.currentUser = found;
+        saveState();
+        authModalClose();
+        renderApp();
+        showToast(`Welcome back, ${found.name}!`, 'user-check');
+
+        // Check if user is still using default PIN or weak credentials
+        if (found.pin === '1234' || found.pin.length < 4) {
+          setTimeout(() => {
+            promptChangePasswordModal(true);
+          }, 450);
+        }
+      } else if (currentAuthTab === 'register') {
+        const exists = appState.users.some(u => 
+          u.mobile.replace(/\D/g, '') === mobile.replace(/\D/g, '') ||
+          u.name.toLowerCase() === name.toLowerCase()
+        );
+        if (exists) {
+          errBox.innerText = "An account with this name or mobile already exists. Please Sign In.";
+          errBox.classList.remove('hidden');
+          return;
+        }
+
+        const newUser = {
+          id: 'usr_' + Date.now(),
+          name,
+          mobile,
+          pin,
+          avatarColor: 'bg-emerald-600',
+          role: 'Member',
+          isAdmin: false,
+          status: 'pending',
+          registeredDate: formatLocalDate(new Date()),
+          currentBook: 'The ONE Thing',
+          completedBooks: [],
+          bookBonusTotal: 0
+        };
+
+        appState.users.push(newUser);
+        saveState();
+        authModalClose();
+        renderApp();
+
+        showToast(`Registration submitted! Awaiting approval from Admin (Ashish Mittal).`, 'clock');
+      }
+    }
+
+    function handleLogout() {
+      appState.currentUser = null;
+      saveState();
+      authModalClose();
+      renderApp();
+      showToast('Signed out', 'log-out');
+    }
+
+    function renderQuickUserList() {
+      const container = document.getElementById('quick-user-list');
+      container.innerHTML = '';
+
+      const sortedForSwitch = [...appState.users]
+        .filter(u => u.status !== 'pending')
+        .sort((a, b) => {
+          if (isUserAdmin(a)) return -1;
+          if (isUserAdmin(b)) return 1;
+          if (a.role === 'SN Team' && b.role !== 'SN Team') return -1;
+          if (b.role === 'SN Team' && a.role !== 'SN Team') return 1;
+          return a.name.localeCompare(b.name);
+        });
+
+      sortedForSwitch.forEach(user => {
+        const isCurrent = appState.currentUser && appState.currentUser.id === user.id;
+        const isAshish = isUserAdmin(user);
+        const div = document.createElement('div');
+        div.className = `flex items-center justify-between p-2 rounded-lg border text-xs cursor-pointer transition ${
+          isCurrent ? 'bg-cyan-950/70 border-cyan-500' : 'bg-slate-800/80 border-slate-700 hover:bg-slate-700'
+        }`;
+        div.onclick = () => {
+          appState.currentUser = user;
+          saveState();
+          authModalClose();
+          renderApp();
+          showToast(`Switched active profile to ${user.name}`, 'refresh-cw');
+          if (user.pin === '1234') {
+            setTimeout(() => {
+              promptChangePasswordModal(true);
+            }, 450);
+          }
+        };
+
+        const roleTag = renderRoleBadge(user.role, isAshish);
+
+        div.innerHTML = `
+          <div class="flex items-center space-x-2">
+            <div class="w-6 h-6 rounded-full ${user.avatarColor || 'bg-slate-600'} text-white flex items-center justify-center font-bold text-[10px]">
+              ${user.name.charAt(0)}
+            </div>
+            <div>
+              <div class="flex items-center gap-1.5">
+                <span class="font-semibold text-slate-200">${user.name}</span>
+                ${roleTag}
+              </div>
+              <span class="text-[10px] text-slate-400 block">${user.mobile}</span>
+            </div>
+          </div>
+          <span class="text-[10px] font-bold text-cyan-400">Select &rarr;</span>
+        `;
+        container.appendChild(div);
+      });
+    }
+
+    /* -------------------------------------------------------------
+       ADMIN & DATA MODAL
+    -------------------------------------------------------------- */
+    function toggleDataModal() {
+      document.getElementById('data-modal').classList.toggle('hidden');
+      lucide.createIcons();
+    }
+
+    function exportDataJSON() {
+      const str = "data:text/json;charset=utf-8," + encodeURIComponent(JSON.stringify(appState, null, 2));
+      const a = document.createElement('a');
+      a.setAttribute("href", str);
+      a.setAttribute("download", `SN_AYB_Habit_Backup_${formatLocalDate(new Date())}.json`);
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      showToast('Backup JSON exported!', 'download');
+    }
+
+    function importDataJSON(event) {
+      const file = event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = function(e) {
+        try {
+          const parsed = JSON.parse(e.target.result);
+          if (parsed.users) {
+            appState = { ...appState, ...parsed };
+            saveState();
+            renderApp();
+            toggleDataModal();
+            showToast('Backup successfully restored!', 'check-circle');
+          }
+        } catch (err) {
+          showToast('Invalid backup file.', 'alert-triangle');
+        }
+      };
+      reader.readAsText(file);
+    }
+
+    function resetToSampleData() {
+      appState = {
+        currentUser: SEED_USERS[0],
+        selectedDate: formatLocalDate(new Date()),
+        users: [...SEED_USERS],
+        dailyHabits: [...BASE_DAILY_HABITS],
+        periodicTargets: [...BASE_PERIODIC_TARGETS],
+        logs: generateSeedLogs(),
+        physicalActivityData: {},
+        gratitudeData: {},
+        periodicLogs: {},
+        filter: 'week'
+      };
+      saveState();
+      toggleDataModal();
+      renderApp();
+      showToast('Reset to default alumni cohort', 'rotate-ccw');
+    }
+
+    function showToast(text, iconName = 'info') {
+      const toast = document.getElementById('toast-msg');
+      document.getElementById('toast-text').innerText = text;
+      document.getElementById('toast-icon').setAttribute('data-lucide', iconName);
+      lucide.createIcons();
+      toast.classList.remove('translate-y-20', 'opacity-0');
+      toast.classList.add('translate-y-0', 'opacity-100');
+      setTimeout(() => {
+        toast.classList.remove('translate-y-0', 'opacity-100');
+        toast.classList.add('translate-y-20', 'opacity-0');
+      }, 3000);
+    }
+
+    function triggerConfettiCelebration() {
+      if (typeof confetti === 'function') {
+        confetti({
+          particleCount: 85,
+          spread: 75,
+          origin: { y: 0.65 },
+          colors: ['#06b6d4', '#fbbf24', '#38bdf8', '#f59e0b', '#22d3ee']
+        });
+      }
+    }
+
+    /* -------------------------------------------------------------
+       GOLDEN STARDUST / NIGHT SKY PARTICLES ANIMATION
+    -------------------------------------------------------------- */
+    function initStarfieldBackground() {
+      const canvas = document.getElementById('starfield-canvas');
+      if (!canvas) return;
+      const ctx = canvas.getContext('2d');
+      let stars = [];
+      let width = 0;
+      let height = 0;
+
+      function resize() {
+        width = canvas.width = window.innerWidth;
+        height = canvas.height = window.innerHeight;
+        createStars();
+      }
+
+      function createStars() {
+        stars = [];
+        const count = Math.floor((width * height) / 3600);
+        for (let i = 0; i < count; i++) {
+          const clusterBias = Math.random() < 0.65;
+          const x = clusterBias 
+            ? (Math.random() * 0.7 + 0.3) * width + (Math.random() - 0.5) * 180
+            : Math.random() * width;
+          const y = clusterBias
+            ? Math.random() * height * 0.75
+            : Math.random() * height;
+
+          const size = Math.random() * 1.8 + 0.4;
+          const baseAlpha = Math.random() * 0.65 + 0.25;
+          const isGold = Math.random() < 0.7;
+
+          stars.push({
+            x,
+            y,
+            size,
+            baseAlpha,
+            currentAlpha: baseAlpha,
+            twinkleSpeed: Math.random() * 0.025 + 0.008,
+            color: isGold 
+              ? `rgba(${235 + Math.floor(Math.random() * 20)}, ${190 + Math.floor(Math.random() * 45)}, ${40 + Math.floor(Math.random() * 60)}, `
+              : `rgba(255, 250, 225, `,
+            angle: Math.random() * Math.PI * 2
+          });
+        }
+      }
+
+      function animate() {
+        ctx.clearRect(0, 0, width, height);
+
+        for (let i = 0; i < stars.length; i++) {
+          const s = stars[i];
+          s.angle += s.twinkleSpeed;
+          s.currentAlpha = s.baseAlpha + Math.sin(s.angle) * 0.28;
+          if (s.currentAlpha < 0.1) s.currentAlpha = 0.1;
+          if (s.currentAlpha > 1.0) s.currentAlpha = 1.0;
+
+          ctx.fillStyle = s.color + s.currentAlpha + ')';
+          ctx.beginPath();
+          ctx.arc(s.x, s.y, s.size, 0, Math.PI * 2);
+          ctx.fill();
+
+          if (s.size > 1.4) {
+            ctx.fillStyle = s.color + (s.currentAlpha * 0.25) + ')';
+            ctx.beginPath();
+            ctx.arc(s.x, s.y, s.size * 2.2, 0, Math.PI * 2);
+            ctx.fill();
+          }
+        }
+
+        requestAnimationFrame(animate);
+      }
+
+      window.addEventListener('resize', resize);
+      resize();
+      animate();
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      initStarfieldBackground();
+      loadState();
+      renderApp();
+      syncWithGoogleSheet(false);
+    });
+  </script>
+</body>
+</html>
