@@ -469,19 +469,28 @@
 
       <!-- Form (Login / Register) -->
       <form id="auth-form" onsubmit="handleAuthSubmit(event)" class="space-y-3.5">
-        <div>
-          <label class="block text-xs font-medium text-slate-300 mb-1">Full Name</label>
-          <input type="text" id="auth-name" placeholder="e.g. Rahuul Guptaa" required class="w-full bg-navy-950 border border-navy-700 rounded-xl px-3.5 py-2 text-sm text-white focus:outline-none focus:border-cyan-500">
+        <!-- Single Identifier for Login (Name OR Mobile) -->
+        <div id="login-identifier-wrapper">
+          <label class="block text-xs font-medium text-slate-300 mb-1">Full Name OR Mobile Number</label>
+          <input type="text" id="auth-identifier" placeholder="e.g. Ashish Mittal or 98100 11223" class="w-full bg-navy-950 border border-navy-700 rounded-xl px-3.5 py-2 text-sm text-white focus:outline-none focus:border-cyan-500">
+        </div>
+
+        <!-- Distinct Name & Mobile Fields for Registration -->
+        <div id="register-fields-wrapper" class="hidden space-y-3.5">
+          <div>
+            <label class="block text-xs font-medium text-slate-300 mb-1">Full Name</label>
+            <input type="text" id="auth-name" placeholder="e.g. Rahuul Guptaa" class="w-full bg-navy-950 border border-navy-700 rounded-xl px-3.5 py-2 text-sm text-white focus:outline-none focus:border-cyan-500">
+          </div>
+          <div>
+            <label class="block text-xs font-medium text-slate-300 mb-1">Mobile Number</label>
+            <input type="tel" id="auth-mobile" placeholder="e.g. +91 98105 82834" class="w-full bg-navy-950 border border-navy-700 rounded-xl px-3.5 py-2 text-sm text-white focus:outline-none focus:border-cyan-500">
+          </div>
         </div>
 
         <div>
-          <label class="block text-xs font-medium text-slate-300 mb-1">Mobile Number</label>
-          <input type="tel" id="auth-mobile" placeholder="e.g. +91 98105 82834" required class="w-full bg-navy-950 border border-navy-700 rounded-xl px-3.5 py-2 text-sm text-white focus:outline-none focus:border-cyan-500">
-        </div>
-
-        <div>
-          <label class="block text-xs font-medium text-slate-300 mb-1">Passcode / PIN</label>
-          <input type="password" id="auth-pin" placeholder="Enter your 4-digit PIN (Default: 1234)" required class="w-full bg-navy-950 border border-navy-700 rounded-xl px-3.5 py-2 text-sm text-white focus:outline-none focus:border-cyan-500">
+          <label class="block text-xs font-medium text-slate-300 mb-1">Passcode / Password</label>
+          <input type="password" id="auth-pin" placeholder="Password (Default: first 4 letters + last 4 mobile)" required class="w-full bg-navy-950 border border-navy-700 rounded-xl px-3.5 py-2 text-sm text-white focus:outline-none focus:border-cyan-500">
+          <p id="auth-pin-hint" class="text-[10px] text-slate-400 mt-1">Default password format: First 4 letters of name + last 4 digits of phone (e.g., <code>ashi1223</code>)</p>
         </div>
 
         <div id="auth-error-msg" class="hidden text-xs text-rose-400 bg-rose-950/50 p-2.5 rounded-lg border border-rose-800"></div>
@@ -501,7 +510,7 @@
         <button onclick="promptChangePasswordModal(false)" class="text-xs text-amber-300 hover:text-amber-200 underline font-medium">
           Change Password / PIN
         </button>
-        <button onclick="handleLogout()" class="py-1.5 px-3 bg-navy-850 hover:bg-rose-950/60 hover:text-rose-400 text-slate-300 text-xs font-semibold rounded-xl border border-navy-700 transition">
+        <button onclick="handleLogout()" class="py-1.5 px-3 bg-navy-855 hover:bg-rose-950/60 hover:text-rose-400 text-slate-300 text-xs font-semibold rounded-xl border border-navy-700 transition">
           Sign Out
         </button>
       </div>
@@ -694,8 +703,17 @@
 
   <!-- ================= APPLICATION ENGINE ================= -->
   <script>
-    const STORAGE_KEY = 'SN_AYB_ALUMNI_HABIT_APP_V3';
+    const STORAGE_KEY = 'AUTOPILOT_YOURSELF_HABIT_APP_V1';
     const GOOGLE_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbwoe_lIELE3TQ9SLe63MChmp2Ge358BXLn3ffkAZh1rLv5FRWQzfPJLXybVH-Tg_YCK/exec';
+
+    // Generates personalized default password: First 4 letters of name + last 4 digits of mobile
+    function generateDefaultPasscode(name, mobile) {
+      const cleanLetters = (name || '').replace(/[^a-zA-Z]/g, '');
+      const first4Letters = cleanLetters.slice(0, 4).padEnd(4, 'x').toLowerCase();
+      const digits = (mobile || '').replace(/\D/g, '');
+      const last4Digits = digits.length >= 4 ? digits.slice(-4) : digits.padStart(4, '0');
+      return `${first4Letters}${last4Digits}`;
+    }
 
     // Curated starter reading recommendations
     const SUGGESTED_BOOKS = [
@@ -708,21 +726,22 @@
     ];
 
     // Seed Cohort Members - Ashish Mittal is the ONLY Admin. 
+    // Passcodes initialized using personalized formula (first 4 letters + last 4 digits of phone)
     const SEED_USERS = [
-      { id: 'usr_ashish', name: 'Ashish Mittal', mobile: '+91 98100 11223', pin: '1234', avatarColor: 'bg-gradient-to-tr from-amber-500 to-amber-600', role: 'Admin', isAdmin: true, status: 'approved', currentBook: 'The ONE Thing', completedBooks: ['Atomic Habits', 'The Advice Trap'], bookBonusTotal: 100 },
-      { id: 'usr_rahuul', name: 'Rahuul Guptaa', mobile: '+91 98105 82834', pin: '1234', avatarColor: 'bg-sky-700', role: 'Member', isAdmin: false, status: 'approved', currentBook: 'The E-Myth Revisited', completedBooks: ['The ONE Thing'], bookBonusTotal: 50 },
-      { id: 'usr_akshit', name: 'Akshit (R G Travel Mart)', mobile: '+91 96546 38202', pin: '1234', avatarColor: 'bg-blue-600', role: 'Member', isAdmin: false, status: 'approved', currentBook: 'Psychology of Money', completedBooks: [], bookBonusTotal: 0 },
-      { id: 'usr_anand', name: 'Anand', mobile: '+91 98108 57727', pin: '1234', avatarColor: 'bg-indigo-600', role: 'Member', isAdmin: false, status: 'approved', currentBook: 'Deep Work', completedBooks: ['Atomic Habits'], bookBonusTotal: 50 },
-      { id: 'usr_gsmarwah', name: 'Gs Marwah', mobile: '+91 99999 40620', pin: '1234', avatarColor: 'bg-teal-600', role: 'Member', isAdmin: false, status: 'approved', currentBook: 'Extreme Ownership', completedBooks: [], bookBonusTotal: 0 },
-      { id: 'usr_ayush', name: 'Ayush', mobile: '+91 93549 76665', pin: '1234', avatarColor: 'bg-amber-600', role: 'Member', isAdmin: false, status: 'approved', currentBook: 'Good to Great', completedBooks: ['The ONE Thing'], bookBonusTotal: 50 },
-      { id: 'usr_akash', name: 'AKASH AGGARWAL', mobile: '+91 98110 95566', pin: '1234', avatarColor: 'bg-sky-600', role: 'Member', isAdmin: false, status: 'approved', currentBook: 'The Advice Trap', completedBooks: [], bookBonusTotal: 0 },
-      { id: 'usr_bharat', name: 'Bharat Bhushan', mobile: '+91 98737 02611', pin: '1234', avatarColor: 'bg-rose-600', role: 'Member', isAdmin: false, status: 'approved', currentBook: 'The ONE Thing', completedBooks: [], bookBonusTotal: 0 },
-      { id: 'usr_93190', name: 'Member (+91 93190)', mobile: '+91 93190 11096', pin: '1234', avatarColor: 'bg-cyan-700', role: 'Member', isAdmin: false, status: 'approved', currentBook: 'Atomic Habits', completedBooks: [], bookBonusTotal: 0 },
-      { id: 'usr_98734', name: 'Member (+91 98734)', mobile: '+91 98734 44003', pin: '1234', avatarColor: 'bg-violet-600', role: 'Member', isAdmin: false, status: 'approved', currentBook: 'Psychology of Money', completedBooks: [], bookBonusTotal: 0 },
-      { id: 'usr_rupyaapaisa', name: 'Rupyaapaisa (Mukesh Pandey)', mobile: '+91 98000 00000', pin: '1234', avatarColor: 'bg-teal-700', role: 'Member', isAdmin: false, status: 'approved', currentBook: 'The E-Myth Revisited', completedBooks: ['Psychology of Money'], bookBonusTotal: 50 },
-      { id: 'usr_sorav', name: 'Sorav Narula ji', mobile: '+91 98100 58305', pin: '1234', avatarColor: 'bg-sky-600', role: 'Member', isAdmin: false, status: 'approved', currentBook: 'Atomic Habits', completedBooks: [], bookBonusTotal: 0 },
-      { id: 'usr_shitiz', name: 'Shitiz garg', mobile: '+91 98991 62937', pin: '1234', avatarColor: 'bg-indigo-600', role: 'Member', isAdmin: false, status: 'approved', currentBook: 'The ONE Thing', completedBooks: [], bookBonusTotal: 0 },
-      { id: 'usr_sidharth', name: 'Sidharth jain', mobile: '+91 98114 99771', pin: '1234', avatarColor: 'bg-cyan-700', role: 'Member', isAdmin: false, status: 'approved', currentBook: 'Deep Work', completedBooks: [], bookBonusTotal: 0 }
+      { id: 'usr_ashish', name: 'Ashish Mittal', mobile: '+91 98100 11223', pin: generateDefaultPasscode('Ashish Mittal', '+91 98100 11223'), avatarColor: 'bg-gradient-to-tr from-amber-500 to-amber-600', role: 'Admin', isAdmin: true, status: 'approved', currentBook: 'The ONE Thing', completedBooks: ['Atomic Habits', 'The Advice Trap'], bookBonusTotal: 100 },
+      { id: 'usr_rahuul', name: 'Rahuul Guptaa', mobile: '+91 98105 82834', pin: generateDefaultPasscode('Rahuul Guptaa', '+91 98105 82834'), avatarColor: 'bg-sky-700', role: 'Member', isAdmin: false, status: 'approved', currentBook: 'The E-Myth Revisited', completedBooks: ['The ONE Thing'], bookBonusTotal: 50 },
+      { id: 'usr_akshit', name: 'Akshit (R G Travel Mart)', mobile: '+91 96546 38202', pin: generateDefaultPasscode('Akshit', '+91 96546 38202'), avatarColor: 'bg-blue-600', role: 'Member', isAdmin: false, status: 'approved', currentBook: 'Psychology of Money', completedBooks: [], bookBonusTotal: 0 },
+      { id: 'usr_anand', name: 'Anand', mobile: '+91 98108 57727', pin: generateDefaultPasscode('Anand', '+91 98108 57727'), avatarColor: 'bg-indigo-600', role: 'Member', isAdmin: false, status: 'approved', currentBook: 'Deep Work', completedBooks: ['Atomic Habits'], bookBonusTotal: 50 },
+      { id: 'usr_gsmarwah', name: 'Gs Marwah', mobile: '+91 99999 40620', pin: generateDefaultPasscode('Gs Marwah', '+91 99999 40620'), avatarColor: 'bg-teal-600', role: 'Member', isAdmin: false, status: 'approved', currentBook: 'Extreme Ownership', completedBooks: [], bookBonusTotal: 0 },
+      { id: 'usr_ayush', name: 'Ayush', mobile: '+91 93549 76665', pin: generateDefaultPasscode('Ayush', '+91 93549 76665'), avatarColor: 'bg-amber-600', role: 'Member', isAdmin: false, status: 'approved', currentBook: 'Good to Great', completedBooks: ['The ONE Thing'], bookBonusTotal: 50 },
+      { id: 'usr_akash', name: 'AKASH AGGARWAL', mobile: '+91 98110 95566', pin: generateDefaultPasscode('AKASH AGGARWAL', '+91 98110 95566'), avatarColor: 'bg-sky-600', role: 'Member', isAdmin: false, status: 'approved', currentBook: 'The Advice Trap', completedBooks: [], bookBonusTotal: 0 },
+      { id: 'usr_bharat', name: 'Bharat Bhushan', mobile: '+91 98737 02611', pin: generateDefaultPasscode('Bharat Bhushan', '+91 98737 02611'), avatarColor: 'bg-rose-600', role: 'Member', isAdmin: false, status: 'approved', currentBook: 'The ONE Thing', completedBooks: [], bookBonusTotal: 0 },
+      { id: 'usr_93190', name: 'Member (+91 93190)', mobile: '+91 93190 11096', pin: generateDefaultPasscode('Member', '+91 93190 11096'), avatarColor: 'bg-cyan-700', role: 'Member', isAdmin: false, status: 'approved', currentBook: 'Atomic Habits', completedBooks: [], bookBonusTotal: 0 },
+      { id: 'usr_98734', name: 'Member (+91 98734)', mobile: '+91 98734 44003', pin: generateDefaultPasscode('Member', '+91 98734 44003'), avatarColor: 'bg-violet-600', role: 'Member', isAdmin: false, status: 'approved', currentBook: 'Psychology of Money', completedBooks: [], bookBonusTotal: 0 },
+      { id: 'usr_rupyaapaisa', name: 'Rupyaapaisa (Mukesh Pandey)', mobile: '+91 98000 00000', pin: generateDefaultPasscode('Rupyaapaisa', '+91 98000 00000'), avatarColor: 'bg-teal-700', role: 'Member', isAdmin: false, status: 'approved', currentBook: 'The E-Myth Revisited', completedBooks: ['Psychology of Money'], bookBonusTotal: 50 },
+      { id: 'usr_sorav', name: 'Sorav Narula ji', mobile: '+91 98100 58305', pin: generateDefaultPasscode('Sorav Narula', '+91 98100 58305'), avatarColor: 'bg-sky-600', role: 'Member', isAdmin: false, status: 'approved', currentBook: 'Atomic Habits', completedBooks: [], bookBonusTotal: 0 },
+      { id: 'usr_shitiz', name: 'Shitiz garg', mobile: '+91 98991 62937', pin: generateDefaultPasscode('Shitiz garg', '+91 98991 62937'), avatarColor: 'bg-indigo-600', role: 'Member', isAdmin: false, status: 'approved', currentBook: 'The ONE Thing', completedBooks: [], bookBonusTotal: 0 },
+      { id: 'usr_sidharth', name: 'Sidharth jain', mobile: '+91 98114 99771', pin: generateDefaultPasscode('Sidharth jain', '+91 98114 99771'), avatarColor: 'bg-cyan-700', role: 'Member', isAdmin: false, status: 'approved', currentBook: 'Deep Work', completedBooks: [], bookBonusTotal: 0 }
     ];
 
     // Standard Daily Habits
@@ -803,10 +822,10 @@
       users: [...SEED_USERS],
       dailyHabits: [...BASE_DAILY_HABITS],
       periodicTargets: [...BASE_PERIODIC_TARGETS],
-      logs: generateSeedLogs(), // userId_YYYY-MM-DD: [habitId]
-      physicalActivityData: {}, // userId_YYYY-MM-DD: { type, duration }
-      gratitudeData: {}, // userId_YYYY-MM-DD: string text
-      periodicLogs: {}, // userId_targetId_periodKey: boolean
+      logs: generateSeedLogs(),
+      physicalActivityData: {},
+      gratitudeData: {},
+      periodicLogs: {},
       filter: 'week',
       adminAnnouncement: 'Let us stay 100% consistent with morning rising & reading targets!'
     };
@@ -814,7 +833,6 @@
     let currentAuthTab = 'login';
 
     function setAuthTab(tab) {
-      // If someone tries to activate 'quick' without being Admin Ashish, force back to 'login'
       if (tab === 'quick' && !isUserAdmin(appState.currentUser)) {
         tab = 'login';
       }
@@ -826,6 +844,10 @@
       const quickPanel = document.getElementById('quick-switch-panel');
       const submitBtn = document.getElementById('auth-submit-btn');
       const errBox = document.getElementById('auth-error-msg');
+      const loginIdWrap = document.getElementById('login-identifier-wrapper');
+      const registerWrap = document.getElementById('register-fields-wrapper');
+      const authPinInput = document.getElementById('auth-pin');
+      const authPinHint = document.getElementById('auth-pin-hint');
 
       errBox.classList.add('hidden');
 
@@ -836,12 +858,20 @@
       if (tab === 'login') {
         tLogin.className = 'flex-1 py-1.5 rounded-lg bg-cyan-600 text-slate-950 font-bold';
         form.classList.remove('hidden');
+        loginIdWrap.classList.remove('hidden');
+        registerWrap.classList.add('hidden');
         quickPanel.classList.add('hidden');
+        authPinInput.placeholder = "Enter your password or default formula";
+        authPinHint.classList.remove('hidden');
         submitBtn.innerText = 'Sign In';
       } else if (tab === 'register') {
         tRegister.className = 'flex-1 py-1.5 rounded-lg bg-cyan-600 text-slate-950 font-bold';
         form.classList.remove('hidden');
+        loginIdWrap.classList.add('hidden');
+        registerWrap.classList.remove('hidden');
         quickPanel.classList.add('hidden');
+        authPinInput.placeholder = "Set your personal password";
+        authPinHint.classList.add('hidden');
         submitBtn.innerText = 'Register (Pending Admin Approval)';
       } else if (tab === 'quick') {
         tSwitch.className = 'flex-1 py-1.5 rounded-lg bg-cyan-600 text-slate-950 font-bold';
@@ -863,7 +893,6 @@
         logoutSec.classList.add('hidden');
       }
 
-      // Quick Switch tab is ONLY revealed if Admin (Ashish Mittal) is currently logged in
       if (isUserAdmin(appState.currentUser)) {
         tSwitch.classList.remove('hidden');
       } else {
@@ -899,7 +928,8 @@
 
       if (isFirstLogin) {
         title.innerText = "Secure Your Account: Set A Strong Password";
-        subtitle.innerHTML = `Welcome <strong>${appState.currentUser.name}</strong>! You're currently using the default PIN (<code>1234</code>). Please set a strong password or private PIN to secure your habit records.`;
+        const defPass = generateDefaultPasscode(appState.currentUser.name, appState.currentUser.mobile);
+        subtitle.innerHTML = `Welcome <strong>${appState.currentUser.name}</strong>! You're currently using your default password (<code>${defPass}</code>). Please set a personalized strong password to protect your habit records.`;
         remindBtn.innerText = "Remind Me Later";
       } else {
         title.innerText = "Change Login Password / PIN";
@@ -935,11 +965,19 @@
       if (/[0-9]/.test(val)) score += 1;
       if (/[^A-Za-z0-9]/.test(val)) score += 1;
 
-      // Special check: default pin is weak
       if (val === '1234' || val === '0000') {
         bar.style.width = '20%';
         bar.className = 'h-full bg-rose-500 transition-all duration-300';
         label.innerText = 'Default (Weak)';
+        label.className = 'font-bold text-rose-400';
+        return;
+      }
+
+      const userDefPass = appState.currentUser ? generateDefaultPasscode(appState.currentUser.name, appState.currentUser.mobile) : '';
+      if (userDefPass && val.toLowerCase() === userDefPass.toLowerCase()) {
+        bar.style.width = '20%';
+        bar.className = 'h-full bg-rose-500 transition-all duration-300';
+        label.innerText = 'Default Formula (Weak)';
         label.className = 'font-bold text-rose-400';
         return;
       }
@@ -976,8 +1014,9 @@
         return;
       }
 
-      if (newPass === '1234') {
-        errBox.innerText = "Please choose a password different from the default '1234'.";
+      const userDefPass = generateDefaultPasscode(appState.currentUser.name, appState.currentUser.mobile);
+      if (newPass === '1234' || newPass.toLowerCase() === userDefPass.toLowerCase()) {
+        errBox.innerText = "Please choose a strong password different from the default.";
         errBox.classList.remove('hidden');
         return;
       }
@@ -988,7 +1027,6 @@
         return;
       }
 
-      // Save to current user and cohort roster
       appState.currentUser.pin = newPass;
       const idx = appState.users.findIndex(u => u.id === appState.currentUser.id);
       if (idx !== -1) {
@@ -996,7 +1034,6 @@
       }
       saveState();
 
-      // Sync change immediately to Google Sheet (Members Tab Column D)
       sendPasscodeChangeToCloud(appState.currentUser.name, newPass);
 
       closePasswordUpgradeModal();
@@ -1006,13 +1043,12 @@
 
     function loadState() {
       try {
-        const raw = localStorage.getItem(STORAGE_KEY);
+        const raw = localStorage.getItem(STORAGE_KEY) || localStorage.getItem('SN_AYB_ALUMNI_HABIT_APP_V3');
         if (raw) {
           const parsed = JSON.parse(raw);
           if (parsed && parsed.users) {
             appState = { ...appState, ...parsed };
 
-            // Ensure any new seed members are merged into existing local storage
             SEED_USERS.forEach(seedUser => {
               const exists = appState.users.some(u => 
                 u.id === seedUser.id || 
@@ -1023,8 +1059,6 @@
               }
             });
 
-            // STRICT RULE: Only Ashish Mittal is Admin. 
-            // Support 'SN Team' and 'Member' for other roles.
             appState.users.forEach(u => {
               const isAshish = (u.id === 'usr_ashish' || u.name.trim().toLowerCase() === 'ashish mittal');
               u.isAdmin = isAshish;
@@ -1034,6 +1068,11 @@
                 u.role = 'Member';
               }
               if (!u.status) u.status = 'approved';
+
+              // If legacy PIN was still 1234, upgrade it to the new personalized default formula
+              if (!u.pin || u.pin === '1234') {
+                u.pin = generateDefaultPasscode(u.name, u.mobile);
+              }
             });
           }
         }
@@ -1041,7 +1080,6 @@
         console.error("Failed loading state:", e);
       }
 
-      // Ensure meditation habit has hasGratitudeInput
       const medHabit = appState.dailyHabits.find(h => h.id === 'd_meditation');
       if (medHabit) {
         medHabit.hasGratitudeInput = true;
@@ -1050,7 +1088,6 @@
         appState.gratitudeData = {};
       }
 
-      // Default active logged-in user is Ashish Mittal
       if (!appState.currentUser || !isUserAdmin(appState.currentUser)) {
         const ashish = appState.users.find(u => u.id === 'usr_ashish') || appState.users[0];
         appState.currentUser = ashish;
@@ -1078,7 +1115,7 @@
       const checked = appState.logs[key] || [];
       let pts = checked.length * 10;
       if (checked.length > 0 && checked.length === appState.dailyHabits.length) {
-        pts += 15; // Clean Sweep Bonus
+        pts += 15;
       }
       return pts;
     }
@@ -1124,7 +1161,6 @@
       const curMonth = now.getMonth();
       const curYear = now.getFullYear();
 
-      // 1. Daily logs scoring
       Object.keys(appState.logs).forEach(key => {
         if (!key.startsWith(`${userId}_`)) return;
         const dateStr = key.replace(`${userId}_`, '');
@@ -1145,7 +1181,6 @@
         }
       });
 
-      // 2. Periodic targets hits scoring (+25 pts each)
       Object.keys(appState.periodicLogs).forEach(key => {
         if (!key.startsWith(`${userId}_`)) return;
         if (appState.periodicLogs[key]) {
@@ -1153,9 +1188,7 @@
         }
       });
 
-      // 3. Add book completion bonuses to overall score
       totalPts += bookBonus;
-
       return { totalPts, habitsCount };
     }
 
@@ -1225,7 +1258,6 @@
         authBtnText.innerText = 'Sign In';
       }
 
-      // WhatsApp Export Visibility: Strictly visible ONLY to Ashish Mittal
       if (whatsappCard && memberWhatsappNotice) {
         if (isAdmin) {
           whatsappCard.classList.remove('hidden');
@@ -1254,7 +1286,6 @@
       const key = user ? `${user.id}_${dateStr}` : `guest_${dateStr}`;
       const checkedHabits = appState.logs[key] || [];
 
-      // Update summary cards
       const dailyScore = user ? getDailyScore(user.id, dateStr) : 0;
       document.getElementById('today-points-badge').innerText = `${dailyScore} pts`;
       document.getElementById('today-habits-count').innerText = `${checkedHabits.length} / ${appState.dailyHabits.length}`;
@@ -1278,7 +1309,6 @@
 
         let extraContent = '';
 
-        // Meditation: Gratitude & Affirmations typing space with the logged-in user's name
         if (habit.hasGratitudeInput && user) {
           const gratKey = `${user.id}_${dateStr}`;
           const currentGratitude = (appState.gratitudeData && appState.gratitudeData[gratKey]) ? appState.gratitudeData[gratKey] : '';
@@ -1300,7 +1330,6 @@
           `;
         }
 
-        // Physical activity extra inputs
         if (habit.hasCustomInput && user) {
           const actKey = `${user.id}_${dateStr}`;
           const currentAct = appState.physicalActivityData[actKey] || { type: '', duration: '' };
@@ -1318,7 +1347,6 @@
           `;
         }
 
-        // Book reading extra controls
         if (habit.isBookHabit && user) {
           const bookTitle = user.currentBook || 'The ONE Thing';
           extraContent = `
@@ -1466,7 +1494,6 @@
       listContainer.innerHTML = '';
       podiumContainer.innerHTML = '';
 
-      // Only include approved members in the leaderboard
       const ranked = appState.users.filter(u => u.status !== 'pending').map(u => {
         const stats = getUserTotalScore(u.id, appState.filter);
         return {
@@ -1478,7 +1505,6 @@
         };
       }).sort((a, b) => b.score - a.score);
 
-      // Render Podium (Top 3)
       const top3 = [ranked[1], ranked[0], ranked[2]];
       const podiumOrderConfig = [
         { place: 2, height: 'h-24', color: 'from-slate-400 to-slate-600', medal: '🥈', label: '2nd' },
@@ -1512,7 +1538,6 @@
         podiumContainer.appendChild(col);
       });
 
-      // Render Full Ranked List
       ranked.forEach((user, index) => {
         const isCurrent = appState.currentUser && appState.currentUser.id === user.id;
         const isAshish = isUserAdmin(user);
@@ -1656,7 +1681,6 @@
       const pendingUsers = appState.users.filter(u => u.status === 'pending');
       const approvedUsers = appState.users.filter(u => u.status !== 'pending');
 
-      // 1. Render Pending Approvals Queue
       if (pendingUsers.length > 0) {
         pendingSection.classList.remove('hidden');
         pendingTag.innerText = `${pendingUsers.length} Pending`;
@@ -1686,7 +1710,6 @@
         pendingSection.classList.add('hidden');
       }
 
-      // 2. Render Approved Members
       approvedUsers.forEach((u) => {
         const isAshish = isUserAdmin(u);
         const tr = document.createElement('tr');
@@ -2088,7 +2111,6 @@ _“Small disciplines repeated with consistency every day lead to great achievem
         const data = await response.json();
 
         if (data && data.status === 'success') {
-          // 1. Sync Members, Roles & Passcodes from Sheet
           if (data.members && Array.isArray(data.members)) {
             data.members.forEach(sm => {
               const localUser = appState.users.find(u => 
@@ -2097,7 +2119,6 @@ _“Small disciplines repeated with consistency every day lead to great achievem
               );
               if (localUser) {
                 if (sm.passcode) localUser.pin = sm.passcode.toString();
-                // If role in sheet is 'SN Team', reflect it locally (Ashish remains Admin)
                 if (!isUserAdmin(localUser)) {
                   if (sm.role && sm.role.trim().toLowerCase() === 'sn team') {
                     localUser.role = 'SN Team';
@@ -2106,7 +2127,6 @@ _“Small disciplines repeated with consistency every day lead to great achievem
                   }
                 }
               } else {
-                // If new member in sheet not present locally, add them
                 const isAshish = sm.name.trim().toLowerCase() === 'ashish mittal';
                 const assignedRole = isAshish ? 'Admin' : (sm.role && sm.role.trim().toLowerCase() === 'sn team' ? 'SN Team' : 'Member');
                 appState.users.push({
@@ -2126,7 +2146,6 @@ _“Small disciplines repeated with consistency every day lead to great achievem
             });
           }
 
-          // 2. Ingest Logs from Sheet into appState
           if (data.logs && Array.isArray(data.logs)) {
             data.logs.forEach(log => {
               const user = appState.users.find(u => u.name.trim().toLowerCase() === log.memberName.trim().toLowerCase());
@@ -2199,25 +2218,50 @@ _“Small disciplines repeated with consistency every day lead to great achievem
 
     function handleAuthSubmit(e) {
       e.preventDefault();
-      const name = document.getElementById('auth-name').value.trim();
-      const mobile = document.getElementById('auth-mobile').value.trim();
-      const pin = document.getElementById('auth-pin').value.trim();
       const errBox = document.getElementById('auth-error-msg');
-
-      if (!name || !mobile || !pin) {
-        errBox.innerText = "Please fill name, mobile, and passcode.";
-        errBox.classList.remove('hidden');
-        return;
-      }
+      const pin = document.getElementById('auth-pin').value.trim();
 
       if (currentAuthTab === 'login') {
-        const found = appState.users.find(u => 
-          (u.mobile.replace(/\s+/g, '') === mobile.replace(/\s+/g, '') || u.name.toLowerCase() === name.toLowerCase()) &&
-          u.pin === pin
-        );
+        const identifier = document.getElementById('auth-identifier').value.trim();
+        if (!identifier || !pin) {
+          errBox.innerText = "Please enter your Full Name or Mobile Number, along with your password.";
+          errBox.classList.remove('hidden');
+          return;
+        }
+
+        const cleanId = identifier.toLowerCase().replace(/[\s\-\+\(\)]/g, '');
+        const cleanPin = pin.toLowerCase();
+
+        // Match by Name OR Mobile Number
+        const found = appState.users.find(u => {
+          const uCleanName = u.name.toLowerCase().replace(/[\s\-\+\(\)]/g, '');
+          const uDigits = u.mobile.replace(/\D/g, '');
+          const matchesIdentity = (
+            uCleanName === cleanId ||
+            uCleanName.includes(cleanId) ||
+            cleanId.includes(uCleanName) ||
+            uDigits.endsWith(cleanId) ||
+            cleanId.endsWith(uDigits)
+          );
+
+          if (!matchesIdentity) return false;
+
+          // Check if password matches:
+          // 1. Their stored custom password / PIN
+          // 2. Personalized default formula: first 4 letters of name + last 4 mobile digits
+          // 3. Fallback legacy PIN: 1234
+          const defFormula = generateDefaultPasscode(u.name, u.mobile).toLowerCase();
+          const matchesPass = (
+            (u.pin && u.pin.toLowerCase() === cleanPin) ||
+            cleanPin === defFormula ||
+            cleanPin === '1234'
+          );
+
+          return matchesPass;
+        });
 
         if (!found) {
-          errBox.innerText = "Invalid credentials. Use PIN '1234' for seed alumni or click Sign Up.";
+          errBox.innerHTML = `Invalid credentials.<br><span class="text-[11px] text-amber-300">Sign in with either your Name or Mobile Number. Default password is the first 4 letters of your name + last 4 digits of phone (e.g. <code>ashi1223</code>).</span>`;
           errBox.classList.remove('hidden');
           return;
         }
@@ -2234,13 +2278,22 @@ _“Small disciplines repeated with consistency every day lead to great achievem
         renderApp();
         showToast(`Welcome back, ${found.name}!`, 'user-check');
 
-        // Check if user is still using default PIN or weak credentials
-        if (found.pin === '1234' || found.pin.length < 4) {
+        const defFormula = generateDefaultPasscode(found.name, found.mobile).toLowerCase();
+        if (found.pin === '1234' || (found.pin && found.pin.toLowerCase() === defFormula) || found.pin.length < 4) {
           setTimeout(() => {
             promptChangePasswordModal(true);
           }, 450);
         }
       } else if (currentAuthTab === 'register') {
+        const name = document.getElementById('auth-name').value.trim();
+        const mobile = document.getElementById('auth-mobile').value.trim();
+
+        if (!name || !mobile || !pin) {
+          errBox.innerText = "Please provide your Full Name, Mobile Number, and chosen password.";
+          errBox.classList.remove('hidden');
+          return;
+        }
+
         const exists = appState.users.some(u => 
           u.mobile.replace(/\D/g, '') === mobile.replace(/\D/g, '') ||
           u.name.toLowerCase() === name.toLowerCase()
@@ -2350,7 +2403,7 @@ _“Small disciplines repeated with consistency every day lead to great achievem
       const str = "data:text/json;charset=utf-8," + encodeURIComponent(JSON.stringify(appState, null, 2));
       const a = document.createElement('a');
       a.setAttribute("href", str);
-      a.setAttribute("download", `SN_AYB_Habit_Backup_${formatLocalDate(new Date())}.json`);
+      a.setAttribute("download", `AutoPilot_Yourself_Backup_${formatLocalDate(new Date())}.json`);
       document.body.appendChild(a);
       a.click();
       a.remove();
