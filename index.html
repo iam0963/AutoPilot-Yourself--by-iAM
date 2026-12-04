@@ -127,6 +127,12 @@
           <span id="sync-status-label" class="hidden md:inline text-emerald-300 text-[11px]">Cloud Synced</span>
         </button>
 
+        <!-- Compact 5W1H Delegation Button (SN Method removed, clean & concise) -->
+        <button onclick="openParchiModal()" class="flex items-center space-x-1.5 text-xs font-bold bg-gradient-to-r from-amber-500 via-amber-400 to-yellow-300 hover:from-amber-400 hover:to-yellow-200 text-slate-950 px-3 py-1.5 rounded-lg transition duration-150 shadow-md shadow-amber-950/40 border border-amber-300/60" title="Create 5W1H Delegation Parchi">
+          <span class="text-sm">📋</span>
+          <span class="tracking-tight">5W1H Parchi</span>
+        </button>
+
         <button id="btn-auth-action" onclick="authModalOpen()" class="flex items-center space-x-1.5 text-xs sm:text-sm font-semibold bg-gradient-to-r from-cyan-600 to-cyan-500 hover:from-cyan-500 hover:to-cyan-400 text-slate-950 px-3.5 py-1.5 rounded-lg transition duration-150 shadow-md shadow-cyan-900/40 font-bold">
           <i data-lucide="user-check" class="w-4 h-4"></i>
           <span id="btn-auth-text">Sign In / Switch</span>
@@ -146,15 +152,16 @@
         <div>
           <div class="flex items-center gap-2 text-amber-300 font-semibold text-xs tracking-wider uppercase">
             <span class="w-2 h-2 rounded-full bg-amber-400 animate-ping"></span>
-            Executive Cohort Sprint &bull; AutoPilot Yourself - YOU are the 🔑
+            <span id="hero-tagline">Executive Cohort Sprint &bull; AutoPilot Yourself - YOU are the 🔑</span>
+            <span id="hero-custom-badge" class="hidden text-[9px] bg-amber-500/20 text-amber-300 border border-amber-500/40 px-1.5 py-0.5 rounded-full font-bold">Admin Focus</span>
           </div>
-          <h1 class="text-2xl sm:text-3xl font-extrabold text-white font-display mt-1.5 tracking-tight">
+          <h1 id="hero-headline" class="text-2xl sm:text-3xl font-extrabold text-white font-display mt-1.5 tracking-tight transition-all duration-300">
             Practice, Get Feedback, Adapt, Repeat.
           </h1>
-          <p class="text-amber-200/90 text-sm font-medium mt-1">
+          <p id="hero-subheadline" class="text-amber-200/90 text-sm font-medium mt-1 transition-all duration-300">
             Embrace The Journey. <span class="text-cyan-300 font-bold">Believe In The Process.</span>
           </p>
-          <p class="text-slate-300 text-xs max-w-xl mt-1">
+          <p id="hero-description" class="text-slate-300 text-xs max-w-xl mt-1">
             Log your daily habits, devotion time &amp; reading. Clear periodic targets (TAM, ERP/FMS, Scheduling) to lead the cohort!
           </p>
         </div>
@@ -181,7 +188,7 @@
   </section>
 
   <!-- ================= MAIN LAYOUT ================= -->
-  <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-8 w-full flex-grow">
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-6 w-full flex-grow">
     <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
       
       <!-- LEFT COLUMN: DAILY & PERIODIC HABIT PORTAL (lg:col-span-7) -->
@@ -445,6 +452,138 @@
     </div>
   </div>
 
+  <!-- ================= 5W1H PARCHI CREATION POPUP MODAL ================= -->
+  <div id="parchi-modal" class="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-4 bg-navy-950/85 backdrop-blur-md hidden overflow-y-auto">
+    <div class="bg-navy-900 rounded-2xl border border-amber-500/60 max-w-xl w-full p-5 sm:p-6 shadow-2xl relative my-auto max-h-[92vh] flex flex-col">
+      <button onclick="closeParchiModal()" class="absolute top-4 right-4 text-slate-400 hover:text-white transition">
+        <i data-lucide="x" class="w-5 h-5"></i>
+      </button>
+
+      <!-- Modal Header -->
+      <div class="flex items-center space-x-3 mb-4 pb-3 border-b border-navy-800">
+        <div class="w-10 h-10 rounded-xl bg-amber-500/20 text-amber-300 flex items-center justify-center text-xl border border-amber-500/40">
+          📋
+        </div>
+        <div>
+          <h3 class="text-lg font-bold text-white font-display flex items-center gap-2">
+            Create 5W1H Delegation Parchi
+          </h3>
+          <p class="text-xs text-amber-300/80">Zero-error delegation slip &bull; Push directly to Organisation Dashboard</p>
+        </div>
+      </div>
+
+      <!-- 5W1H Form Body -->
+      <form id="parchi-form" onsubmit="handleParchiSubmit(event)" class="space-y-3.5 overflow-y-auto pr-1 flex-grow">
+        
+        <!-- WHO (Assignee) & WHERE (Location / Department) -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-semibold text-slate-200 mb-1 flex items-center gap-1">
+              <span class="w-2 h-2 rounded-full bg-cyan-400"></span> WHO (Task Assigned To):
+            </label>
+            <input type="text" id="parchi-who" required placeholder="Person name (e.g. Rahul Sharma, Accounts Lead)" class="w-full bg-navy-950 border border-navy-700 rounded-xl px-3 py-2 text-xs text-white placeholder-slate-500 focus:outline-none focus:border-amber-400">
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-200 mb-1 flex items-center gap-1">
+              <span class="w-2 h-2 rounded-full bg-sky-400"></span> WHERE (Location / Dept / Portal):
+            </label>
+            <input type="text" id="parchi-where" required placeholder="e.g. Factory Plant 2, Tally ERP, Delhi Office" class="w-full bg-navy-950 border border-navy-700 rounded-xl px-3 py-2 text-xs text-white placeholder-slate-500 focus:outline-none focus:border-amber-400">
+          </div>
+        </div>
+
+        <!-- WHAT (Task objective) -->
+        <div>
+          <label class="block text-xs font-semibold text-slate-200 mb-1 flex items-center gap-1">
+            <span class="w-2 h-2 rounded-full bg-amber-400"></span> WHAT (What Exactly Needs To Be Done):
+          </label>
+          <input type="text" id="parchi-what" required placeholder="Specific tangible deliverable / clear task name" class="w-full bg-navy-950 border border-navy-700 rounded-xl px-3.5 py-2 text-xs text-white placeholder-slate-500 focus:outline-none focus:border-amber-400 font-medium">
+        </div>
+
+        <!-- WHEN (Deadline Date & Time) -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-semibold text-slate-200 mb-1 flex items-center gap-1">
+              <span class="w-2 h-2 rounded-full bg-yellow-400"></span> WHEN (Target Completion Date):
+            </label>
+            <input type="date" id="parchi-when-date" required class="w-full bg-navy-950 border border-navy-700 rounded-xl px-3 py-2 text-xs text-white focus:outline-none focus:border-amber-400 cursor-pointer">
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-200 mb-1 flex items-center gap-1">
+              <span class="w-2 h-2 rounded-full bg-yellow-300"></span> WHEN (Deadline Time):
+            </label>
+            <input type="time" id="parchi-when-time" value="18:00" class="w-full bg-navy-950 border border-navy-700 rounded-xl px-3 py-2 text-xs text-white focus:outline-none focus:border-amber-400 cursor-pointer">
+          </div>
+        </div>
+
+        <!-- WHY (Purpose / Reason) -->
+        <div>
+          <label class="block text-xs font-semibold text-slate-200 mb-1 flex items-center gap-1">
+            <span class="w-2 h-2 rounded-full bg-rose-400"></span> WHY (Why This Has To Be Done / Business Impact):
+          </label>
+          <input type="text" id="parchi-why" required placeholder="The purpose or consequence if missed (e.g. To avoid dispatch delay for Client ABC)" class="w-full bg-navy-950 border border-navy-700 rounded-xl px-3.5 py-2 text-xs text-white placeholder-slate-500 focus:outline-none focus:border-amber-400">
+        </div>
+
+        <!-- HOW (Process details, checklist, SOP) -->
+        <div>
+          <label class="block text-xs font-semibold text-slate-200 mb-1 flex items-center gap-1">
+            <span class="w-2 h-2 rounded-full bg-emerald-400"></span> HOW (Explain Process, SOP Steps &amp; Quality Checklist):
+          </label>
+          <textarea id="parchi-how" rows="3" required placeholder="1. Coordinate with billing team&#10;2. Verify physical stock counts with FMS&#10;3. Share signature confirmation..." class="w-full bg-navy-950 border border-navy-700 rounded-xl px-3.5 py-2 text-xs text-white placeholder-slate-500 focus:outline-none focus:border-amber-400 resize-none font-mono"></textarea>
+        </div>
+
+        <!-- Priority & Verification Status -->
+        <div class="flex items-center justify-between bg-navy-950/70 p-2.5 rounded-xl border border-navy-800 text-xs">
+          <div class="flex items-center space-x-2">
+            <span class="text-slate-400">Priority:</span>
+            <select id="parchi-priority" class="bg-navy-900 border border-navy-700 rounded-lg px-2 py-1 text-slate-200 text-xs focus:outline-none">
+              <option value="High">🔴 High (Must do)</option>
+              <option value="Medium" selected>🟡 Medium</option>
+              <option value="Low">🟢 Normal</option>
+            </select>
+          </div>
+          <span class="text-[10px] text-amber-300 font-medium">Ready for auto-push 🚀</span>
+        </div>
+
+        <!-- Assignee WhatsApp Contact (Optional for 1-click Direct WhatsApp) -->
+        <div>
+          <label class="block text-xs font-semibold text-slate-200 mb-1 flex items-center gap-1">
+            <span class="w-2 h-2 rounded-full bg-whatsapp-base"></span> Assignee WhatsApp Mobile Number (Optional for direct dispatch):
+          </label>
+          <input type="tel" id="parchi-mobile" placeholder="e.g. +91 98100 12345 (Leave empty to choose recipient inside WhatsApp)" class="w-full bg-navy-950 border border-navy-700 rounded-xl px-3 py-2 text-xs text-white placeholder-slate-500 focus:outline-none focus:border-emerald-400">
+        </div>
+
+        <!-- Actions -->
+        <div class="pt-2 flex flex-col gap-2.5">
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+            <!-- 1. Send Instant WhatsApp Button -->
+            <button type="button" onclick="sendInstantWhatsAppParchi()" class="w-full py-2.5 bg-gradient-to-r from-emerald-600 to-whatsapp-base hover:from-emerald-500 hover:to-whatsapp-base text-slate-950 font-bold rounded-xl text-xs sm:text-sm transition shadow-lg shadow-emerald-950/50 flex items-center justify-center gap-2">
+              <i data-lucide="message-circle" class="w-4 h-4"></i> Instant WhatsApp
+            </button>
+
+            <!-- 2. Push To My Organisation Dashboard -->
+            <button type="submit" class="w-full py-2.5 bg-gradient-to-r from-amber-500 to-cyan-400 hover:from-amber-400 hover:to-cyan-300 text-slate-950 font-black rounded-xl text-xs sm:text-sm transition shadow-lg shadow-amber-950/50 flex items-center justify-center gap-2">
+              <i data-lucide="send" class="w-4 h-4"></i> Push To Org Dashboard
+            </button>
+          </div>
+
+          <!-- 3. Take Me To My Dashboard (Bridge Button) -->
+          <button type="button" onclick="openOrganisationDashboard()" class="w-full py-2 px-3 bg-navy-850 hover:bg-navy-800 text-cyan-300 hover:text-cyan-200 text-xs font-bold rounded-xl border border-cyan-500/40 transition flex items-center justify-center gap-2">
+            <i data-lucide="external-link" class="w-3.5 h-3.5"></i> Take Me To My Dashboard &rarr;
+          </button>
+        </div>
+      </form>
+
+      <!-- Recent Parchis Created Quick Drawer -->
+      <div id="parchi-recent-container" class="hidden mt-3 pt-3 border-t border-navy-800 text-xs">
+        <div class="flex justify-between items-center text-[11px] text-slate-400 mb-1.5">
+          <span>Recent Delegations:</span>
+          <span id="parchi-count-tag" class="text-amber-300 font-bold">0 pushed</span>
+        </div>
+        <div id="parchi-recent-list" class="space-y-1.5 max-h-24 overflow-y-auto pr-1"></div>
+      </div>
+    </div>
+  </div>
+
   <!-- ================= AUTHENTICATION / QUICK SWITCH MODAL ================= -->
   <div id="auth-modal" class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-navy-950/85 backdrop-blur-md hidden">
     <div class="bg-navy-900 rounded-2xl border border-navy-700 max-w-md w-full p-6 shadow-2xl relative">
@@ -601,6 +740,41 @@
         </div>
       </div>
 
+      <!-- Hero Banner Customization & Rotation Control (Admin Only) -->
+      <div class="bg-navy-950/70 p-3.5 rounded-xl border border-amber-500/40 mb-4">
+        <div class="flex items-center justify-between mb-2">
+          <label class="text-xs font-bold text-amber-300 flex items-center gap-1.5">
+            <i data-lucide="sparkles" class="w-3.5 h-3.5 text-amber-400"></i>
+            Hero Banner Message &amp; Daily Rotation
+          </label>
+          <div class="flex items-center space-x-2">
+            <span class="text-[10px] text-slate-400" id="hero-mode-label">Mode: Auto-Daily</span>
+            <button onclick="toggleHeroBannerMode()" id="btn-hero-mode-toggle" class="px-2 py-0.5 rounded text-[10px] font-bold bg-navy-800 hover:bg-navy-700 text-cyan-300 border border-navy-700 transition">
+              Switch Mode
+            </button>
+          </div>
+        </div>
+
+        <div id="admin-hero-editor-fields" class="space-y-2">
+          <div>
+            <label class="block text-[10px] text-slate-400 mb-0.5">Hero Headline (Main Creed):</label>
+            <input type="text" id="admin-hero-headline-input" placeholder="e.g. Practice, Get Feedback, Adapt, Repeat." class="w-full bg-navy-900 border border-navy-700 rounded-lg px-3 py-1.5 text-xs text-white focus:outline-none focus:border-amber-400">
+          </div>
+          <div>
+            <label class="block text-[10px] text-slate-400 mb-0.5">Hero Subtitle / Focus Callout:</label>
+            <input type="text" id="admin-hero-sub-input" placeholder="e.g. Embrace The Journey. Believe In The Process." class="w-full bg-navy-900 border border-navy-700 rounded-lg px-3 py-1.5 text-xs text-white focus:outline-none focus:border-amber-400">
+          </div>
+          <div class="flex items-center justify-between pt-1">
+            <button onclick="resetHeroBannerToAuto()" class="text-[11px] text-slate-400 hover:text-white underline">
+              Revert to Automatic Daily Quotes
+            </button>
+            <button onclick="saveAdminHeroBanner()" class="px-3 py-1 bg-gradient-to-r from-amber-500 to-yellow-400 hover:from-amber-400 hover:to-yellow-300 text-slate-950 font-bold rounded-lg text-xs transition shadow">
+              Save Custom Banner
+            </button>
+          </div>
+        </div>
+      </div>
+
       <!-- Alumni Roster Management Table -->
       <div class="flex-grow overflow-y-auto pr-1 space-y-4">
 
@@ -725,6 +899,45 @@
       "Psychology of Money - Morgan Housel"
     ];
 
+    // Curated Daily Inspirations for Auto-Rotation (Cycles automatically each day)
+    const DAILY_HERO_QUOTES = [
+      {
+        headline: "Practice, Get Feedback, Adapt, Repeat.",
+        subheadline: "Embrace The Journey. <span class='text-cyan-300 font-bold'>Believe In The Process.</span>",
+        desc: "Log your daily habits, devotion time & reading. Clear periodic targets (TAM, ERP/FMS, Scheduling) to lead the cohort!"
+      },
+      {
+        headline: "Discipline Is The Bridge Between Goals And Accomplishment.",
+        subheadline: "Autopilot Your Mornings. <span class='text-cyan-300 font-bold'>Liberate Your Business.</span>",
+        desc: "Consistent 1 hour early rising and morning scheduling set the foundation for daily executive clarity."
+      },
+      {
+        headline: "Focus Creates Magic. Together We Grow.",
+        subheadline: "What Gets Measured Gets Managed. <span class='text-cyan-300 font-bold'>What Gets Tracked Scales.</span>",
+        desc: "Complete your reading, meditation and physical routine before taking on business meetings."
+      },
+      {
+        headline: "Systems Run The Business. People Run The Systems.",
+        subheadline: "You Run The Systems. <span class='text-cyan-300 font-bold'>YOU Are The 🔑.</span>",
+        desc: "Review your weekly TAM metrics and FMS checklists to keep your team aligned without daily micromanagement."
+      },
+      {
+        headline: "Consistency Beats Intensity Every Single Time.",
+        subheadline: "Small Disciplines Repeated Daily <span class='text-cyan-300 font-bold'>Yield Massive Growth.</span>",
+        desc: "Show up for your daily 5 check-ins. Keep your streak alive to stay at the top of the cohort podium!"
+      },
+      {
+        headline: "Master Your Time, Master Your Enterprise.",
+        subheadline: "Plan Prior To Execution. <span class='text-cyan-300 font-bold'>Execute Without Excuses.</span>",
+        desc: "Align your daily schedule with high-leverage weekly targets for effortless business autopilot."
+      },
+      {
+        headline: "Knowledge Without Execution Is Illusion.",
+        subheadline: "Turn Books Into Systems. <span class='text-cyan-300 font-bold'>Turn Systems Into Freedom.</span>",
+        desc: "Read your chapters today and log your book milestones to unlock the +50 reading bonus!"
+      }
+    ];
+
     // Seed Cohort Members - Ashish Mittal is the ONLY Admin. 
     // Passcodes initialized using personalized formula (first 4 letters + last 4 digits of phone)
     const SEED_USERS = [
@@ -826,8 +1039,14 @@
       physicalActivityData: {},
       gratitudeData: {},
       periodicLogs: {},
+      parchis: [], // 5W1H Organization delegation slips
       filter: 'week',
-      adminAnnouncement: 'Let us stay 100% consistent with morning rising & reading targets!'
+      adminAnnouncement: 'Let us stay 100% consistent with morning rising & reading targets!',
+      heroBannerConfig: {
+        mode: 'auto', // 'auto' (daily rotating) or 'custom' (admin override)
+        customHeadline: '',
+        customSubheadline: ''
+      }
     };
 
     let currentAuthTab = 'login';
@@ -1087,6 +1306,9 @@
       if (!appState.gratitudeData) {
         appState.gratitudeData = {};
       }
+      if (!appState.parchis) {
+        appState.parchis = [];
+      }
 
       if (!appState.currentUser || !isUserAdmin(appState.currentUser)) {
         const ashish = appState.users.find(u => u.id === 'usr_ashish') || appState.users[0];
@@ -1197,6 +1419,7 @@
     -------------------------------------------------------------- */
     function renderApp() {
       renderNav();
+      renderHeroBanner();
       renderDatePicker();
       renderDailyChecklist();
       renderPeriodicTargets();
@@ -1205,6 +1428,93 @@
       renderGroupProgress();
       generateWhatsAppDigest();
       lucide.createIcons();
+    }
+
+    /* -------------------------------------------------------------
+       HERO BANNER DYNAMIC ENGINE & ADMIN OVERRIDE
+    -------------------------------------------------------------- */
+    function renderHeroBanner() {
+      const headlineEl = document.getElementById('hero-headline');
+      const subEl = document.getElementById('hero-subheadline');
+      const badgeEl = document.getElementById('hero-custom-badge');
+      if (!headlineEl || !subEl) return;
+
+      const config = appState.heroBannerConfig || { mode: 'auto' };
+
+      if (config.mode === 'custom' && config.customHeadline) {
+        headlineEl.innerText = config.customHeadline;
+        subEl.innerHTML = config.customSubheadline || 'Focus Creates Magic. <span class="text-cyan-300 font-bold">Together We Grow.</span>';
+        if (badgeEl) badgeEl.classList.remove('hidden');
+      } else {
+        // Deterministic daily rotation based on day of year / date
+        const now = new Date();
+        const dayIndex = Math.floor((now - new Date(now.getFullYear(), 0, 0)) / (1000 * 60 * 60 * 24)) % DAILY_HERO_QUOTES.length;
+        const currentQuote = DAILY_HERO_QUOTES[dayIndex] || DAILY_HERO_QUOTES[0];
+
+        headlineEl.innerText = currentQuote.headline;
+        subEl.innerHTML = currentQuote.subheadline;
+        if (badgeEl) badgeEl.classList.add('hidden');
+      }
+    }
+
+    function toggleHeroBannerMode() {
+      if (!isUserAdmin(appState.currentUser)) return;
+      if (!appState.heroBannerConfig) {
+        appState.heroBannerConfig = { mode: 'auto', customHeadline: '', customSubheadline: '' };
+      }
+      appState.heroBannerConfig.mode = appState.heroBannerConfig.mode === 'auto' ? 'custom' : 'auto';
+      saveState();
+      syncAdminHeroFields();
+      renderHeroBanner();
+      showToast(`Hero Banner set to ${appState.heroBannerConfig.mode.toUpperCase()} mode`, 'sparkles');
+    }
+
+    function syncAdminHeroFields() {
+      const config = appState.heroBannerConfig || { mode: 'auto', customHeadline: '', customSubheadline: '' };
+      const modeLabel = document.getElementById('hero-mode-label');
+      const headInput = document.getElementById('admin-hero-headline-input');
+      const subInput = document.getElementById('admin-hero-sub-input');
+
+      if (modeLabel) {
+        modeLabel.innerText = config.mode === 'custom' ? 'Mode: Custom Override' : 'Mode: Auto-Daily Rotating';
+        modeLabel.className = config.mode === 'custom' ? 'text-[10px] font-bold text-amber-300' : 'text-[10px] text-slate-400';
+      }
+      if (headInput) headInput.value = config.customHeadline || '';
+      if (subInput) subInput.value = config.customSubheadline || '';
+    }
+
+    function saveAdminHeroBanner() {
+      if (!isUserAdmin(appState.currentUser)) return;
+      const head = document.getElementById('admin-hero-headline-input').value.trim();
+      const sub = document.getElementById('admin-hero-sub-input').value.trim();
+
+      if (!head) {
+        showToast('Please enter a headline for the custom banner', 'alert-circle');
+        return;
+      }
+
+      appState.heroBannerConfig = {
+        mode: 'custom',
+        customHeadline: head,
+        customSubheadline: sub || 'Focus Creates Magic. <span class="text-cyan-300 font-bold">Together We Grow.</span>'
+      };
+      saveState();
+      renderHeroBanner();
+      syncAdminHeroFields();
+      showToast('Hero Banner updated & locked for the cohort!', 'check-circle');
+    }
+
+    function resetHeroBannerToAuto() {
+      if (!isUserAdmin(appState.currentUser)) return;
+      appState.heroBannerConfig = {
+        mode: 'auto',
+        customHeadline: '',
+        customSubheadline: ''
+      };
+      saveState();
+      renderHeroBanner();
+      syncAdminHeroFields();
+      showToast('Hero Banner restored to dynamic daily rotation', 'rotate-ccw');
     }
 
     function renderNav() {
@@ -1650,6 +1960,273 @@
     }
 
     /* -------------------------------------------------------------
+       5W1H EXECUTIVE PARCHI / DELEGATION ENGINE
+    -------------------------------------------------------------- */
+    function openParchiModal() {
+      if (!appState.currentUser) {
+        authModalOpen();
+        return;
+      }
+      const modal = document.getElementById('parchi-modal');
+      const form = document.getElementById('parchi-form');
+      form.reset();
+
+      // Default deadline to tomorrow at 6 PM
+      const tomorrow = new Date();
+      tomorrow.setDate(tomorrow.getDate() + 1);
+      document.getElementById('parchi-when-date').value = formatLocalDate(tomorrow);
+      document.getElementById('parchi-when-time').value = '18:00';
+
+      renderRecentParchis();
+      modal.classList.remove('hidden');
+      lucide.createIcons();
+    }
+
+    function closeParchiModal() {
+      document.getElementById('parchi-modal').classList.add('hidden');
+    }
+
+    // Helper: Formats self-explanatory 5W1H message for WhatsApp
+    function generateParchiWhatsAppText(p) {
+      return `📋 *5W1H DELEGATION PARCHI (${p.parchiId})*
+👤 *Assigned By:* ${p.creatorName}
+━━━━━━━━━━━━━━━━━━━━━━━━━
+🎯 *WHO (Assignee):* ${p.who}
+📦 *WHAT (Task Objective):* ${p.what}
+📅 *WHEN (Target Deadline):* ${p.when}
+📍 *WHERE (Location / Dept / Portal):* ${p.where}
+💡 *WHY (Business Reason & Impact):* ${p.why}
+⚙️ *HOW (Process Steps / Quality SOP):*
+${p.how}
+━━━━━━━━━━━━━━━━━━━━━━━━━
+⚡ *Priority:* ${p.priority}
+📌 *Status:* Logged & Pushed to Organisation System
+_Please confirm receipt with a quick reply once reviewed._ 🙏`;
+    }
+
+    // Instant WhatsApp Trigger from within the Parchi Form
+    function sendInstantWhatsAppParchi() {
+      const who = document.getElementById('parchi-who').value.trim();
+      const what = document.getElementById('parchi-what').value.trim();
+      const whenDate = document.getElementById('parchi-when-date').value;
+      const whenTime = document.getElementById('parchi-when-time').value;
+      const where = document.getElementById('parchi-where').value.trim();
+      const why = document.getElementById('parchi-why').value.trim();
+      const how = document.getElementById('parchi-how').value.trim();
+      const priority = document.getElementById('parchi-priority').value;
+      const mobileInput = document.getElementById('parchi-mobile').value.trim();
+
+      if (!who || !what) {
+        showToast('Please fill in WHO and WHAT before sending via WhatsApp', 'alert-circle');
+        return;
+      }
+
+      const parchiNumber = 1001 + (appState.parchis ? appState.parchis.length : 0);
+      const parchiId = `PARCHI-${parchiNumber}`;
+
+      const tempParchi = {
+        parchiId,
+        creatorName: appState.currentUser ? appState.currentUser.name : 'Director / Founder',
+        who,
+        what,
+        when: `${whenDate || 'Immediate'} ${whenTime || ''}`.trim(),
+        where: where || 'Head Office / Operations',
+        why: why || 'Strategic Priority',
+        how: how || 'Follow standard execution guidelines.',
+        priority
+      };
+
+      const formattedMessage = generateParchiWhatsAppText(tempParchi);
+      const encodedMsg = encodeURIComponent(formattedMessage);
+
+      // Extract cleaned phone digits if entered
+      const cleanDigits = mobileInput.replace(/\D/g, '');
+      let waUrl = '';
+
+      if (cleanDigits.length >= 10) {
+        // Direct to recipient
+        const fullPhone = cleanDigits.length === 10 ? `91${cleanDigits}` : cleanDigits;
+        waUrl = `https://api.whatsapp.com/send?phone=${fullPhone}&text=${encodedMsg}`;
+      } else {
+        // Opens WhatsApp contact selector
+        waUrl = `https://api.whatsapp.com/send?text=${encodedMsg}`;
+      }
+
+      window.open(waUrl, '_blank');
+      showToast(`Opening WhatsApp for ${who}...`, 'message-circle');
+    }
+
+    // Direct Bridge Trigger: "Take Me To My Dashboard"
+    function openOrganisationDashboard() {
+      // Configurable bridge URL (can be customized with any ERP, FMS sheet, or Portal link)
+      const userDashboardUrl = (appState.currentUser && appState.currentUser.dashboardUrl) 
+        ? appState.currentUser.dashboardUrl 
+        : localStorage.getItem('SN_ORGANISATION_DASHBOARD_URL');
+
+      if (userDashboardUrl) {
+        window.open(userDashboardUrl, '_blank');
+      } else {
+        // Prompt dialog to configure or launch
+        const enteredUrl = prompt(
+          `🔗 Organisation Dashboard Bridge\n\nEnter the URL for your company's Organisation Dashboard / ERP / FMS sheet:\n(e.g., https://yourcompany.fms-portal.com or Google Sheet URL)`, 
+          'https://sheets.google.com'
+        );
+        if (enteredUrl) {
+          localStorage.setItem('SN_ORGANISATION_DASHBOARD_URL', enteredUrl.trim());
+          if (appState.currentUser) {
+            appState.currentUser.dashboardUrl = enteredUrl.trim();
+            saveState();
+          }
+          window.open(enteredUrl.trim(), '_blank');
+          showToast('Dashboard linked successfully!', 'external-link');
+        }
+      }
+    }
+
+    function renderRecentParchis() {
+      const container = document.getElementById('parchi-recent-container');
+      const list = document.getElementById('parchi-recent-list');
+      const countTag = document.getElementById('parchi-count-tag');
+      if (!container || !list) return;
+
+      const userParchis = (appState.parchis || []).filter(p => p.creatorId === (appState.currentUser ? appState.currentUser.id : ''));
+      if (userParchis.length === 0) {
+        container.classList.add('hidden');
+        return;
+      }
+
+      container.classList.remove('hidden');
+      countTag.innerText = `${userParchis.length} pushed`;
+      list.innerHTML = '';
+
+      userParchis.slice(-3).reverse().forEach(p => {
+        const item = document.createElement('div');
+        item.className = 'flex items-center justify-between p-1.5 bg-navy-950/80 rounded border border-navy-800 text-[11px]';
+        item.innerHTML = `
+          <div class="truncate max-w-[280px]">
+            <span class="text-amber-400 font-bold">${p.parchiId}:</span>
+            <span class="text-slate-200 font-semibold">${p.who}</span> &bull; 
+            <span class="text-slate-400">${p.what}</span>
+          </div>
+          <div class="flex items-center space-x-2">
+            <button onclick="shareParchiWhatsAppDirect('${p.id}')" title="Send via WhatsApp" class="text-emerald-400 hover:text-emerald-300 font-bold text-[10px]">WA 💬</button>
+            <button onclick="shareParchi('${p.id}')" title="Copy Text" class="text-cyan-400 hover:text-cyan-300 font-bold text-[10px]">Copy</button>
+          </div>
+        `;
+        list.appendChild(item);
+      });
+    }
+
+    function handleParchiSubmit(e) {
+      e.preventDefault();
+      if (!appState.currentUser) return;
+
+      const who = document.getElementById('parchi-who').value.trim();
+      const what = document.getElementById('parchi-what').value.trim();
+      const whenDate = document.getElementById('parchi-when-date').value;
+      const whenTime = document.getElementById('parchi-when-time').value;
+      const where = document.getElementById('parchi-where').value.trim();
+      const why = document.getElementById('parchi-why').value.trim();
+      const how = document.getElementById('parchi-how').value.trim();
+      const priority = document.getElementById('parchi-priority').value;
+      const mobile = document.getElementById('parchi-mobile').value.trim();
+
+      const parchiNumber = 1001 + (appState.parchis ? appState.parchis.length : 0);
+      const parchiId = `PARCHI-${parchiNumber}`;
+
+      const newParchi = {
+        id: 'parchi_' + Date.now(),
+        parchiId: parchiId,
+        creatorId: appState.currentUser.id,
+        creatorName: appState.currentUser.name,
+        who,
+        what,
+        when: `${whenDate} ${whenTime}`,
+        whenDate,
+        whenTime,
+        where,
+        why,
+        how,
+        priority,
+        mobile,
+        createdAt: new Date().toISOString(),
+        status: 'Pushed to Organisation Dashboard'
+      };
+
+      if (!appState.parchis) appState.parchis = [];
+      appState.parchis.push(newParchi);
+      saveState();
+
+      // Push to Google Sheets Cloud
+      sendParchiToCloud(newParchi);
+
+      closeParchiModal();
+      triggerConfettiCelebration();
+      showToast(`🚀 ${parchiId} pushed to Organisation Dashboard for ${who}!`, 'send');
+    }
+
+    function shareParchiWhatsAppDirect(id) {
+      const p = (appState.parchis || []).find(item => item.id === id);
+      if (!p) return;
+      const text = generateParchiWhatsAppText(p);
+      const cleanDigits = (p.mobile || '').replace(/\D/g, '');
+      let waUrl = '';
+      if (cleanDigits.length >= 10) {
+        const fullPhone = cleanDigits.length === 10 ? `91${cleanDigits}` : cleanDigits;
+        waUrl = `https://api.whatsapp.com/send?phone=${fullPhone}&text=${encodeURIComponent(text)}`;
+      } else {
+        waUrl = `https://api.whatsapp.com/send?text=${encodeURIComponent(text)}`;
+      }
+      window.open(waUrl, '_blank');
+    }
+
+    function shareParchi(id) {
+      const p = (appState.parchis || []).find(item => item.id === id);
+      if (!p) return;
+
+      const text = generateParchiWhatsAppText(p);
+
+      if (navigator.clipboard) {
+        navigator.clipboard.writeText(text);
+        showToast('Parchi copied! Ready to paste into WhatsApp / Slack.', 'copy');
+      } else {
+        const textarea = document.createElement('textarea');
+        textarea.value = text;
+        document.body.appendChild(textarea);
+        textarea.select();
+        document.execCommand('copy');
+        document.body.removeChild(textarea);
+        showToast('Parchi copied to clipboard!', 'copy');
+      }
+    }
+
+    async function sendParchiToCloud(parchi) {
+      if (!GOOGLE_SCRIPT_URL) return;
+      try {
+        await fetch(GOOGLE_SCRIPT_URL, {
+          method: 'POST',
+          mode: 'no-cors',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            action: 'CREATE_5W1H_PARCHI',
+            parchiId: parchi.parchiId,
+            creatorName: parchi.creatorName,
+            who: parchi.who,
+            what: parchi.what,
+            when: parchi.when,
+            where: parchi.where,
+            why: parchi.why,
+            how: parchi.how,
+            priority: parchi.priority,
+            createdAt: parchi.createdAt
+          })
+        });
+      } catch (err) {
+        console.warn('Parchi background cloud push error:', err);
+      }
+    }
+
+    /* -------------------------------------------------------------
        SUPER ADMIN MANAGEMENT PORTAL (ASHISH MITTAL EXCLUSIVE)
     -------------------------------------------------------------- */
     function toggleAdminPanelModal() {
@@ -1662,6 +2239,7 @@
       if (isOpening) {
         modal.classList.remove('hidden');
         document.getElementById('admin-announcement-input').value = appState.adminAnnouncement || '';
+        syncAdminHeroFields();
         renderAdminMemberList();
       } else {
         modal.classList.add('hidden');
