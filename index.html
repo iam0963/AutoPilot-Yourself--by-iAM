@@ -43,11 +43,11 @@
           },
           colors: {
             navy: {
-              950: '#070d1e', // Ultra deep midnight navy
-              900: '#0b132b', // Deep navy primary background
-              850: '#111c3d', // Card navy background
-              800: '#1c2541', // Card surface border / elevated
-              700: '#2b3964', // Interactive navy borders
+              950: '#070d1e',
+              900: '#0b132b',
+              850: '#111c3d',
+              800: '#1c2541',
+              700: '#2b3964',
               600: '#3a4c7e',
             },
             cyan: {
@@ -83,7 +83,6 @@
       box-shadow: 0 8px 32px 0 rgba(2, 6, 23, 0.45);
     }
     
-    /* Interactive stardust canvas background */
     #starfield-canvas {
       position: fixed;
       top: 0;
@@ -100,7 +99,6 @@
   <!-- Interactive Background Canvas for Golden Stardust Dots -->
   <canvas id="starfield-canvas"></canvas>
 
-  <!-- Wrapper to ensure UI sits on top of golden stardust -->
   <div class="relative z-10 flex flex-col min-h-screen flex-grow">
 
   <!-- ================= TOP NAVIGATION BAR ================= -->
@@ -144,7 +142,7 @@
           <span id="sync-status-label" class="hidden md:inline text-emerald-300 text-[11px]">Cloud Synced</span>
         </button>
 
-        <!-- Compact 5W1H Delegation Button (SN Method removed, clean & concise) -->
+        <!-- Compact 5W1H Delegation Button -->
         <button onclick="openParchiModal()" class="flex items-center space-x-1.5 text-xs font-bold bg-gradient-to-r from-amber-500 via-amber-400 to-yellow-300 hover:from-amber-400 hover:to-yellow-200 text-slate-950 px-3 py-1.5 rounded-lg transition duration-150 shadow-md shadow-amber-950/40 border border-amber-300/60" title="Create 5W1H Delegation Parchi">
           <span class="text-sm">📋</span>
           <span class="tracking-tight">5W1H Parchi</span>
@@ -439,7 +437,6 @@
         You finished <strong id="modal-finished-book-name" class="text-white">The ONE Thing</strong>. Keep this learning momentum going!
       </p>
 
-      <!-- Prompt Start Next Book -->
       <div class="mt-5 p-4 rounded-xl bg-navy-850 border border-navy-700 text-left">
         <label class="block text-xs font-bold text-slate-200 mb-1.5">What is your next book to read?</label>
         <div class="space-y-2">
@@ -476,7 +473,6 @@
         <i data-lucide="x" class="w-5 h-5"></i>
       </button>
 
-      <!-- Modal Header -->
       <div class="flex items-center space-x-3 mb-4 pb-3 border-b border-navy-800">
         <div class="w-10 h-10 rounded-xl bg-amber-500/20 text-amber-300 flex items-center justify-center text-xl border border-amber-500/40">
           📋
@@ -489,10 +485,8 @@
         </div>
       </div>
 
-      <!-- 5W1H Form Body -->
       <form id="parchi-form" onsubmit="handleParchiSubmit(event)" class="space-y-3.5 overflow-y-auto pr-1 flex-grow">
         
-        <!-- WHO (Assignee) & WHERE (Location / Department) -->
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
           <div>
             <label class="block text-xs font-semibold text-slate-200 mb-1 flex items-center gap-1">
@@ -508,7 +502,6 @@
           </div>
         </div>
 
-        <!-- WHAT (Task objective) -->
         <div>
           <label class="block text-xs font-semibold text-slate-200 mb-1 flex items-center gap-1">
             <span class="w-2 h-2 rounded-full bg-amber-400"></span> WHAT (What Exactly Needs To Be Done):
@@ -516,7 +509,6 @@
           <input type="text" id="parchi-what" required placeholder="Specific tangible deliverable / clear task name" class="w-full bg-navy-950 border border-navy-700 rounded-xl px-3.5 py-2 text-xs text-white placeholder-slate-500 focus:outline-none focus:border-amber-400 font-medium">
         </div>
 
-        <!-- WHEN (Deadline Date & Time) -->
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
           <div>
             <label class="block text-xs font-semibold text-slate-200 mb-1 flex items-center gap-1">
@@ -532,7 +524,6 @@
           </div>
         </div>
 
-        <!-- WHY (Purpose / Reason) -->
         <div>
           <label class="block text-xs font-semibold text-slate-200 mb-1 flex items-center gap-1">
             <span class="w-2 h-2 rounded-full bg-rose-400"></span> WHY (Why This Has To Be Done / Business Impact):
@@ -540,7 +531,6 @@
           <input type="text" id="parchi-why" required placeholder="The purpose or consequence if missed (e.g. To avoid dispatch delay for Client ABC)" class="w-full bg-navy-950 border border-navy-700 rounded-xl px-3.5 py-2 text-xs text-white placeholder-slate-500 focus:outline-none focus:border-amber-400">
         </div>
 
-        <!-- HOW (Process details, checklist, SOP) -->
         <div>
           <label class="block text-xs font-semibold text-slate-200 mb-1 flex items-center gap-1">
             <span class="w-2 h-2 rounded-full bg-emerald-400"></span> HOW (Explain Process, SOP Steps &amp; Quality Checklist):
@@ -548,7 +538,6 @@
           <textarea id="parchi-how" rows="3" required placeholder="1. Coordinate with billing team&#10;2. Verify physical stock counts with FMS&#10;3. Share signature confirmation..." class="w-full bg-navy-950 border border-navy-700 rounded-xl px-3.5 py-2 text-xs text-white placeholder-slate-500 focus:outline-none focus:border-amber-400 resize-none font-mono"></textarea>
         </div>
 
-        <!-- Priority & Verification Status -->
         <div class="flex items-center justify-between bg-navy-950/70 p-2.5 rounded-xl border border-navy-800 text-xs">
           <div class="flex items-center space-x-2">
             <span class="text-slate-400">Priority:</span>
@@ -561,7 +550,6 @@
           <span class="text-[10px] text-amber-300 font-medium">Ready for auto-push 🚀</span>
         </div>
 
-        <!-- Assignee WhatsApp Contact (Optional for 1-click Direct WhatsApp) -->
         <div>
           <label class="block text-xs font-semibold text-slate-200 mb-1 flex items-center gap-1">
             <span class="w-2 h-2 rounded-full bg-whatsapp-base"></span> Assignee WhatsApp Mobile Number (Optional for direct dispatch):
@@ -569,28 +557,23 @@
           <input type="tel" id="parchi-mobile" placeholder="e.g. +91 98100 12345 (Leave empty to choose recipient inside WhatsApp)" class="w-full bg-navy-950 border border-navy-700 rounded-xl px-3 py-2 text-xs text-white placeholder-slate-500 focus:outline-none focus:border-emerald-400">
         </div>
 
-        <!-- Actions -->
         <div class="pt-2 flex flex-col gap-2.5">
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-            <!-- 1. Send Instant WhatsApp Button -->
             <button type="button" onclick="sendInstantWhatsAppParchi()" class="w-full py-2.5 bg-gradient-to-r from-emerald-600 to-whatsapp-base hover:from-emerald-500 hover:to-whatsapp-base text-slate-950 font-bold rounded-xl text-xs sm:text-sm transition shadow-lg shadow-emerald-950/50 flex items-center justify-center gap-2">
               <i data-lucide="message-circle" class="w-4 h-4"></i> Instant WhatsApp
             </button>
 
-            <!-- 2. Push To My Organisation Dashboard -->
             <button type="submit" class="w-full py-2.5 bg-gradient-to-r from-amber-500 to-cyan-400 hover:from-amber-400 hover:to-cyan-300 text-slate-950 font-black rounded-xl text-xs sm:text-sm transition shadow-lg shadow-amber-950/50 flex items-center justify-center gap-2">
               <i data-lucide="send" class="w-4 h-4"></i> Push To Org Dashboard
             </button>
           </div>
 
-          <!-- 3. Take Me To My Dashboard (Bridge Button) -->
           <button type="button" onclick="openOrganisationDashboard()" class="w-full py-2 px-3 bg-navy-850 hover:bg-navy-800 text-cyan-300 hover:text-cyan-200 text-xs font-bold rounded-xl border border-cyan-500/40 transition flex items-center justify-center gap-2">
             <i data-lucide="external-link" class="w-3.5 h-3.5"></i> Take Me To My Dashboard &rarr;
           </button>
         </div>
       </form>
 
-      <!-- Recent Parchis Created Quick Drawer -->
       <div id="parchi-recent-container" class="hidden mt-3 pt-3 border-t border-navy-800 text-xs">
         <div class="flex justify-between items-center text-[11px] text-slate-400 mb-1.5">
           <span>Recent Delegations:</span>
@@ -616,22 +599,18 @@
         <p class="text-xs text-slate-400 mt-1">Sign in with Name/Mobile + PIN, or register a new account</p>
       </div>
 
-      <!-- Auth Switch Tabs (Quick Switch is strictly restricted to Admin Ashish Mittal) -->
       <div class="flex bg-navy-950 p-1 rounded-xl mb-4 text-xs font-semibold border border-navy-800">
         <button id="tab-login" onclick="setAuthTab('login')" class="flex-1 py-1.5 rounded-lg bg-cyan-600 text-slate-950 font-bold">Sign In</button>
         <button id="tab-register" onclick="setAuthTab('register')" class="flex-1 py-1.5 rounded-lg text-slate-400 hover:text-white">New Sign Up</button>
         <button id="tab-switch" onclick="setAuthTab('quick')" class="hidden flex-1 py-1.5 rounded-lg text-slate-400 hover:text-white">Quick Switch 👑</button>
       </div>
 
-      <!-- Form (Login / Register) -->
       <form id="auth-form" onsubmit="handleAuthSubmit(event)" class="space-y-3.5">
-        <!-- Single Identifier for Login (Name OR Mobile) -->
         <div id="login-identifier-wrapper">
           <label class="block text-xs font-medium text-slate-300 mb-1">Full Name OR Mobile Number</label>
           <input type="text" id="auth-identifier" placeholder="e.g. Ashish Mittal or 98100 11223" class="w-full bg-navy-950 border border-navy-700 rounded-xl px-3.5 py-2 text-sm text-white focus:outline-none focus:border-cyan-500">
         </div>
 
-        <!-- Distinct Name & Mobile Fields for Registration -->
         <div id="register-fields-wrapper" class="hidden space-y-3.5">
           <div>
             <label class="block text-xs font-medium text-slate-300 mb-1">Full Name</label>
@@ -656,7 +635,6 @@
         </button>
       </form>
 
-      <!-- Quick Switch Alumni Roster View (Admin Ashish Mittal only) -->
       <div id="quick-switch-panel" class="hidden space-y-2 max-h-64 overflow-y-auto pr-1">
         <p class="text-xs text-amber-300/80 mb-2 font-medium">Admin Quick Switch: Select any cohort member to inspect check-ins:</p>
         <div id="quick-user-list" class="space-y-1.5"></div>
@@ -693,7 +671,6 @@
           <label class="block text-xs font-medium text-slate-300 mb-1">New Password / Strong PIN</label>
           <input type="password" id="new-password-input" placeholder="Min. 4 characters (e.g. Pass@9810 or 7890)" required oninput="evaluatePasswordStrength(this.value)" class="w-full bg-navy-950 border border-navy-700 rounded-xl px-3.5 py-2 text-sm text-white focus:outline-none focus:border-amber-400">
           
-          <!-- Strength Meter -->
           <div class="mt-2">
             <div class="flex justify-between text-[10px] text-slate-400 mb-1">
               <span>Password Strength:</span>
@@ -757,6 +734,28 @@
         </div>
       </div>
 
+      <!-- Cloud Manual Controls Deck (Admin Exclusive) -->
+      <div class="bg-navy-950/70 p-3.5 rounded-xl border border-cyan-500/40 mb-4">
+        <div class="flex items-center justify-between mb-2">
+          <label class="text-xs font-bold text-cyan-300 flex items-center gap-1.5">
+            <i data-lucide="cloud-cog" class="w-4 h-4 text-cyan-400"></i>
+            Google Sheet Cloud Sync Controls (Admin Only)
+          </label>
+          <span class="text-[10px] text-slate-400">Live Auto-Sync is running</span>
+        </div>
+        <p class="text-[11px] text-slate-400 mb-3">
+          Routine habit checks &amp; parchis auto-sync live. Use these manual tools when bulk edits occur:
+        </p>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+          <button onclick="adminForcePushToSheet()" class="py-2 px-3 bg-gradient-to-r from-cyan-600 to-cyan-500 hover:from-cyan-500 hover:to-cyan-400 text-slate-950 font-bold text-xs rounded-lg transition shadow flex items-center justify-center gap-1.5">
+            <i data-lucide="upload-cloud" class="w-3.5 h-3.5"></i> ⬆️ Push All Data to Sheet
+          </button>
+          <button onclick="adminForcePullFromSheet()" class="py-2 px-3 bg-navy-850 hover:bg-navy-800 text-cyan-300 border border-cyan-500/50 hover:border-cyan-400 font-bold text-xs rounded-lg transition shadow flex items-center justify-center gap-1.5">
+            <i data-lucide="download-cloud" class="w-3.5 h-3.5"></i> ⬇️ Pull Fresh from Sheet
+          </button>
+        </div>
+      </div>
+
       <!-- Hero Banner Customization & Rotation Control (Admin Only) -->
       <div class="bg-navy-950/70 p-3.5 rounded-xl border border-amber-500/40 mb-4">
         <div class="flex items-center justify-between mb-2">
@@ -795,7 +794,7 @@
       <!-- Alumni Roster Management Table -->
       <div class="flex-grow overflow-y-auto pr-1 space-y-4">
 
-        <!-- Pending Approval Queue (Visible if applicants exist) -->
+        <!-- Pending Approval Queue -->
         <div id="admin-pending-section" class="bg-rose-950/40 border border-rose-500/40 rounded-xl p-3 hidden">
           <div class="flex items-center justify-between mb-2">
             <span class="text-xs font-bold text-rose-300 flex items-center gap-1.5">
@@ -804,9 +803,7 @@
             </span>
             <span id="pending-count-tag" class="text-[10px] bg-rose-500/20 border border-rose-500/40 text-rose-300 px-2 py-0.5 rounded-full font-bold">0 Pending</span>
           </div>
-          <div id="pending-applicants-list" class="space-y-2">
-            <!-- Dynamically populated pending cards -->
-          </div>
+          <div id="pending-applicants-list" class="space-y-2"></div>
         </div>
 
         <div>
@@ -823,10 +820,31 @@
                 <th class="p-2 rounded-r-lg text-right">Status</th>
               </tr>
             </thead>
-            <tbody id="admin-member-tbody" class="divide-y divide-navy-800/80">
-              <!-- Dynamically populated rows -->
-            </tbody>
+            <tbody id="admin-member-tbody" class="divide-y divide-navy-800/80"></tbody>
           </table>
+        </div>
+
+        <!-- Super Admin Data Recovery & Backup Hub (Strictly Admin Exclusive) -->
+        <div class="bg-navy-950/80 p-3.5 rounded-xl border border-navy-700/80 mt-4 space-y-2.5">
+          <div class="text-[11px] font-bold text-slate-300 flex items-center gap-1.5">
+            <i data-lucide="database" class="w-3.5 h-3.5 text-cyan-400"></i> Local Data Backup &amp; Reset Tools (Admin Exclusive)
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+            <button onclick="exportDataJSON()" class="py-2 px-3 bg-navy-850 hover:bg-navy-800 text-white rounded-lg text-xs font-semibold flex items-center justify-between border border-navy-700 transition">
+              <span class="flex items-center gap-1.5"><i data-lucide="download" class="w-3.5 h-3.5 text-cyan-400"></i> Export Backup</span>
+              <span class="text-[10px] text-slate-400">.JSON</span>
+            </button>
+            <label class="py-2 px-3 bg-navy-850 hover:bg-navy-800 text-white rounded-lg text-xs font-semibold flex items-center justify-between border border-navy-700 cursor-pointer transition">
+              <span class="flex items-center gap-1.5"><i data-lucide="upload" class="w-3.5 h-3.5 text-amber-400"></i> Import Backup</span>
+              <span class="text-[10px] text-slate-400">Select File</span>
+              <input type="file" id="import-json-input" accept=".json" onchange="importDataJSON(event)" class="hidden">
+            </label>
+          </div>
+          <!-- Protected Reset Button: Triggers Double-Confirmation & Password Verification -->
+          <button onclick="promptSecureResetModal()" class="w-full py-2 px-3 bg-navy-850 hover:bg-rose-950/70 text-slate-300 hover:text-rose-300 rounded-lg text-xs font-semibold flex items-center justify-between border border-rose-900/40 transition">
+            <span class="flex items-center gap-1.5"><i data-lucide="rotate-ccw" class="w-3.5 h-3.5 text-rose-400"></i> Reset to Default Alumni Roster</span>
+            <span class="text-[10px] text-rose-400 font-bold">🔒 Protected</span>
+          </button>
         </div>
       </div>
 
@@ -839,7 +857,130 @@
     </div>
   </div>
 
-  <!-- ================= DATA MANAGEMENT & BACKUP MODAL ================= -->
+  <!-- ================= SECURE RESET CONFIRMATION & PASSWORD VERIFICATION MODAL ================= -->
+  <div id="reset-confirm-modal" class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-navy-950/90 backdrop-blur-md hidden">
+    <div class="bg-navy-900 rounded-2xl border border-rose-500/70 max-w-md w-full p-6 shadow-2xl relative">
+      <button onclick="closeSecureResetModal()" class="absolute top-4 right-4 text-slate-400 hover:text-white">
+        <i data-lucide="x" class="w-5 h-5"></i>
+      </button>
+
+      <div class="text-center mb-4">
+        <div class="w-14 h-14 rounded-2xl bg-rose-500/20 text-rose-400 flex items-center justify-center mx-auto mb-2 border border-rose-500/40 text-2xl">
+          ⚠️
+        </div>
+        <h3 class="text-lg font-bold text-white font-display">Confirm Roster &amp; Data Reset</h3>
+        <p class="text-xs text-rose-300 font-semibold mt-1">Danger Zone: This action cannot be undone!</p>
+        <p class="text-xs text-slate-300 mt-2 text-left bg-navy-950 p-3 rounded-xl border border-navy-800">
+          Resetting will wipe all cached daily check-ins, custom habits, and streaks from your browser, restoring the original alumni seed list.
+        </p>
+      </div>
+
+      <form id="reset-verify-form" onsubmit="executeVerifiedReset(event)" class="space-y-3.5">
+        <div>
+          <label class="block text-xs font-bold text-slate-200 mb-1 flex items-center gap-1">
+            <i data-lucide="key" class="w-3.5 h-3.5 text-amber-400"></i> Enter Ashish Mittal's Admin Password:
+          </label>
+          <input type="password" id="reset-admin-password-input" placeholder="Type your password to verify authorization" required class="w-full bg-navy-950 border border-rose-500/50 rounded-xl px-3.5 py-2 text-sm text-white focus:outline-none focus:border-rose-400">
+        </div>
+
+        <div id="reset-error-msg" class="hidden text-xs text-rose-400 bg-rose-950/60 p-2.5 rounded-lg border border-rose-800"></div>
+
+        <div class="flex gap-2.5 pt-2">
+          <button type="button" onclick="closeSecureResetModal()" class="flex-1 py-2.5 bg-navy-800 hover:bg-navy-750 text-slate-300 text-xs font-semibold rounded-xl border border-navy-700 transition">
+            Cancel
+          </button>
+          <button type="submit" class="flex-1 py-2.5 bg-gradient-to-r from-rose-600 to-rose-700 hover:from-rose-500 hover:to-rose-600 text-white font-black rounded-xl text-xs sm:text-sm transition shadow-lg shadow-rose-950/50 flex items-center justify-center gap-1.5">
+            <i data-lucide="trash-2" class="w-4 h-4"></i> Yes, Wipe &amp; Reset
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ================= ABOUT AUTOPILOT YOURSELF MODAL ================= -->
+  <div id="about-autopilot-modal" class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-navy-950/90 backdrop-blur-md hidden overflow-y-auto">
+    <div class="bg-navy-900 rounded-2xl border border-amber-500/60 max-w-xl w-full p-6 shadow-2xl relative my-auto max-h-[92vh] flex flex-col">
+      <button onclick="closeAboutModal()" class="absolute top-4 right-4 text-slate-400 hover:text-white transition">
+        <i data-lucide="x" class="w-5 h-5"></i>
+      </button>
+
+      <div class="flex items-center space-x-3 mb-4 pb-3 border-b border-navy-800">
+        <div class="w-12 h-12 rounded-2xl bg-gradient-to-tr from-amber-500 via-amber-400 to-yellow-200 text-slate-950 flex items-center justify-center text-2xl font-black shadow-lg shadow-amber-500/20">
+          🔑
+        </div>
+        <div>
+          <h3 class="text-xl font-extrabold text-white font-display">About AutoPilot Yourself</h3>
+          <p class="text-xs text-amber-300/90 font-medium">YOU are the 🔑 &bull; Executive Discipline &amp; Freedom Engine</p>
+        </div>
+      </div>
+
+      <div class="space-y-4 text-xs text-slate-300 overflow-y-auto pr-1 leading-relaxed">
+        
+        <div class="p-3.5 rounded-xl bg-gradient-to-r from-[#0a1e4a] to-[#071638] border border-amber-500/30">
+          <p class="font-bold text-amber-300 text-sm italic">
+            "Master Self-Discipline. Put Yourself on AutoPilot. Watch Your Business Follow."
+          </p>
+        </div>
+
+        <div>
+          <h4 class="font-bold text-white text-sm mb-1 flex items-center gap-1.5 text-cyan-300">
+            <i data-lucide="sparkles" class="w-4 h-4 text-cyan-400"></i> The Core Philosophy:
+          </h4>
+          <p>
+            In the teachings of <strong>Saurabh Narula (SN) Sir</strong>, the true objective of every entrepreneur is to build a business that runs on <strong>AutoPilot</strong> through systems, TAM, and FMS without constant fire-fighting.
+          </p>
+          <p class="mt-2 font-semibold text-slate-200 bg-navy-950 p-2.5 rounded-lg border border-navy-800">
+            💡 The Fundamental Rule: <br>
+            <span class="text-amber-300">"You cannot put your business on autopilot until you first put YOURSELF on autopilot."</span>
+          </p>
+        </div>
+
+        <div>
+          <h4 class="font-bold text-white text-sm mb-1 flex items-center gap-1.5 text-cyan-300">
+            <i data-lucide="check-square" class="w-4 h-4 text-cyan-400"></i> The 5 Daily Disciplines (+10 pts each):
+          </h4>
+          <ul class="space-y-1.5 list-disc list-inside text-slate-300 pl-1">
+            <li><strong class="text-white">1 hr Early Rising:</strong> Reclaim the morning hour for high-leverage focus.</li>
+            <li><strong class="text-white">Meditation &amp; Breathwork:</strong> Calm the executive mind, recording daily gratitude &amp; affirmations.</li>
+            <li><strong class="text-white">Physical Activity:</strong> Devote regular time for workout, badminton, gym or walking.</li>
+            <li><strong class="text-white">Active Reading:</strong> Read active pages daily (+50 bonus points upon completion).</li>
+            <li><strong class="text-white">Daily Scheduling:</strong> Lock your priorities and time-blocks before meetings begin.</li>
+          </ul>
+        </div>
+
+        <div>
+          <h4 class="font-bold text-white text-sm mb-1 flex items-center gap-1.5 text-cyan-300">
+            <i data-lucide="clipboard-list" class="w-4 h-4 text-cyan-400"></i> 5W1H Executive Delegation System:
+          </h4>
+          <p>
+            Eliminate verbal ambiguity and ensure zero-error execution. Generate delegation slips answering 
+            <strong class="text-amber-300">Who, What, When, Where, Why, and How</strong>, dispatchable instantly via WhatsApp or pushed to your company's live Organisation Dashboard.
+          </p>
+        </div>
+
+        <div class="p-3 bg-navy-950 rounded-xl border border-navy-800 flex items-center justify-between text-[11px]">
+          <div>
+            <span class="text-slate-400">Cohort Leadership:</span>
+            <div class="font-bold text-slate-200">Ashish Mittal (Super Admin)</div>
+          </div>
+          <div class="text-right">
+            <span class="text-slate-400">Framework:</span>
+            <div class="font-bold text-amber-300">Inspired by SN Sir 🙏</div>
+          </div>
+        </div>
+
+      </div>
+
+      <div class="mt-4 pt-3 border-t border-navy-800 flex justify-between items-center text-xs">
+        <span class="text-slate-400">AutoPilot Yourself &bull; Focus Creates Magic 💛</span>
+        <button onclick="closeAboutModal()" class="px-4 py-2 bg-gradient-to-r from-amber-500 to-yellow-400 text-slate-950 font-bold rounded-xl shadow">
+          Got It!
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= DATA MANAGEMENT & USER SETTINGS MODAL ================= -->
   <div id="data-modal" class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-navy-950/85 backdrop-blur-md hidden">
     <div class="bg-navy-900 rounded-2xl border border-navy-700 max-w-md w-full p-6 shadow-2xl relative">
       <button onclick="toggleDataModal()" class="absolute top-4 right-4 text-slate-400 hover:text-white">
@@ -848,40 +989,71 @@
 
       <div class="text-center mb-5">
         <div class="w-12 h-12 rounded-2xl bg-cyan-500/20 text-cyan-400 flex items-center justify-center mx-auto mb-2 border border-cyan-500/30">
-          <i data-lucide="database" class="w-6 h-6"></i>
+          <i data-lucide="sliders" class="w-6 h-6"></i>
         </div>
-        <h3 class="text-xl font-bold text-white font-display">Data Management</h3>
-        <p class="text-xs text-slate-400">Zero backend: All records stored in your browser localStorage.</p>
+        <h3 class="text-xl font-bold text-white font-display">Preferences &amp; App Tools</h3>
+        <p class="text-xs text-slate-400">Install app icon, manage credentials, and view system info.</p>
       </div>
 
       <div class="space-y-3">
-        <!-- New Add to Phone Home Screen Instructions -->
+        <!-- Add to Phone Home Screen Instructions -->
         <button onclick="promptInstallGuide()" class="w-full py-2.5 px-4 bg-gradient-to-r from-amber-500/20 to-cyan-500/20 hover:from-amber-500/30 hover:to-cyan-500/30 text-white rounded-xl text-xs font-semibold flex items-center justify-between border border-amber-500/40 transition">
           <span class="flex items-center gap-2"><i data-lucide="smartphone" class="w-4 h-4 text-amber-400"></i> Add App Icon to Phone</span>
           <span class="text-[10px] text-amber-300 font-bold">Install Guide</span>
         </button>
 
-        <button onclick="exportDataJSON()" class="w-full py-2.5 px-4 bg-navy-850 hover:bg-navy-800 text-white rounded-xl text-xs font-semibold flex items-center justify-between border border-navy-700 transition">
-          <span class="flex items-center gap-2"><i data-lucide="download" class="w-4 h-4 text-cyan-400"></i> Export Backup (.JSON)</span>
-          <span class="text-[10px] text-slate-400">Download</span>
+        <!-- Change Password / PIN -->
+        <button onclick="toggleDataModal(); promptChangePasswordModal(false);" class="w-full py-2.5 px-4 bg-navy-850 hover:bg-navy-800 text-white rounded-xl text-xs font-semibold flex items-center justify-between border border-navy-700 transition">
+          <span class="flex items-center gap-2"><i data-lucide="key-round" class="w-4 h-4 text-cyan-400"></i> Change Login Password / PIN</span>
+          <span class="text-[10px] text-cyan-300">Update</span>
         </button>
 
-        <label class="w-full py-2.5 px-4 bg-navy-850 hover:bg-navy-800 text-white rounded-xl text-xs font-semibold flex items-center justify-between border border-navy-700 cursor-pointer transition">
-          <span class="flex items-center gap-2"><i data-lucide="upload" class="w-4 h-4 text-amber-400"></i> Import Backup File</span>
-          <span class="text-[10px] text-slate-400">Select .JSON</span>
-          <input type="file" id="import-json-input" accept=".json" onchange="importDataJSON(event)" class="hidden">
-        </label>
-
-        <button onclick="resetToSampleData()" class="w-full py-2.5 px-4 bg-navy-850 hover:bg-rose-950/70 text-slate-300 hover:text-rose-300 rounded-xl text-xs font-semibold flex items-center justify-between border border-navy-700 transition">
-          <span class="flex items-center gap-2"><i data-lucide="rotate-ccw" class="w-4 h-4 text-amber-400"></i> Reset to Default Alumni Roster</span>
-          <span class="text-[10px] text-slate-400">Restore</span>
+        <!-- Interactive "About AutoPilot Yourself" Button -->
+        <button onclick="openAboutModal()" class="w-full py-2.5 px-4 bg-navy-850 hover:bg-navy-800 text-white rounded-xl text-xs font-semibold flex items-center justify-between border border-navy-700 transition">
+          <span class="flex items-center gap-2"><i data-lucide="info" class="w-4 h-4 text-amber-400"></i> About AutoPilot Yourself</span>
+          <span class="text-[10px] text-amber-300">Read Creed &rarr;</span>
         </button>
+
+        <!-- Dynamic Admin-Only Controls Section (Visible in Settings if logged in as Ashish Mittal) -->
+        <div id="settings-admin-controls" class="hidden space-y-3 pt-2 border-t border-navy-800">
+          <div class="bg-navy-950 p-3 rounded-xl border border-emerald-500/40 shadow-inner">
+            <div class="flex items-center justify-between mb-1">
+              <label class="text-[11px] font-bold text-emerald-300 flex items-center gap-1.5">
+                <i data-lucide="link" class="w-3.5 h-3.5 text-emerald-400"></i>
+                Google Apps Script URL (Admin):
+              </label>
+              <span class="text-[9px] text-slate-400">Ends in <code>/exec</code></span>
+            </div>
+            <input type="url" id="cloud-script-url-input" placeholder="https://script.google.com/macros/s/.../exec" class="w-full bg-navy-900 border border-navy-700 rounded-lg px-2.5 py-1.5 text-xs font-mono text-cyan-200 focus:outline-none focus:border-emerald-400">
+            <div class="flex justify-end mt-1.5">
+              <button onclick="saveCloudScriptUrl()" class="px-2.5 py-1 bg-gradient-to-r from-emerald-500 to-teal-500 hover:from-emerald-400 hover:to-teal-400 text-slate-950 font-black rounded-lg text-[11px] transition shadow flex items-center gap-1">
+                <i data-lucide="check" class="w-3 h-3"></i> Save URL
+              </button>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-2 gap-2">
+            <button onclick="adminForcePushToSheet()" class="py-2 px-3 bg-gradient-to-r from-cyan-600 to-cyan-500 hover:from-cyan-500 hover:to-cyan-400 text-slate-950 font-black text-xs rounded-lg transition shadow flex items-center justify-center gap-1.5">
+              <i data-lucide="upload-cloud" class="w-3.5 h-3.5"></i> ⬆️ Push to Sheet
+            </button>
+            <button onclick="adminForcePullFromSheet()" class="py-2 px-3 bg-navy-850 hover:bg-navy-800 text-cyan-300 border border-cyan-500/50 hover:border-cyan-400 font-bold text-xs rounded-lg transition shadow flex items-center justify-center gap-1.5">
+              <i data-lucide="download-cloud" class="w-3.5 h-3.5"></i> ⬇️ Pull from Sheet
+            </button>
+          </div>
+        </div>
+
+        <!-- Cohort Info Badge -->
+        <div class="p-3 bg-navy-950/60 rounded-xl border border-navy-800 text-center text-[11px] text-slate-400 space-y-0.5">
+          <div class="text-amber-300 font-bold">AutoPilot Yourself - YOU are the 🔑</div>
+          <div>Inspired by <strong>SN Sir</strong> 🙏 &bull; Created by <strong>iAM</strong> 💛</div>
+          <div class="text-[10px] text-slate-500 pt-1">All habits and parchment logs auto-sync in real time.</div>
+        </div>
       </div>
     </div>
   </div>
 
   <!-- Toast Notification Message Box -->
-  <div id="toast-msg" class="fixed bottom-5 right-5 z-50 transform translate-y-20 opacity-0 transition-all duration-300 bg-navy-850 border border-cyan-500/50 text-white text-xs sm:text-sm font-semibold px-4 py-3 rounded-xl shadow-2xl flex items-center gap-2">
+  <div id="toast-msg" class="fixed bottom-5 right-5 z-50 transform translate-y-20 opacity-0 transition-all duration-300 bg-navy-855 border border-cyan-500/50 text-white text-xs sm:text-sm font-semibold px-4 py-3 rounded-xl shadow-2xl flex items-center gap-2">
     <i data-lucide="info" class="w-4 h-4 text-cyan-400" id="toast-icon"></i>
     <span id="toast-text">Notification</span>
   </div>
@@ -901,9 +1073,8 @@
   <!-- ================= APPLICATION ENGINE ================= -->
   <script>
     const STORAGE_KEY = 'AUTOPILOT_YOURSELF_HABIT_APP_V1';
-    const GOOGLE_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbwoe_lIELE3TQ9SLe63MChmp2Ge358BXLn3ffkAZh1rLv5FRWQzfPJLXybVH-Tg_YCK/exec';
+    let GOOGLE_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbwoe_lIELE3TQ9SLe63MChmp2Ge358BXLn3ffkAZh1rLv5FRWQzfPJLXybVH-Tg_YCK/exec';
 
-    // Generates personalized default password: First 4 letters of name + last 4 digits of mobile
     function generateDefaultPasscode(name, mobile) {
       const cleanLetters = (name || '').replace(/[^a-zA-Z]/g, '');
       const first4Letters = cleanLetters.slice(0, 4).padEnd(4, 'x').toLowerCase();
@@ -912,7 +1083,6 @@
       return `${first4Letters}${last4Digits}`;
     }
 
-    // Curated starter reading recommendations
     const SUGGESTED_BOOKS = [
       "The ONE Thing - Gary Keller",
       "Atomic Habits - James Clear",
@@ -922,7 +1092,6 @@
       "Psychology of Money - Morgan Housel"
     ];
 
-    // Curated Daily Inspirations for Auto-Rotation (Cycles automatically each day)
     const DAILY_HERO_QUOTES = [
       {
         headline: "Practice, Get Feedback, Adapt, Repeat.",
@@ -961,8 +1130,6 @@
       }
     ];
 
-    // Seed Cohort Members - Ashish Mittal is the ONLY Admin. 
-    // Passcodes initialized using personalized formula (first 4 letters + last 4 digits of phone)
     const SEED_USERS = [
       { id: 'usr_ashish', name: 'Ashish Mittal', mobile: '+91 98100 11223', pin: generateDefaultPasscode('Ashish Mittal', '+91 98100 11223'), avatarColor: 'bg-gradient-to-tr from-amber-500 to-amber-600', role: 'Admin', isAdmin: true, status: 'approved', currentBook: 'The ONE Thing', completedBooks: ['Atomic Habits', 'The Advice Trap'], bookBonusTotal: 100 },
       { id: 'usr_rahuul', name: 'Rahuul Guptaa', mobile: '+91 98105 82834', pin: generateDefaultPasscode('Rahuul Guptaa', '+91 98105 82834'), avatarColor: 'bg-sky-700', role: 'Member', isAdmin: false, status: 'approved', currentBook: 'The E-Myth Revisited', completedBooks: ['The ONE Thing'], bookBonusTotal: 50 },
@@ -980,7 +1147,6 @@
       { id: 'usr_sidharth', name: 'Sidharth jain', mobile: '+91 98114 99771', pin: generateDefaultPasscode('Sidharth jain', '+91 98114 99771'), avatarColor: 'bg-cyan-700', role: 'Member', isAdmin: false, status: 'approved', currentBook: 'Deep Work', completedBooks: [], bookBonusTotal: 0 }
     ];
 
-    // Standard Daily Habits
     const BASE_DAILY_HABITS = [
       { id: 'd_early', title: '1 hr early rising up', icon: '⏰', desc: 'Awaken 60 minutes earlier than normal routine' },
       { id: 'd_meditation', title: 'Meditation', icon: '🧘', desc: 'Mindfulness & breathwork session', hasGratitudeInput: true },
@@ -989,7 +1155,6 @@
       { id: 'd_daily_schedule', title: 'Daily scheduling', icon: '📝', desc: 'Plan priorities & time blocks for the day' }
     ];
 
-    // Periodic / Implementation Targets
     const BASE_PERIODIC_TARGETS = [
       { id: 'p_weekly_sched', title: 'Weekly scheduling', isFixedWeekly: true, frequency: 'weekly', desc: 'Strict weekly cadence review & planning' },
       { id: 'p_tam', title: 'TAM (Target Account Management / Review)', isFixedWeekly: false, frequency: 'weekly', desc: 'Review & pipeline audit for priority accounts' },
@@ -1016,7 +1181,6 @@
       return `M_${d.getFullYear()}_${d.getMonth() + 1}`;
     }
 
-    // Helper to format role badges with SN Team support
     function renderRoleBadge(role, isAshish) {
       if (isAshish) {
         return '<span class="text-[9px] bg-amber-500/20 text-amber-300 border border-amber-500/40 px-1.5 py-0.5 rounded font-extrabold uppercase">Admin</span>';
@@ -1027,9 +1191,8 @@
       return '';
     }
 
-    // Seed check-in generator for realism
     function generateSeedLogs() {
-      const logs = {}; // key: userId_YYYY-MM-DD -> [habitIds...]
+      const logs = {};
       const now = new Date();
       SEED_USERS.forEach((u, uIdx) => {
         const rate = [0.9, 0.82, 0.75, 0.68, 0.62, 0.55, 0.50, 0.45, 0.40, 0.35, 0.70][uIdx] || 0.6;
@@ -1051,7 +1214,6 @@
       return logs;
     }
 
-    // State object
     let appState = {
       currentUser: null,
       selectedDate: formatLocalDate(new Date()),
@@ -1062,11 +1224,11 @@
       physicalActivityData: {},
       gratitudeData: {},
       periodicLogs: {},
-      parchis: [], // 5W1H Organization delegation slips
+      parchis: [],
       filter: 'week',
       adminAnnouncement: 'Let us stay 100% consistent with morning rising & reading targets!',
       heroBannerConfig: {
-        mode: 'auto', // 'auto' (daily rotating) or 'custom' (admin override)
+        mode: 'auto',
         customHeadline: '',
         customSubheadline: ''
       }
@@ -1285,6 +1447,11 @@
 
     function loadState() {
       try {
+        const customUrl = localStorage.getItem('AUTOPILOT_CLOUD_SCRIPT_URL');
+        if (customUrl) {
+          GOOGLE_SCRIPT_URL = customUrl;
+        }
+
         const raw = localStorage.getItem(STORAGE_KEY) || localStorage.getItem('SN_AYB_ALUMNI_HABIT_APP_V3');
         if (raw) {
           const parsed = JSON.parse(raw);
@@ -1311,7 +1478,6 @@
               }
               if (!u.status) u.status = 'approved';
 
-              // If legacy PIN was still 1234, upgrade it to the new personalized default formula
               if (!u.pin || u.pin === '1234') {
                 u.pin = generateDefaultPasscode(u.name, u.mobile);
               }
@@ -1453,9 +1619,6 @@
       lucide.createIcons();
     }
 
-    /* -------------------------------------------------------------
-       HERO BANNER DYNAMIC ENGINE & ADMIN OVERRIDE
-    -------------------------------------------------------------- */
     function renderHeroBanner() {
       const headlineEl = document.getElementById('hero-headline');
       const subEl = document.getElementById('hero-subheadline');
@@ -1469,7 +1632,6 @@
         subEl.innerHTML = config.customSubheadline || 'Focus Creates Magic. <span class="text-cyan-300 font-bold">Together We Grow.</span>';
         if (badgeEl) badgeEl.classList.remove('hidden');
       } else {
-        // Deterministic daily rotation based on day of year / date
         const now = new Date();
         const dayIndex = Math.floor((now - new Date(now.getFullYear(), 0, 0)) / (1000 * 60 * 60 * 24)) % DAILY_HERO_QUOTES.length;
         const currentQuote = DAILY_HERO_QUOTES[dayIndex] || DAILY_HERO_QUOTES[0];
@@ -1994,7 +2156,6 @@
       const form = document.getElementById('parchi-form');
       form.reset();
 
-      // Default deadline to tomorrow at 6 PM
       const tomorrow = new Date();
       tomorrow.setDate(tomorrow.getDate() + 1);
       document.getElementById('parchi-when-date').value = formatLocalDate(tomorrow);
@@ -2009,7 +2170,6 @@
       document.getElementById('parchi-modal').classList.add('hidden');
     }
 
-    // Helper: Formats self-explanatory 5W1H message for WhatsApp
     function generateParchiWhatsAppText(p) {
       return `📋 *5W1H DELEGATION PARCHI (${p.parchiId})*
 👤 *Assigned By:* ${p.creatorName}
@@ -2027,7 +2187,6 @@ ${p.how}
 _Please confirm receipt with a quick reply once reviewed._ 🙏`;
     }
 
-    // Instant WhatsApp Trigger from within the Parchi Form
     function sendInstantWhatsAppParchi() {
       const who = document.getElementById('parchi-who').value.trim();
       const what = document.getElementById('parchi-what').value.trim();
@@ -2061,17 +2220,13 @@ _Please confirm receipt with a quick reply once reviewed._ 🙏`;
 
       const formattedMessage = generateParchiWhatsAppText(tempParchi);
       const encodedMsg = encodeURIComponent(formattedMessage);
-
-      // Extract cleaned phone digits if entered
       const cleanDigits = mobileInput.replace(/\D/g, '');
       let waUrl = '';
 
       if (cleanDigits.length >= 10) {
-        // Direct to recipient
         const fullPhone = cleanDigits.length === 10 ? `91${cleanDigits}` : cleanDigits;
         waUrl = `https://api.whatsapp.com/send?phone=${fullPhone}&text=${encodedMsg}`;
       } else {
-        // Opens WhatsApp contact selector
         waUrl = `https://api.whatsapp.com/send?text=${encodedMsg}`;
       }
 
@@ -2079,9 +2234,7 @@ _Please confirm receipt with a quick reply once reviewed._ 🙏`;
       showToast(`Opening WhatsApp for ${who}...`, 'message-circle');
     }
 
-    // Direct Bridge Trigger: "Take Me To My Dashboard"
     function openOrganisationDashboard() {
-      // Configurable bridge URL (can be customized with any ERP, FMS sheet, or Portal link)
       const userDashboardUrl = (appState.currentUser && appState.currentUser.dashboardUrl) 
         ? appState.currentUser.dashboardUrl 
         : localStorage.getItem('SN_ORGANISATION_DASHBOARD_URL');
@@ -2089,7 +2242,6 @@ _Please confirm receipt with a quick reply once reviewed._ 🙏`;
       if (userDashboardUrl) {
         window.open(userDashboardUrl, '_blank');
       } else {
-        // Prompt dialog to configure or launch
         const enteredUrl = prompt(
           `🔗 Organisation Dashboard Bridge\n\nEnter the URL for your company's Organisation Dashboard / ERP / FMS sheet:\n(e.g., https://yourcompany.fms-portal.com or Google Sheet URL)`, 
           'https://sheets.google.com'
@@ -2180,7 +2332,6 @@ _Please confirm receipt with a quick reply once reviewed._ 🙏`;
       appState.parchis.push(newParchi);
       saveState();
 
-      // Push to Google Sheets Cloud
       sendParchiToCloud(newParchi);
 
       closeParchiModal();
@@ -2408,6 +2559,56 @@ _Please confirm receipt with a quick reply once reviewed._ 🙏`;
       saveState();
       generateWhatsAppDigest();
       showToast('Cohort announcement updated & added to group digest!', 'megaphone');
+    }
+
+    /* -------------------------------------------------------------
+       ADMIN CLOUD CONTROL DECK: MANUAL PUSH & PULL
+    -------------------------------------------------------------- */
+    async function adminForcePushToSheet() {
+      if (!isUserAdmin(appState.currentUser)) {
+        showToast('Only Admin (Ashish Mittal) can execute force pushes', 'lock');
+        return;
+      }
+      if (!GOOGLE_SCRIPT_URL) {
+        showToast('Please configure the Apps Script URL in Settings first', 'alert-circle');
+        return;
+      }
+
+      setSyncStatus('syncing', 'Pushing to Sheet...');
+      try {
+        await fetch(GOOGLE_SCRIPT_URL, {
+          method: 'POST',
+          mode: 'no-cors',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            action: 'BULK_PUSH_DATA',
+            members: appState.users.map(u => ({
+              name: u.name,
+              mobile: u.mobile,
+              role: u.role,
+              pin: u.pin,
+              status: u.status
+            }))
+          })
+        });
+
+        setSyncStatus('synced', 'Synced with Sheets');
+        showToast(`⬆️ Force Push complete! Sent ${appState.users.length} roster profiles to Google Sheets.`, 'upload-cloud');
+      } catch (err) {
+        console.warn('Admin bulk push failed:', err);
+        setSyncStatus('offline', 'Push Failed');
+        showToast('Bulk push encountered an error. Check console / script permissions.', 'alert-triangle');
+      }
+    }
+
+    async function adminForcePullFromSheet() {
+      if (!isUserAdmin(appState.currentUser)) {
+        showToast('Only Admin (Ashish Mittal) can execute force pulls', 'lock');
+        return;
+      }
+      showToast('⬇️ Fetching latest records directly from Google Sheets...', 'download-cloud');
+      await syncWithGoogleSheet(true);
+      renderAdminMemberList();
     }
 
     function updateUserBookTitle(newTitle) {
@@ -2687,13 +2888,15 @@ _“Small disciplines repeated with consistency every day lead to great achievem
       if (!GOOGLE_SCRIPT_URL) return;
       setSyncStatus('syncing', 'Updating PIN...');
       try {
+        const currentUser = appState.currentUser || {};
         await fetch(GOOGLE_SCRIPT_URL, {
           method: 'POST',
           mode: 'no-cors',
-          headers: { 'Content-Type': 'application/json' },
+          headers: { 'Content-Type': 'text/plain' },
           body: JSON.stringify({
             action: 'UPDATE_PASSCODE',
             memberName: memberName,
+            mobile: currentUser.mobile || '',
             newPasscode: newPasscode
           })
         });
@@ -2708,7 +2911,18 @@ _“Small disciplines repeated with consistency every day lead to great achievem
       if (!GOOGLE_SCRIPT_URL) return;
       setSyncStatus('syncing', 'Fetching from Sheets...');
       try {
-        const response = await fetch(GOOGLE_SCRIPT_URL);
+        const response = await fetch(GOOGLE_SCRIPT_URL, {
+          method: 'GET',
+          redirect: 'follow',
+          headers: {
+            'Accept': 'application/json'
+          }
+        });
+
+        if (!response.ok) {
+          throw new Error(`HTTP error! status: ${response.status}`);
+        }
+
         const data = await response.json();
 
         if (data && data.status === 'success') {
@@ -2787,11 +3001,15 @@ _“Small disciplines repeated with consistency every day lead to great achievem
           renderApp();
           setSyncStatus('synced', 'Synced with Sheets');
           if (showFeedback) showToast('Live data successfully synced from Google Sheets!', 'cloud-check');
+        } else {
+          throw new Error(data ? data.message || 'Invalid sheet response' : 'Empty response');
         }
       } catch (err) {
         console.warn('Could not read from Google Sheets:', err);
         setSyncStatus('offline', 'Offline (Local Only)');
-        if (showFeedback) showToast('Could not reach Google Sheets. Working in offline mode.', 'wifi-off');
+        if (showFeedback) {
+          showToast('Could not reach Google Sheets. Please ensure deployment access is set to "Anyone".', 'wifi-off');
+        }
       }
     }
 
@@ -2833,7 +3051,6 @@ _“Small disciplines repeated with consistency every day lead to great achievem
         const cleanId = identifier.toLowerCase().replace(/[\s\-\+\(\)]/g, '');
         const cleanPin = pin.toLowerCase();
 
-        // Match by Name OR Mobile Number
         const found = appState.users.find(u => {
           const uCleanName = u.name.toLowerCase().replace(/[\s\-\+\(\)]/g, '');
           const uDigits = u.mobile.replace(/\D/g, '');
@@ -2847,10 +3064,6 @@ _“Small disciplines repeated with consistency every day lead to great achievem
 
           if (!matchesIdentity) return false;
 
-          // Check if password matches:
-          // 1. Their stored custom password / PIN
-          // 2. Personalized default formula: first 4 letters of name + last 4 mobile digits
-          // 3. Fallback legacy PIN: 1234
           const defFormula = generateDefaultPasscode(u.name, u.mobile).toLowerCase();
           const matchesPass = (
             (u.pin && u.pin.toLowerCase() === cleanPin) ||
@@ -2996,8 +3209,46 @@ _“Small disciplines repeated with consistency every day lead to great achievem
        ADMIN & DATA MODAL
     -------------------------------------------------------------- */
     function toggleDataModal() {
-      document.getElementById('data-modal').classList.toggle('hidden');
+      const modal = document.getElementById('data-modal');
+      const isOpening = modal.classList.contains('hidden');
+      if (isOpening) {
+        modal.classList.remove('hidden');
+        const adminSection = document.getElementById('settings-admin-controls');
+        const input = document.getElementById('cloud-script-url-input');
+
+        if (isUserAdmin(appState.currentUser)) {
+          if (adminSection) adminSection.classList.remove('hidden');
+          if (input) input.value = GOOGLE_SCRIPT_URL || '';
+        } else {
+          if (adminSection) adminSection.classList.add('hidden');
+        }
+      } else {
+        modal.classList.add('hidden');
+      }
       lucide.createIcons();
+    }
+
+    function openAboutModal() {
+      document.getElementById('data-modal').classList.add('hidden');
+      document.getElementById('about-autopilot-modal').classList.remove('hidden');
+      lucide.createIcons();
+    }
+
+    function closeAboutModal() {
+      document.getElementById('about-autopilot-modal').classList.add('hidden');
+    }
+
+    function saveCloudScriptUrl() {
+      const input = document.getElementById('cloud-script-url-input');
+      const newUrl = input ? input.value.trim() : '';
+      if (!newUrl) {
+        showToast('Please enter a valid Google Apps Script URL', 'alert-circle');
+        return;
+      }
+      GOOGLE_SCRIPT_URL = newUrl;
+      localStorage.setItem('AUTOPILOT_CLOUD_SCRIPT_URL', newUrl);
+      showToast('Cloud Script URL updated & saved!', 'check-circle');
+      syncWithGoogleSheet(true);
     }
 
     function promptInstallGuide() {
@@ -3041,7 +3292,50 @@ _“Small disciplines repeated with consistency every day lead to great achievem
       reader.readAsText(file);
     }
 
-    function resetToSampleData() {
+    /* -------------------------------------------------------------
+       SECURE PROTECTED RESET WORKFLOW (WITH PASSWORD VERIFICATION)
+    -------------------------------------------------------------- */
+    function promptSecureResetModal() {
+      if (!isUserAdmin(appState.currentUser)) {
+        showToast('Only Admin (Ashish Mittal) can reset the roster', 'lock');
+        return;
+      }
+      const modal = document.getElementById('reset-confirm-modal');
+      const errBox = document.getElementById('reset-error-msg');
+      const pwdInput = document.getElementById('reset-admin-password-input');
+      pwdInput.value = '';
+      errBox.classList.add('hidden');
+      modal.classList.remove('hidden');
+      lucide.createIcons();
+    }
+
+    function closeSecureResetModal() {
+      document.getElementById('reset-confirm-modal').classList.add('hidden');
+    }
+
+    function executeVerifiedReset(e) {
+      e.preventDefault();
+      const pwdInput = document.getElementById('reset-admin-password-input').value.trim();
+      const errBox = document.getElementById('reset-error-msg');
+
+      const ashishUser = appState.users.find(u => isUserAdmin(u)) || appState.currentUser;
+      const ashishPin = ashishUser ? ashishUser.pin : '1234';
+      const defAshishPass = generateDefaultPasscode('Ashish Mittal', '+91 98100 11223');
+
+      // Verify password entered by Ashish
+      const isValid = (
+        pwdInput === ashishPin ||
+        pwdInput.toLowerCase() === ashishPin.toLowerCase() ||
+        pwdInput.toLowerCase() === defAshishPass.toLowerCase()
+      );
+
+      if (!isValid) {
+        errBox.innerText = "Incorrect Admin password. Authorization denied.";
+        errBox.classList.remove('hidden');
+        return;
+      }
+
+      // Execute Reset
       appState = {
         currentUser: SEED_USERS[0],
         selectedDate: formatLocalDate(new Date()),
@@ -3052,12 +3346,21 @@ _“Small disciplines repeated with consistency every day lead to great achievem
         physicalActivityData: {},
         gratitudeData: {},
         periodicLogs: {},
-        filter: 'week'
+        parchis: [],
+        filter: 'week',
+        adminAnnouncement: 'Let us stay 100% consistent with morning rising & reading targets!',
+        heroBannerConfig: {
+          mode: 'auto',
+          customHeadline: '',
+          customSubheadline: ''
+        }
       };
+
       saveState();
-      toggleDataModal();
+      closeSecureResetModal();
+      toggleAdminPanelModal();
       renderApp();
-      showToast('Reset to default alumni cohort', 'rotate-ccw');
+      showToast('Alumni roster and local cache reset successfully.', 'rotate-ccw');
     }
 
     function showToast(text, iconName = 'info') {
