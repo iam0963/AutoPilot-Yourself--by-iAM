@@ -423,6 +423,58 @@
 
       </div>
     </div>
+
+    <!-- ================= BOTTOM REMINDER: ONE DAY LIFE GOAL ================= -->
+    <div class="mt-8 mb-6 max-w-7xl mx-auto">
+      <div class="relative overflow-hidden rounded-2xl bg-gradient-to-r from-[#0c1f4d]/90 via-[#112966]/80 to-[#07173b]/90 p-5 sm:p-6 border border-amber-500/40 shadow-2xl backdrop-blur-md">
+        <div class="flex flex-col md:flex-row items-start md:items-center justify-between gap-3 pb-3 border-b border-amber-500/25">
+          <div class="flex items-center space-x-3">
+            <div class="w-10 h-10 rounded-xl bg-gradient-to-tr from-amber-500 via-amber-400 to-yellow-300 text-slate-950 flex items-center justify-center font-black text-xl shadow-lg shadow-amber-500/20">
+              🎯
+            </div>
+            <div>
+              <div class="flex items-center gap-2">
+                <h3 class="text-base sm:text-lg font-extrabold text-white font-display tracking-tight">
+                  Remember your One day Life Goal
+                </h3>
+                <span class="text-[10px] uppercase font-extrabold bg-amber-500/20 text-amber-300 border border-amber-500/40 px-2 py-0.5 rounded-full">Daily Anchor</span>
+              </div>
+              <p class="text-xs text-amber-200/80 mt-0.5">
+                Every big vision is built 24 hours at a time. What single move did you execute?
+              </p>
+            </div>
+          </div>
+          <div class="flex items-center space-x-2 text-[11px] text-slate-400 bg-navy-950/70 px-3 py-1.5 rounded-xl border border-navy-800">
+            <i data-lucide="sparkles" class="w-3.5 h-3.5 text-amber-400"></i>
+            <span id="one-day-goal-date-label">Tracking for Selected Date</span>
+          </div>
+        </div>
+
+        <div class="mt-4">
+          <div class="flex justify-between items-center mb-1.5">
+            <label for="one-day-goal-textarea" class="text-xs font-semibold text-slate-300 flex items-center gap-1.5">
+              <span>✍️</span> Reflect &amp; Lock In:
+            </label>
+            <span id="one-day-goal-status" class="text-[10px] text-emerald-400 font-medium transition-opacity opacity-0">
+              ✓ Auto-saved
+            </span>
+          </div>
+          <div class="relative">
+            <textarea
+              id="one-day-goal-textarea"
+              rows="3"
+              oninput="handleOneDayGoalInput(this.value)"
+              placeholder="one step you took yesterday"
+              class="w-full bg-navy-950/90 border border-navy-700 hover:border-navy-600 focus:border-amber-400 rounded-xl p-3.5 text-xs sm:text-sm text-amber-100 placeholder-slate-500 focus:outline-none transition-all leading-relaxed resize-none shadow-inner font-sans"
+            ></textarea>
+          </div>
+          <div class="mt-2 flex flex-col sm:flex-row items-start sm:items-center justify-between text-[11px] text-slate-400 gap-2">
+            <span>💡 <em>"One focused step repeated daily turns the impossible into an inevitable system."</em></span>
+            <span class="text-[10px] text-slate-500 font-mono">Persists per user &bull; synced with Google Sheets</span>
+          </div>
+        </div>
+      </div>
+    </div>
   </main>
 
   <!-- ================= BOOK COMPLETION CELEBRATION MODAL ================= -->
@@ -1223,6 +1275,7 @@
       logs: generateSeedLogs(),
       physicalActivityData: {},
       gratitudeData: {},
+      oneDayGoals: {}, // userId_YYYY-MM-DD: text
       periodicLogs: {},
       parchis: [],
       filter: 'week',
@@ -1495,6 +1548,9 @@
       if (!appState.gratitudeData) {
         appState.gratitudeData = {};
       }
+      if (!appState.oneDayGoals) {
+        appState.oneDayGoals = {};
+      }
       if (!appState.parchis) {
         appState.parchis = [];
       }
@@ -1615,6 +1671,7 @@
       renderLeaderboard();
       renderBookshelf();
       renderGroupProgress();
+      renderOneDayGoalReminder();
       generateWhatsAppDigest();
       lucide.createIcons();
     }
@@ -2123,6 +2180,67 @@
       document.getElementById('group-target-label').innerText = `${totalCompletedThisWeek} / ${target} habits`;
       document.getElementById('group-target-bar').style.width = `${pct}%`;
       document.getElementById('group-target-pct').innerText = `${pct}% completed`;
+    }
+
+    /* -------------------------------------------------------------
+       ONE DAY LIFE GOAL REMINDER SYSTEM
+    -------------------------------------------------------------- */
+    function renderOneDayGoalReminder() {
+      const textarea = document.getElementById('one-day-goal-textarea');
+      const dateLabel = document.getElementById('one-day-goal-date-label');
+      if (!textarea) return;
+
+      const user = appState.currentUser;
+      const dateStr = appState.selectedDate;
+
+      if (dateLabel) {
+        dateLabel.innerText = `Logged for: ${dateStr}`;
+      }
+
+      if (!user) {
+        textarea.value = '';
+        textarea.placeholder = 'one step you took yesterday';
+        return;
+      }
+
+      const key = `${user.id}_${dateStr}`;
+      const savedGoal = (appState.oneDayGoals && appState.oneDayGoals[key]) ? appState.oneDayGoals[key] : '';
+
+      // Default text starts as 'one step you took yesterday' if not yet customized
+      if (savedGoal !== undefined && savedGoal !== '') {
+        textarea.value = savedGoal;
+      } else {
+        textarea.value = 'one step you took yesterday';
+      }
+    }
+
+    let oneDayGoalSaveTimeout = null;
+    function handleOneDayGoalInput(val) {
+      if (!appState.currentUser) return;
+      const user = appState.currentUser;
+      const dateStr = appState.selectedDate;
+      const key = `${user.id}_${dateStr}`;
+
+      if (!appState.oneDayGoals) appState.oneDayGoals = {};
+      appState.oneDayGoals[key] = val;
+      saveState();
+
+      const statusTag = document.getElementById('one-day-goal-status');
+      if (statusTag) {
+        statusTag.classList.remove('opacity-0');
+        statusTag.innerText = 'Saving...';
+      }
+
+      clearTimeout(oneDayGoalSaveTimeout);
+      oneDayGoalSaveTimeout = setTimeout(() => {
+        if (statusTag) {
+          statusTag.innerText = '✓ Auto-saved';
+          setTimeout(() => {
+            statusTag.classList.add('opacity-0');
+          }, 1800);
+        }
+        sendHabitToCloud(user.name, dateStr, 'd_one_day_goal', 'One Day Life Goal', 5, `Step: ${val.substring(0, 150)}`);
+      }, 700);
     }
 
     function updatePhysicalActivity(field, value) {
