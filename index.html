@@ -547,6 +547,34 @@
 
       <form id="parchi-form" onsubmit="handleParchiSubmit(event)" class="space-y-3.5 overflow-y-auto pr-1 flex-grow">
         
+        <!-- Saved Team Contact Quick-Picker Dropdown -->
+        <div class="bg-navy-950/80 p-2.5 rounded-xl border border-amber-500/30">
+          <div class="flex items-center justify-between mb-1.5">
+            <label class="text-[11px] font-bold text-amber-300 flex items-center gap-1.5">
+              <span>👥</span> Quick Select Saved Team Member:
+            </label>
+            <button type="button" onclick="toggleQuickContactForm()" class="text-[10px] font-bold text-cyan-300 hover:text-cyan-200 underline flex items-center gap-1">
+              <span id="btn-quick-contact-label">➕ Add Contact</span>
+            </button>
+          </div>
+          <select id="parchi-contact-picker" onchange="onSelectTeamContact(this.value)" class="w-full bg-navy-900 border border-navy-700 rounded-lg px-2.5 py-1.5 text-xs text-white focus:outline-none focus:border-amber-400">
+            <option value="">-- Choose from your Team Directory or type below --</option>
+          </select>
+
+          <!-- Quick Add Contact Inline Drawer (Hidden by default) -->
+          <div id="quick-contact-drawer" class="hidden mt-2 pt-2 border-t border-navy-800 space-y-2">
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
+              <input type="text" id="quick-c-name" placeholder="Member Name" class="bg-navy-900 border border-navy-700 rounded-lg px-2.5 py-1 text-xs text-white focus:outline-none focus:border-cyan-400">
+              <input type="tel" id="quick-c-mobile" placeholder="WhatsApp Phone (+91...)" class="bg-navy-900 border border-navy-700 rounded-lg px-2.5 py-1 text-xs text-white focus:outline-none focus:border-cyan-400">
+              <input type="text" id="quick-c-dept" placeholder="Dept (e.g. Accounts)" class="bg-navy-900 border border-navy-700 rounded-lg px-2.5 py-1 text-xs text-white focus:outline-none focus:border-cyan-400">
+            </div>
+            <div class="flex justify-end gap-2">
+              <button type="button" onclick="toggleQuickContactForm()" class="px-2.5 py-1 text-[11px] bg-navy-800 text-slate-300 rounded hover:bg-navy-700">Cancel</button>
+              <button type="button" onclick="saveNewTeamContactDirect()" class="px-3 py-1 text-[11px] font-bold bg-cyan-500 hover:bg-cyan-400 text-slate-950 rounded shadow">Save To Directory ✓</button>
+            </div>
+          </div>
+        </div>
+
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
           <div>
             <label class="block text-xs font-semibold text-slate-200 mb-1 flex items-center gap-1">
@@ -615,6 +643,12 @@
             <span class="w-2 h-2 rounded-full bg-whatsapp-base"></span> Assignee WhatsApp Mobile Number (Optional for direct dispatch):
           </label>
           <input type="tel" id="parchi-mobile" placeholder="e.g. +91 98100 12345 (Leave empty to choose recipient inside WhatsApp)" class="w-full bg-navy-950 border border-navy-700 rounded-xl px-3 py-2 text-xs text-white placeholder-slate-500 focus:outline-none focus:border-emerald-400">
+          <div class="mt-1 flex items-center gap-1.5">
+            <input type="checkbox" id="parchi-auto-save-contact" class="rounded bg-navy-950 border-navy-700 text-amber-400 focus:ring-0 cursor-pointer">
+            <label for="parchi-auto-save-contact" class="text-[10px] text-slate-400 cursor-pointer">
+              Remember &amp; save this name + WhatsApp number to directory
+            </label>
+          </div>
         </div>
 
         <div class="pt-2 flex flex-col gap-2.5">
@@ -1285,6 +1319,7 @@
       gratitudeData: {},
       periodicLogs: {},
       parchis: [],
+      teamContacts: [],
       filter: 'week',
       adminAnnouncement: 'Let us stay 100% consistent with morning rising & reading targets!',
       heroBannerConfig: {
@@ -1562,6 +1597,9 @@
       if (!appState.lifeGoalReflections) {
         appState.lifeGoalReflections = {};
       }
+      if (!appState.teamContacts) {
+        appState.teamContacts = [];
+      }
 
       // Restore active authenticated session if present in localStorage, otherwise stay logged out
       const savedUserId = localStorage.getItem('AUTOPILOT_ACTIVE_USER_ID');
@@ -1676,7 +1714,7 @@
     }
 
     /* -------------------------------------------------------------
-       UI RENDERING
+       MASTER APPLICATION RENDERER
     -------------------------------------------------------------- */
     function renderApp() {
       renderNav();
@@ -1689,29 +1727,161 @@
       renderGroupProgress();
       renderLifeGoalReflectionCard();
       generateWhatsAppDigest();
-      lucide.createIcons();
+      if (window.lucide && typeof lucide.createIcons === 'function') {
+        lucide.createIcons();
+      }
     }
 
     function renderHeroBanner() {
       const headlineEl = document.getElementById('hero-headline');
       const subEl = document.getElementById('hero-subheadline');
-      const badgeEl = document.getElementById('hero-custom-badge');
+      const descEl = document.getElementById('hero-description');
+      const customBadge = document.getElementById('hero-custom-badge');
       if (!headlineEl || !subEl) return;
 
-      const config = appState.heroBannerConfig || { mode: 'auto' };
+      const config = appState.heroBannerConfig || { mode: 'auto', customHeadline: '', customSubheadline: '' };
 
       if (config.mode === 'custom' && config.customHeadline) {
-        headlineEl.innerText = config.customHeadline;
-        subEl.innerHTML = config.customSubheadline || 'Focus Creates Magic. <span class="text-cyan-300 font-bold">Together We Grow.</span>';
-        if (badgeEl) badgeEl.classList.remove('hidden');
+        headlineEl.innerHTML = config.customHeadline;
+        subEl.innerHTML = config.customSubheadline || 'Embrace The Journey. <span class="text-cyan-300 font-bold">Believe In The Process.</span>';
+        if (customBadge) customBadge.classList.remove('hidden');
       } else {
-        const now = new Date();
-        const dayIndex = Math.floor((now - new Date(now.getFullYear(), 0, 0)) / (1000 * 60 * 60 * 24)) % DAILY_HERO_QUOTES.length;
-        const currentQuote = DAILY_HERO_QUOTES[dayIndex] || DAILY_HERO_QUOTES[0];
+        const dayIndex = new Date().getDay(); // 0-6
+        const quote = DAILY_HERO_QUOTES[dayIndex] || DAILY_HERO_QUOTES[0];
+        headlineEl.innerHTML = quote.headline;
+        subEl.innerHTML = quote.subheadline;
+        if (descEl && quote.desc) descEl.innerHTML = quote.desc;
+        if (customBadge) customBadge.classList.add('hidden');
+      }
+    }
 
-        headlineEl.innerText = currentQuote.headline;
-        subEl.innerHTML = currentQuote.subheadline;
-        if (badgeEl) badgeEl.classList.add('hidden');
+    /* -------------------------------------------------------------
+       5W1H EXECUTIVE PARCHI / DELEGATION ENGINE & TEAM DIRECTORY
+    -------------------------------------------------------------- */
+    function openParchiModal() {
+      if (!appState.currentUser) {
+        authModalOpen();
+        return;
+      }
+      const modal = document.getElementById('parchi-modal');
+      const form = document.getElementById('parchi-form');
+      form.reset();
+
+      const tomorrow = new Date();
+      tomorrow.setDate(tomorrow.getDate() + 1);
+      document.getElementById('parchi-when-date').value = formatLocalDate(tomorrow);
+      document.getElementById('parchi-when-time').value = '18:00';
+
+      renderTeamContactsDropdown();
+      renderRecentParchis();
+      modal.classList.remove('hidden');
+      lucide.createIcons();
+    }
+
+    function closeParchiModal() {
+      document.getElementById('parchi-modal').classList.add('hidden');
+      document.getElementById('quick-contact-drawer').classList.add('hidden');
+    }
+
+    function toggleQuickContactForm() {
+      const drawer = document.getElementById('quick-contact-drawer');
+      const label = document.getElementById('btn-quick-contact-label');
+      if (drawer.classList.contains('hidden')) {
+        drawer.classList.remove('hidden');
+        label.innerText = '✖ Close Form';
+        document.getElementById('quick-c-name').focus();
+      } else {
+        drawer.classList.add('hidden');
+        label.innerText = '➕ Add Contact';
+      }
+    }
+
+    function renderTeamContactsDropdown() {
+      const picker = document.getElementById('parchi-contact-picker');
+      if (!picker) return;
+      picker.innerHTML = '<option value="">-- Choose from your Team Directory or type below --</option>';
+
+      const contacts = appState.teamContacts || [];
+      contacts.forEach(c => {
+        const opt = document.createElement('option');
+        opt.value = c.id;
+        opt.innerText = `${c.name} ${c.dept ? `(${c.dept})` : ''} — ${c.mobile || 'No Phone'}`;
+        picker.appendChild(opt);
+      });
+    }
+
+    function onSelectTeamContact(contactId) {
+      if (!contactId) return;
+      const contacts = appState.teamContacts || [];
+      const c = contacts.find(item => item.id === contactId);
+      if (c) {
+        document.getElementById('parchi-who').value = c.name;
+        if (c.mobile) {
+          document.getElementById('parchi-mobile').value = c.mobile;
+        }
+        if (c.dept && !document.getElementById('parchi-where').value) {
+          document.getElementById('parchi-where').value = c.dept;
+        }
+        showToast(`Selected ${c.name} (${c.dept || 'Team'})`, 'user-check');
+      }
+    }
+
+    function saveNewTeamContactDirect() {
+      const name = document.getElementById('quick-c-name').value.trim();
+      const mobile = document.getElementById('quick-c-mobile').value.trim();
+      const dept = document.getElementById('quick-c-dept').value.trim();
+
+      if (!name) {
+        showToast('Please enter member name', 'alert-circle');
+        return;
+      }
+
+      const newContact = {
+        id: 'tc_' + Date.now(),
+        addedBy: appState.currentUser ? appState.currentUser.name : 'Director',
+        name,
+        mobile,
+        dept: dept || 'General'
+      };
+
+      if (!appState.teamContacts) appState.teamContacts = [];
+      appState.teamContacts.push(newContact);
+      saveState();
+
+      // Send to dedicated Google Sheet tab
+      sendTeamContactToCloud(newContact);
+
+      // Reset and re-render dropdown
+      renderTeamContactsDropdown();
+      document.getElementById('parchi-contact-picker').value = newContact.id;
+      onSelectTeamContact(newContact.id);
+      toggleQuickContactForm();
+
+      document.getElementById('quick-c-name').value = '';
+      document.getElementById('quick-c-mobile').value = '';
+      document.getElementById('quick-c-dept').value = '';
+
+      showToast(`Saved ${name} to Team Directory & Google Sheet!`, 'check-circle');
+    }
+
+    async function sendTeamContactToCloud(contact) {
+      if (!GOOGLE_SCRIPT_URL) return;
+      try {
+        await fetch(GOOGLE_SCRIPT_URL, {
+          method: 'POST',
+          mode: 'no-cors',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            action: 'SAVE_TEAM_CONTACT',
+            id: contact.id,
+            addedBy: contact.addedBy,
+            name: contact.name,
+            mobile: contact.mobile,
+            dept: contact.dept
+          })
+        });
+      } catch (err) {
+        console.warn('Team contact cloud sync error:', err);
       }
     }
 
@@ -2378,6 +2548,25 @@ _Please confirm receipt with a quick reply once reviewed._ 🙏`;
       const how = document.getElementById('parchi-how').value.trim();
       const priority = document.getElementById('parchi-priority').value;
       const mobile = document.getElementById('parchi-mobile').value.trim();
+      const shouldSaveContact = document.getElementById('parchi-auto-save-contact').checked;
+
+      // Automatically remember contact if box was ticked
+      if (shouldSaveContact && who) {
+        const existing = (appState.teamContacts || []).find(c => c.name.toLowerCase() === who.toLowerCase());
+        if (!existing) {
+          const autoContact = {
+            id: 'tc_' + Date.now(),
+            addedBy: appState.currentUser ? appState.currentUser.name : 'Director',
+            name: who,
+            mobile: mobile,
+            dept: where || 'General'
+          };
+          if (!appState.teamContacts) appState.teamContacts = [];
+          appState.teamContacts.push(autoContact);
+          saveState();
+          sendTeamContactToCloud(autoContact);
+        }
+      }
 
       const parchiNumber = 1001 + (appState.parchis ? appState.parchis.length : 0);
       const parchiId = `PARCHI-${parchiNumber}`;
@@ -3110,6 +3299,20 @@ _“Small disciplines repeated with consistency every day lead to great achievem
                   completedBooks: [],
                   bookBonusTotal: 0
                 });
+              }
+            });
+          }
+
+          // Sync TeamContacts from dedicated sheet tab
+          if (data.teamContacts && Array.isArray(data.teamContacts)) {
+            if (!appState.teamContacts) appState.teamContacts = [];
+            data.teamContacts.forEach(tc => {
+              const exists = appState.teamContacts.some(local => 
+                local.name.toLowerCase() === tc.name.toLowerCase() ||
+                (tc.mobile && local.mobile && local.mobile.replace(/\D/g, '') === tc.mobile.replace(/\D/g, ''))
+              );
+              if (!exists) {
+                appState.teamContacts.push(tc);
               }
             });
           }
