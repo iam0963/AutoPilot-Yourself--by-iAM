@@ -101,49 +101,46 @@
 
   <div class="relative z-10 flex flex-col min-h-screen flex-grow">
 
-  <!-- ================= TOP NAVIGATION BAR (FIXED & CENTERED ON MOBILE) ================= -->
+  <!-- ================= TOP NAVIGATION BAR (CLEAN SINGLE LINE ON MOBILE & DESKTOP) ================= -->
   <header class="sticky top-0 z-40 bg-[#061436]/90 backdrop-blur-md border-b border-amber-500/25 shadow-lg">
-    <div class="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 py-2 sm:py-0 sm:h-16 flex flex-col sm:flex-row items-center justify-between gap-2 sm:gap-3">
+    <div class="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 h-14 sm:h-16 flex items-center justify-between gap-2">
       
-      <!-- Top Center Brand Header on Mobile / Left Aligned on Desktop -->
-      <div class="flex items-center justify-center sm:justify-start space-x-2 sm:space-x-3 w-full sm:w-auto text-center">
+      <!-- Brand Header (Single Line, No Wrapping) -->
+      <div class="flex items-center space-x-2 min-w-0">
         <div class="h-8 w-8 sm:h-10 sm:w-10 rounded-xl bg-gradient-to-tr from-amber-500 via-amber-400 to-yellow-200 flex items-center justify-center shadow-lg shadow-amber-500/20 text-slate-950 font-black text-base sm:text-xl flex-shrink-0">
           <i data-lucide="award" class="w-4 h-4 sm:w-6 sm:h-6"></i>
         </div>
-        <div class="flex items-center gap-1.5 sm:gap-2">
-          <span class="font-display text-sm sm:text-base md:text-lg font-extrabold tracking-tight bg-gradient-to-r from-amber-300 via-yellow-100 to-cyan-300 bg-clip-text text-transparent flex items-center gap-1">
-            <span>AutoPilot Yourself. You Are the</span> <span class="text-amber-300">🔑</span>
+        <div class="flex items-center gap-1.5 sm:gap-2 min-w-0">
+          <span class="font-display text-sm sm:text-base md:text-lg font-extrabold tracking-tight bg-gradient-to-r from-amber-300 via-yellow-100 to-cyan-300 bg-clip-text text-transparent truncate flex items-center gap-1">
+            <span>AutoPilot Yourself<span class="hidden sm:inline">. You Are the</span></span> <span class="text-amber-300 flex-shrink-0">🔑</span>
           </span>
-          <span class="hidden sm:inline-block text-[10px] font-semibold px-2 py-0.2 rounded-full bg-navy-950/80 text-amber-300 border border-amber-500/30 shadow-sm">
+          <span class="hidden lg:inline-block text-[10px] font-semibold px-2 py-0.5 rounded-full bg-navy-950/80 text-amber-300 border border-amber-500/30 shadow-sm flex-shrink-0">
             Executive Cohort
           </span>
         </div>
       </div>
 
-      <!-- Action Controls (Centered & Accessible on Mobile / Right Aligned on Desktop) -->
-      <div class="flex items-center justify-center sm:justify-end space-x-1 sm:space-x-2.5 w-full sm:w-auto flex-wrap sm:flex-nowrap gap-y-1">
+      <!-- Minimal Action Controls (Only 3 items: Parchi, Admin [if Ashish], Settings) -->
+      <div class="flex items-center space-x-1.5 sm:space-x-2.5 flex-shrink-0">
         <!-- User Badge for Large Screens -->
-        <div id="nav-user-indicator" class="hidden md:flex items-center space-x-2 text-xs bg-navy-850 px-2.5 py-1.5 rounded-lg border border-navy-700/80 shadow-inner">
+        <div id="nav-user-indicator" class="hidden lg:flex items-center space-x-2 text-xs bg-navy-850 px-2.5 py-1.5 rounded-lg border border-navy-700/80 shadow-inner">
           <div id="nav-user-avatar" class="w-5 h-5 rounded-full bg-cyan-500 text-slate-950 flex items-center justify-center text-[10px] font-black">U</div>
           <span id="nav-user-name" class="font-medium text-slate-200 truncate max-w-[100px]">Guest</span>
-          <span id="nav-user-role-badge" class="hidden text-[9px] font-extrabold uppercase px-1 py-0.2 rounded bg-amber-500/20 text-amber-300 border border-amber-500/40">Admin</span>
+          <span id="nav-user-role-badge" class="hidden text-[9px] font-extrabold uppercase px-1 py-0.5 rounded bg-amber-500/20 text-amber-300 border border-amber-500/40">Admin</span>
           <span id="nav-user-score" class="font-bold text-amber-400 ml-1">0 pts</span>
-          <button onclick="promptChangePasswordModal(false)" title="Change Password / PIN" class="p-0.5 hover:text-amber-300 text-slate-400 transition ml-1">
-            <i data-lucide="key-round" class="w-3 h-3"></i>
-          </button>
         </div>
 
         <!-- Super Admin Control Panel Button (Ashish Mittal Only) -->
         <button id="btn-admin-panel" onclick="toggleAdminPanelModal()" class="hidden items-center space-x-1 text-xs font-bold bg-amber-500/20 hover:bg-amber-500/30 text-amber-300 border border-amber-500/50 px-2 py-1.5 sm:px-2.5 rounded-lg transition shadow-md shadow-amber-950/40 relative flex-shrink-0" title="Super Admin Portal">
           <i data-lucide="shield" class="w-3.5 h-3.5 text-amber-400"></i>
-          <span class="text-[11px] sm:text-xs">Admin</span>
+          <span class="hidden sm:inline text-xs">Admin</span>
           <span id="admin-pending-badge" class="hidden absolute -top-1 -right-1 bg-rose-600 text-white font-extrabold text-[9px] w-4 h-4 rounded-full flex items-center justify-center animate-pulse border border-rose-400">0</span>
         </button>
 
-        <!-- Live Google Sheets Sync Button & Status Indicator -->
-        <button id="btn-cloud-sync" onclick="syncWithGoogleSheet(true)" class="flex items-center space-x-1 text-xs font-semibold bg-navy-850 hover:bg-navy-800 text-slate-300 border border-emerald-500/40 px-2 py-1.5 sm:px-2 rounded-lg transition flex-shrink-0" title="Sync live with Google Sheets">
-          <i data-lucide="cloud" class="w-3.5 h-3.5 text-emerald-400" id="sync-icon"></i>
-          <span id="sync-status-label" class="hidden lg:inline text-emerald-300 text-[10px]">Cloud Synced</span>
+        <!-- Compact Share Daily Activity to WhatsApp Group Button -->
+        <button onclick="shareMyDailyActivityToWhatsApp()" class="flex items-center space-x-1 text-xs font-bold bg-whatsapp-base/15 hover:bg-whatsapp-base/25 text-whatsapp-base border border-whatsapp-base/50 p-1.5 sm:px-2.5 sm:py-1.5 rounded-lg transition flex-shrink-0" title="Share My Daily Activity to Group">
+          <i data-lucide="message-circle" class="w-4 h-4"></i>
+          <span class="hidden sm:inline text-[11px] sm:text-xs font-bold">Share</span>
         </button>
 
         <!-- Compact 5W1H Delegation Button -->
@@ -152,15 +149,9 @@
           <span class="tracking-tight text-[11px] sm:text-xs font-black">Parchi</span>
         </button>
 
-        <!-- User / Sign In Button -->
-        <button id="btn-auth-action" onclick="authModalOpen()" class="flex items-center space-x-1 text-xs font-semibold bg-gradient-to-r from-cyan-600 to-cyan-500 hover:from-cyan-500 hover:to-cyan-400 text-slate-950 px-2.5 py-1.5 rounded-lg transition duration-150 shadow-md shadow-cyan-900/40 font-bold flex-shrink-0" title="User Sign In / Switch Profile">
-          <i data-lucide="user-check" class="w-3.5 h-3.5"></i>
-          <span id="btn-auth-text" class="text-[11px] sm:text-xs">Sign In</span>
-        </button>
-
-        <!-- Settings Button (Always Visible) -->
-        <button onclick="toggleDataModal()" title="Data Settings & Backup" class="p-1.5 sm:p-2 rounded-lg bg-navy-850 hover:bg-navy-800 text-slate-300 border border-navy-700 transition flex-shrink-0">
-          <i data-lucide="settings" class="w-3.5 h-3.5 sm:w-4 sm:h-4"></i>
+        <!-- Settings Gear Hub (Contains Sync, Switch Profile [Admin], Sign Out, Exports) -->
+        <button onclick="toggleDataModal()" title="Settings, Cloud Sync & Tools" class="p-1.5 sm:p-2 rounded-lg bg-navy-850 hover:bg-navy-800 text-slate-300 border border-navy-700 transition flex-shrink-0">
+          <i data-lucide="settings" class="w-4 h-4"></i>
         </button>
       </div>
     </div>
@@ -606,7 +597,7 @@
           </div>
           <div>
             <label class="block text-xs font-semibold text-slate-200 mb-1 flex items-center gap-1">
-              <span class="w-2 h-2 rounded-full bg-yellow-300"></span> WHEN (Deadline Time):
+              <span class="w-2 h-2 rounded-full bg-yellow-300"></span> Deadline Time:
             </label>
             <input type="time" id="parchi-when-time" value="18:00" class="w-full bg-navy-950 border border-navy-700 rounded-xl px-3 py-2 text-xs text-white focus:outline-none focus:border-amber-400 cursor-pointer">
           </div>
@@ -653,14 +644,18 @@
 
         <div class="pt-2 flex flex-col gap-2.5">
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-            <button type="button" onclick="sendInstantWhatsAppParchi()" class="w-full py-2.5 bg-gradient-to-r from-emerald-600 to-whatsapp-base hover:from-emerald-500 hover:to-whatsapp-base text-slate-950 font-bold rounded-xl text-xs sm:text-sm transition shadow-lg shadow-emerald-950/50 flex items-center justify-center gap-2">
+            <button type="button" onclick="sendInstantWhatsAppParchi(false)" class="w-full py-2.5 bg-gradient-to-r from-emerald-600 to-whatsapp-base hover:from-emerald-500 hover:to-whatsapp-base text-slate-950 font-bold rounded-xl text-xs sm:text-sm transition shadow-lg shadow-emerald-950/50 flex items-center justify-center gap-2">
               <i data-lucide="message-circle" class="w-4 h-4"></i> Instant WhatsApp
             </button>
 
-            <button type="submit" class="w-full py-2.5 bg-gradient-to-r from-amber-500 to-cyan-400 hover:from-amber-400 hover:to-cyan-300 text-slate-950 font-black rounded-xl text-xs sm:text-sm transition shadow-lg shadow-amber-950/50 flex items-center justify-center gap-2">
-              <i data-lucide="send" class="w-4 h-4"></i> Push To Org Dashboard
+            <button type="button" onclick="sendInstantWhatsAppParchi(true)" class="w-full py-2.5 bg-gradient-to-r from-teal-500 to-emerald-400 hover:from-teal-400 hover:to-emerald-300 text-slate-950 font-bold rounded-xl text-xs sm:text-sm transition shadow-lg shadow-teal-950/50 flex items-center justify-center gap-2">
+              <i data-lucide="users" class="w-4 h-4"></i> Post to Group
             </button>
           </div>
+
+          <button type="submit" class="w-full py-2.5 bg-gradient-to-r from-amber-500 to-cyan-400 hover:from-amber-400 hover:to-cyan-300 text-slate-950 font-black rounded-xl text-xs sm:text-sm transition shadow-lg shadow-amber-950/50 flex items-center justify-center gap-2">
+            <i data-lucide="send" class="w-4 h-4"></i> Push To Org Dashboard
+          </button>
 
           <button type="button" onclick="openOrganisationDashboard()" class="w-full py-2 px-3 bg-navy-850 hover:bg-navy-800 text-cyan-300 hover:text-cyan-200 text-xs font-bold rounded-xl border border-cyan-500/40 transition flex items-center justify-center gap-2">
             <i data-lucide="external-link" class="w-3.5 h-3.5"></i> Take Me To My Dashboard &rarr;
@@ -1090,6 +1085,12 @@
       </div>
 
       <div class="space-y-3">
+        <!-- Live Google Sheets Sync (Moved inside Settings for a clean header) -->
+        <button id="btn-cloud-sync" onclick="syncWithGoogleSheet(true)" class="w-full py-2.5 px-4 bg-navy-850 hover:bg-navy-800 text-white rounded-xl text-xs font-semibold flex items-center justify-between border border-emerald-500/40 transition">
+          <span class="flex items-center gap-2"><i data-lucide="cloud" class="w-4 h-4 text-emerald-400" id="sync-icon"></i> Sync with Google Sheets</span>
+          <span id="sync-status-label" class="text-[10px] text-emerald-300 font-bold">Cloud Synced</span>
+        </button>
+
         <!-- Add to Phone Home Screen Instructions -->
         <button onclick="promptInstallGuide()" class="w-full py-2.5 px-4 bg-gradient-to-r from-amber-500/20 to-cyan-500/20 hover:from-amber-500/30 hover:to-cyan-500/30 text-white rounded-xl text-xs font-semibold flex items-center justify-between border border-amber-500/40 transition">
           <span class="flex items-center gap-2"><i data-lucide="smartphone" class="w-4 h-4 text-amber-400"></i> Add App Icon to Phone</span>
@@ -1102,14 +1103,32 @@
           <span class="text-[10px] text-cyan-300">Update</span>
         </button>
 
+        <!-- Download Personal Activity Excel / CSV -->
+        <button onclick="exportPersonalActivityCSV()" class="w-full py-2.5 px-4 bg-navy-850 hover:bg-navy-800 text-white rounded-xl text-xs font-semibold flex items-center justify-between border border-emerald-500/40 transition">
+          <span class="flex items-center gap-2"><i data-lucide="file-spreadsheet" class="w-4 h-4 text-emerald-400"></i> Download My Activity (.CSV / Excel)</span>
+          <span class="text-[10px] text-emerald-300 font-bold">Export</span>
+        </button>
+
         <!-- Interactive "About AutoPilot Yourself" Button -->
         <button onclick="openAboutModal()" class="w-full py-2.5 px-4 bg-navy-850 hover:bg-navy-800 text-white rounded-xl text-xs font-semibold flex items-center justify-between border border-navy-700 transition">
           <span class="flex items-center gap-2"><i data-lucide="info" class="w-4 h-4 text-amber-400"></i> About AutoPilot Yourself</span>
           <span class="text-[10px] text-amber-300">Read Creed &rarr;</span>
         </button>
 
+        <!-- Sign In / Sign Out Action (Moved inside Settings) -->
+        <button id="btn-auth-action" onclick="toggleDataModal(); authModalOpen();" class="w-full py-2.5 px-4 bg-navy-850 hover:bg-rose-950/50 text-white rounded-xl text-xs font-semibold flex items-center justify-between border border-navy-700 transition">
+          <span class="flex items-center gap-2"><i data-lucide="user-check" class="w-4 h-4 text-cyan-400"></i> <span id="btn-auth-text">Sign In</span></span>
+          <span class="text-[10px] text-slate-400">Account</span>
+        </button>
+
         <!-- Dynamic Admin-Only Controls Section (Visible in Settings if logged in as Ashish Mittal) -->
         <div id="settings-admin-controls" class="hidden space-y-3 pt-2 border-t border-navy-800">
+          <!-- Admin-Only Switch Profile Button -->
+          <button onclick="toggleDataModal(); openAdminQuickSwitch();" class="w-full py-2.5 px-4 bg-amber-500/15 hover:bg-amber-500/25 text-amber-300 rounded-xl text-xs font-bold flex items-center justify-between border border-amber-500/50 transition">
+            <span class="flex items-center gap-2"><i data-lucide="users" class="w-4 h-4 text-amber-400"></i> Switch Profile (Admin Only)</span>
+            <span class="text-[10px] text-amber-300 font-extrabold">👑 Roster</span>
+          </button>
+
           <div class="bg-navy-950 p-3 rounded-xl border border-emerald-500/40 shadow-inner">
             <div class="flex items-center justify-between mb-1">
               <label class="text-[11px] font-bold text-emerald-300 flex items-center gap-1.5">
@@ -1242,7 +1261,7 @@
     ];
 
     const BASE_DAILY_HABITS = [
-      { id: 'd_early', title: '1 hr early rising up', icon: '⏰', desc: 'Awaken 60 minutes earlier than normal routine' },
+      { id: 'd_early', title: '1 hr early rising up', icon: '⏰', desc: 'Awaken 60 minutes earlier than normal routine (Locks after 8:00 AM)', cutoffHour: 8 },
       { id: 'd_meditation', title: 'Meditation', icon: '🧘', desc: 'Mindfulness & breathwork session', hasGratitudeInput: true },
       { id: 'd_physical', title: 'Physical activity and time devoted', icon: '🏃', desc: 'Workout, badminton, gym, walk or sports', hasCustomInput: true },
       { id: 'd_book', title: 'Read book (per-user editable)', icon: '📖', desc: 'Read active book pages today', isBookHabit: true },
@@ -1964,7 +1983,7 @@
         document.getElementById('nav-user-avatar').innerText = user.name.charAt(0).toUpperCase();
         const score = getUserTotalScore(user.id, 'week').totalPts;
         document.getElementById('nav-user-score').innerText = `${score} pts`;
-        authBtnText.innerText = 'Switch Profile';
+        if (authBtnText) authBtnText.innerText = isAdmin ? 'Account / Sign Out' : 'Sign Out';
 
         if (isAdmin) {
           roleBadge.className = 'text-[10px] font-extrabold uppercase px-1.5 py-0.5 rounded bg-amber-500/20 text-amber-300 border border-amber-500/40';
@@ -2038,11 +2057,19 @@
 
       appState.dailyHabits.forEach((habit) => {
         const isChecked = checkedHabits.includes(habit.id);
+        const now = new Date();
+        const todayStr = formatLocalDate(now);
+        const isToday = (dateStr === todayStr);
+        const isPastCutoff = !!(habit.cutoffHour && isToday && now.getHours() >= habit.cutoffHour);
+        const isHardLocked = isPastCutoff && !isChecked && !isUserAdmin(user);
+
         const card = document.createElement('div');
         card.className = `p-3.5 rounded-xl border transition-all ${
           isChecked 
             ? 'bg-navy-950/90 border-cyan-500/60 shadow-lg shadow-cyan-950/40' 
-            : 'bg-navy-950/50 border-navy-800 hover:border-navy-700'
+            : isHardLocked
+              ? 'bg-navy-950/30 border-rose-900/60 opacity-75'
+              : 'bg-navy-950/50 border-navy-800 hover:border-navy-700'
         }`;
 
         let extraContent = '';
@@ -2102,18 +2129,26 @@
 
         card.innerHTML = `
           <div class="flex items-center justify-between">
-            <div class="flex items-center space-x-3 cursor-pointer flex-grow" onclick="toggleDailyHabit('${habit.id}')">
-              <div class="w-7 h-7 rounded-lg flex items-center justify-center text-sm ${isChecked ? 'bg-cyan-500 text-slate-950 font-black' : 'bg-navy-900 text-slate-400 border border-navy-700'}">
-                ${isChecked ? '<i data-lucide="check" class="w-4 h-4"></i>' : habit.icon || '▫️'}
+            <div class="flex items-center space-x-3 ${isHardLocked ? 'cursor-not-allowed' : 'cursor-pointer'} flex-grow" onclick="toggleDailyHabit('${habit.id}')">
+              <div class="w-7 h-7 rounded-lg flex items-center justify-center text-sm ${
+                isChecked 
+                  ? 'bg-cyan-500 text-slate-950 font-black' 
+                  : isHardLocked 
+                    ? 'bg-rose-950/60 text-rose-400 border border-rose-700/50'
+                    : 'bg-navy-900 text-slate-400 border border-navy-700'
+              }">
+                ${isChecked ? '<i data-lucide="check" class="w-4 h-4"></i>' : isHardLocked ? '<i data-lucide="lock" class="w-3.5 h-3.5"></i>' : habit.icon || '▫️'}
               </div>
               <div>
-                <span class="text-sm font-semibold ${isChecked ? 'text-cyan-300 line-through opacity-90' : 'text-slate-200'}">
+                <span class="text-sm font-semibold ${isChecked ? 'text-cyan-300 line-through opacity-90' : isHardLocked ? 'text-slate-400' : 'text-slate-200'}">
                   ${habit.title}
                 </span>
+                ${isHardLocked ? `<span class="ml-1.5 text-[9px] font-bold uppercase px-1.5 py-0.5 rounded bg-rose-500/20 text-rose-300 border border-rose-500/40">Locked after ${habit.cutoffHour}:00 AM</span>` : ''}
+                ${isPastCutoff && isUserAdmin(user) && !isChecked ? `<span class="ml-1.5 text-[9px] font-bold uppercase px-1.5 py-0.5 rounded bg-amber-500/20 text-amber-300 border border-amber-500/40">Admin Override</span>` : ''}
                 <p class="text-[11px] text-slate-400">${habit.desc || ''}</p>
               </div>
             </div>
-            <span class="text-xs font-bold ${isChecked ? 'text-cyan-400' : 'text-slate-500'} ml-2">+10 pts</span>
+            <span class="text-xs font-bold ${isChecked ? 'text-cyan-400' : isHardLocked ? 'text-rose-400/70' : 'text-slate-500'} ml-2">${isHardLocked ? 'Locked' : '+10 pts'}</span>
           </div>
           ${extraContent}
         `;
@@ -2130,8 +2165,20 @@
       const key = `${user.id}_${appState.selectedDate}`;
       if (!appState.logs[key]) appState.logs[key] = [];
 
+      const habitObj = appState.dailyHabits.find(h => h.id === habitId);
       const idx = appState.logs[key].indexOf(habitId);
       const isChecking = (idx === -1);
+
+      // Option B Hard Lock enforcement for morning routines
+      if (isChecking && habitObj && habitObj.cutoffHour) {
+        const now = new Date();
+        const todayStr = formatLocalDate(now);
+        if (appState.selectedDate === todayStr && now.getHours() >= habitObj.cutoffHour && !isUserAdmin(user)) {
+          showToast(`⏰ Morning routine locked after ${habitObj.cutoffHour}:00 AM! Try again tomorrow.`, 'lock');
+          return;
+        }
+      }
+
       if (isChecking) {
         appState.logs[key].push(habitId);
       } else {
@@ -2142,7 +2189,7 @@
       renderApp();
 
       if (isChecking) {
-        const habitObj = appState.dailyHabits.find(h => h.id === habitId) || { title: habitId };
+        const hTitle = habitObj ? habitObj.title : habitId;
         
         let detailText = 'Daily check-in';
         if (habitId === 'd_meditation') {
@@ -2151,7 +2198,7 @@
           if (grat) detailText = `Gratitude & Affirmation: ${grat.substring(0, 100)}`;
         }
 
-        sendHabitToCloud(user.name, appState.selectedDate, habitId, habitObj.title, 10, detailText);
+        sendHabitToCloud(user.name, appState.selectedDate, habitId, hTitle, 10, detailText);
 
         if (appState.logs[key].length === appState.dailyHabits.length) {
           triggerConfettiCelebration();
@@ -2387,30 +2434,37 @@
       saveState();
     }
 
-    /* -------------------------------------------------------------
-       5W1H EXECUTIVE PARCHI / DELEGATION ENGINE
-    -------------------------------------------------------------- */
-    function openParchiModal() {
-      if (!appState.currentUser) {
-        authModalOpen();
+    function renderRecentParchis() {
+      const container = document.getElementById('parchi-recent-container');
+      const countTag = document.getElementById('parchi-count-tag');
+      const list = document.getElementById('parchi-recent-list');
+      if (!container || !countTag || !list) return;
+
+      const parchis = appState.parchis || [];
+      if (parchis.length === 0) {
+        container.classList.add('hidden');
         return;
       }
-      const modal = document.getElementById('parchi-modal');
-      const form = document.getElementById('parchi-form');
-      form.reset();
 
-      const tomorrow = new Date();
-      tomorrow.setDate(tomorrow.getDate() + 1);
-      document.getElementById('parchi-when-date').value = formatLocalDate(tomorrow);
-      document.getElementById('parchi-when-time').value = '18:00';
+      container.classList.remove('hidden');
+      countTag.innerText = `${parchis.length} pushed`;
+      list.innerHTML = '';
 
-      renderRecentParchis();
-      modal.classList.remove('hidden');
-      lucide.createIcons();
-    }
-
-    function closeParchiModal() {
-      document.getElementById('parchi-modal').classList.add('hidden');
+      [...parchis].reverse().slice(0, 5).forEach(p => {
+        const item = document.createElement('div');
+        item.className = 'flex items-center justify-between bg-navy-950/70 px-2.5 py-1.5 rounded-lg border border-navy-800';
+        item.innerHTML = `
+          <div class="truncate pr-2">
+            <span class="font-bold text-amber-300">${p.parchiId || 'PARCHI'}</span>
+            <span class="text-slate-300"> &bull; ${p.who}: </span>
+            <span class="text-slate-400">${p.what}</span>
+          </div>
+          <button type="button" onclick="shareParchi('${p.id}')" class="text-[10px] font-bold text-cyan-300 hover:text-cyan-200 flex-shrink-0 underline">
+            Copy
+          </button>
+        `;
+        list.appendChild(item);
+      });
     }
 
     function generateParchiWhatsAppText(p) {
@@ -2430,7 +2484,87 @@ ${p.how}
 _Please confirm receipt with a quick reply once reviewed._ 🙏`;
     }
 
-    function sendInstantWhatsAppParchi() {
+    function handleParchiSubmit(e) {
+      e.preventDefault();
+      if (!appState.currentUser) {
+        authModalOpen();
+        return;
+      }
+
+      const who = document.getElementById('parchi-who').value.trim();
+      const what = document.getElementById('parchi-what').value.trim();
+      const whenDate = document.getElementById('parchi-when-date').value;
+      const whenTime = document.getElementById('parchi-when-time').value;
+      const where = document.getElementById('parchi-where').value.trim();
+      const why = document.getElementById('parchi-why').value.trim();
+      const how = document.getElementById('parchi-how').value.trim();
+      const priority = document.getElementById('parchi-priority').value;
+      const mobile = document.getElementById('parchi-mobile').value.trim();
+      const autoSaveContact = document.getElementById('parchi-auto-save-contact').checked;
+
+      if (!who || !what) {
+        showToast('Please fill in WHO and WHAT before pushing the Parchi', 'alert-circle');
+        return;
+      }
+
+      if (autoSaveContact && who) {
+        if (!appState.teamContacts) appState.teamContacts = [];
+        const cleanDigits = mobile.replace(/\D/g, '');
+        const exists = appState.teamContacts.some(c =>
+          c.name.toLowerCase() === who.toLowerCase() ||
+          (cleanDigits && c.mobile && c.mobile.replace(/\D/g, '') === cleanDigits)
+        );
+        if (!exists) {
+          const newContact = {
+            id: 'tc_' + Date.now(),
+            addedBy: appState.currentUser.name,
+            name: who,
+            mobile,
+            dept: where || 'General'
+          };
+          appState.teamContacts.push(newContact);
+          sendTeamContactToCloud(newContact);
+          renderTeamContactsDropdown();
+        }
+      }
+
+      const parchiNumber = 1001 + (appState.parchis ? appState.parchis.length : 0);
+      const parchiId = `PARCHI-${parchiNumber}`;
+
+      const newParchi = {
+        id: 'p_' + Date.now(),
+        parchiId,
+        creatorId: appState.currentUser.id,
+        creatorName: appState.currentUser.name,
+        who,
+        what,
+        when: `${whenDate || 'Immediate'} ${whenTime || ''}`.trim(),
+        where: where || 'Head Office / Operations',
+        why: why || 'Strategic Priority',
+        how: how || 'Follow standard execution guidelines.',
+        priority,
+        mobile,
+        createdAt: new Date().toISOString()
+      };
+
+      if (!appState.parchis) appState.parchis = [];
+      appState.parchis.push(newParchi);
+      saveState();
+
+      sendParchiToCloud(newParchi);
+
+      renderRecentParchis();
+      showToast(`✅ ${parchiId} created & pushed to Organisation Dashboard!`, 'send');
+      triggerConfettiCelebration();
+
+      document.getElementById('parchi-form').reset();
+      const tomorrow = new Date();
+      tomorrow.setDate(tomorrow.getDate() + 1);
+      document.getElementById('parchi-when-date').value = formatLocalDate(tomorrow);
+      document.getElementById('parchi-when-time').value = '18:00';
+    }
+
+    function sendInstantWhatsAppParchi(forceGroup = false) {
       const who = document.getElementById('parchi-who').value.trim();
       const what = document.getElementById('parchi-what').value.trim();
       const whenDate = document.getElementById('parchi-when-date').value;
@@ -2466,153 +2600,15 @@ _Please confirm receipt with a quick reply once reviewed._ 🙏`;
       const cleanDigits = mobileInput.replace(/\D/g, '');
       let waUrl = '';
 
-      if (cleanDigits.length >= 10) {
+      if (!forceGroup && cleanDigits.length >= 10) {
         const fullPhone = cleanDigits.length === 10 ? `91${cleanDigits}` : cleanDigits;
         waUrl = `https://api.whatsapp.com/send?phone=${fullPhone}&text=${encodedMsg}`;
+        showToast(`Opening WhatsApp for ${who}...`, 'message-circle');
       } else {
         waUrl = `https://api.whatsapp.com/send?text=${encodedMsg}`;
+        showToast(forceGroup ? 'Opening WhatsApp — select your group to post!' : `Opening WhatsApp for ${who}...`, 'users');
       }
 
-      window.open(waUrl, '_blank');
-      showToast(`Opening WhatsApp for ${who}...`, 'message-circle');
-    }
-
-    function openOrganisationDashboard() {
-      const userDashboardUrl = (appState.currentUser && appState.currentUser.dashboardUrl) 
-        ? appState.currentUser.dashboardUrl 
-        : localStorage.getItem('SN_ORGANISATION_DASHBOARD_URL');
-
-      if (userDashboardUrl) {
-        window.open(userDashboardUrl, '_blank');
-      } else {
-        const enteredUrl = prompt(
-          `🔗 Organisation Dashboard Bridge\n\nEnter the URL for your company's Organisation Dashboard / ERP / FMS sheet:\n(e.g., https://yourcompany.fms-portal.com or Google Sheet URL)`, 
-          'https://sheets.google.com'
-        );
-        if (enteredUrl) {
-          localStorage.setItem('SN_ORGANISATION_DASHBOARD_URL', enteredUrl.trim());
-          if (appState.currentUser) {
-            appState.currentUser.dashboardUrl = enteredUrl.trim();
-            saveState();
-          }
-          window.open(enteredUrl.trim(), '_blank');
-          showToast('Dashboard linked successfully!', 'external-link');
-        }
-      }
-    }
-
-    function renderRecentParchis() {
-      const container = document.getElementById('parchi-recent-container');
-      const list = document.getElementById('parchi-recent-list');
-      const countTag = document.getElementById('parchi-count-tag');
-      if (!container || !list) return;
-
-      const userParchis = (appState.parchis || []).filter(p => p.creatorId === (appState.currentUser ? appState.currentUser.id : ''));
-      if (userParchis.length === 0) {
-        container.classList.add('hidden');
-        return;
-      }
-
-      container.classList.remove('hidden');
-      countTag.innerText = `${userParchis.length} pushed`;
-      list.innerHTML = '';
-
-      userParchis.slice(-3).reverse().forEach(p => {
-        const item = document.createElement('div');
-        item.className = 'flex items-center justify-between p-1.5 bg-navy-950/80 rounded border border-navy-800 text-[11px]';
-        item.innerHTML = `
-          <div class="truncate max-w-[280px]">
-            <span class="text-amber-400 font-bold">${p.parchiId}:</span>
-            <span class="text-slate-200 font-semibold">${p.who}</span> &bull; 
-            <span class="text-slate-400">${p.what}</span>
-          </div>
-          <div class="flex items-center space-x-2">
-            <button onclick="shareParchiWhatsAppDirect('${p.id}')" title="Send via WhatsApp" class="text-emerald-400 hover:text-emerald-300 font-bold text-[10px]">WA 💬</button>
-            <button onclick="shareParchi('${p.id}')" title="Copy Text" class="text-cyan-400 hover:text-cyan-300 font-bold text-[10px]">Copy</button>
-          </div>
-        `;
-        list.appendChild(item);
-      });
-    }
-
-    function handleParchiSubmit(e) {
-      e.preventDefault();
-      if (!appState.currentUser) return;
-
-      const who = document.getElementById('parchi-who').value.trim();
-      const what = document.getElementById('parchi-what').value.trim();
-      const whenDate = document.getElementById('parchi-when-date').value;
-      const whenTime = document.getElementById('parchi-when-time').value;
-      const where = document.getElementById('parchi-where').value.trim();
-      const why = document.getElementById('parchi-why').value.trim();
-      const how = document.getElementById('parchi-how').value.trim();
-      const priority = document.getElementById('parchi-priority').value;
-      const mobile = document.getElementById('parchi-mobile').value.trim();
-      const shouldSaveContact = document.getElementById('parchi-auto-save-contact').checked;
-
-      // Automatically remember contact if box was ticked
-      if (shouldSaveContact && who) {
-        const existing = (appState.teamContacts || []).find(c => c.name.toLowerCase() === who.toLowerCase());
-        if (!existing) {
-          const autoContact = {
-            id: 'tc_' + Date.now(),
-            addedBy: appState.currentUser ? appState.currentUser.name : 'Director',
-            name: who,
-            mobile: mobile,
-            dept: where || 'General'
-          };
-          if (!appState.teamContacts) appState.teamContacts = [];
-          appState.teamContacts.push(autoContact);
-          saveState();
-          sendTeamContactToCloud(autoContact);
-        }
-      }
-
-      const parchiNumber = 1001 + (appState.parchis ? appState.parchis.length : 0);
-      const parchiId = `PARCHI-${parchiNumber}`;
-
-      const newParchi = {
-        id: 'parchi_' + Date.now(),
-        parchiId: parchiId,
-        creatorId: appState.currentUser.id,
-        creatorName: appState.currentUser.name,
-        who,
-        what,
-        when: `${whenDate} ${whenTime}`,
-        whenDate,
-        whenTime,
-        where,
-        why,
-        how,
-        priority,
-        mobile,
-        createdAt: new Date().toISOString(),
-        status: 'Pushed to Organisation Dashboard'
-      };
-
-      if (!appState.parchis) appState.parchis = [];
-      appState.parchis.push(newParchi);
-      saveState();
-
-      sendParchiToCloud(newParchi);
-
-      closeParchiModal();
-      triggerConfettiCelebration();
-      showToast(`🚀 ${parchiId} pushed to Organisation Dashboard for ${who}!`, 'send');
-    }
-
-    function shareParchiWhatsAppDirect(id) {
-      const p = (appState.parchis || []).find(item => item.id === id);
-      if (!p) return;
-      const text = generateParchiWhatsAppText(p);
-      const cleanDigits = (p.mobile || '').replace(/\D/g, '');
-      let waUrl = '';
-      if (cleanDigits.length >= 10) {
-        const fullPhone = cleanDigits.length === 10 ? `91${cleanDigits}` : cleanDigits;
-        waUrl = `https://api.whatsapp.com/send?phone=${fullPhone}&text=${encodeURIComponent(text)}`;
-      } else {
-        waUrl = `https://api.whatsapp.com/send?text=${encodeURIComponent(text)}`;
-      }
       window.open(waUrl, '_blank');
     }
 
@@ -3378,17 +3374,26 @@ _“Small disciplines repeated with consistency every day lead to great achievem
       if (state === 'syncing') {
         icon.setAttribute('data-lucide', 'loader-2');
         icon.className = 'w-4 h-4 text-amber-400 animate-spin';
-        text.className = 'hidden md:inline text-amber-300 text-[11px]';
+        text.className = 'text-[10px] text-amber-300 font-bold';
       } else if (state === 'synced') {
         icon.setAttribute('data-lucide', 'cloud-check');
         icon.className = 'w-4 h-4 text-emerald-400';
-        text.className = 'hidden md:inline text-emerald-300 text-[11px]';
+        text.className = 'text-[10px] text-emerald-300 font-bold';
       } else {
         icon.setAttribute('data-lucide', 'cloud-off');
         icon.className = 'w-4 h-4 text-slate-400';
-        text.className = 'hidden md:inline text-slate-400 text-[11px]';
+        text.className = 'text-[10px] text-slate-400 font-bold';
       }
       lucide.createIcons();
+    }
+
+    function openAdminQuickSwitch() {
+      if (!isUserAdmin(appState.currentUser)) {
+        showToast('Switch Profile is restricted to Admin (Ashish Mittal)', 'lock');
+        return;
+      }
+      authModalOpen();
+      setAuthTab('quick');
     }
 
     function handleAuthSubmit(e) {
@@ -3628,6 +3633,109 @@ _“Small disciplines repeated with consistency every day lead to great achievem
       a.click();
       a.remove();
       showToast('Backup JSON exported!', 'download');
+    }
+
+    function shareMyDailyActivityToWhatsApp() {
+      if (!appState.currentUser) {
+        authModalOpen();
+        return;
+      }
+      const user = appState.currentUser;
+      const dateStr = appState.selectedDate;
+      const key = `${user.id}_${dateStr}`;
+      const checkedHabits = appState.logs[key] || [];
+      const dailyScore = getDailyScore(user.id, dateStr);
+      const streak = calculateStreak(user.id);
+
+      const actData = (appState.physicalActivityData && appState.physicalActivityData[key]) || {};
+      const gratText = (appState.gratitudeData && appState.gratitudeData[key]) || '';
+
+      let lines = [
+        `⚡ *${user.name}'s AutoPilot Check-in*`,
+        `📅 *Date:* ${dateStr}`,
+        `━━━━━━━━━━━━━━━━━━━━━━━━━`
+      ];
+
+      appState.dailyHabits.forEach(h => {
+        const done = checkedHabits.includes(h.id);
+        let extra = '';
+        if (done && h.id === 'd_physical' && (actData.type || actData.duration)) {
+          extra = ` (${[actData.type, actData.duration].filter(Boolean).join(' - ')})`;
+        } else if (done && h.id === 'd_book' && user.currentBook) {
+          extra = ` (${user.currentBook})`;
+        } else if (done && h.id === 'd_meditation' && gratText) {
+          extra = ` (Gratitude logged ✨)`;
+        }
+        lines.push(`${done ? '✅' : '⬜'} ${h.title}${extra}`);
+      });
+
+      const isSweep = checkedHabits.length > 0 && checkedHabits.length === appState.dailyHabits.length;
+      lines.push(`━━━━━━━━━━━━━━━━━━━━━━━━━`);
+      lines.push(`🔥 *Streak:* ${streak} days | *Score:* ${dailyScore} pts${isSweep ? ' (Clean Sweep! ⚡)' : ''}`);
+      lines.push(`_AutoPilot Yourself. You Are the 🔑_`);
+
+      const encoded = encodeURIComponent(lines.join('\n'));
+      window.open(`https://api.whatsapp.com/send?text=${encoded}`, '_blank');
+      showToast('Opening WhatsApp — select your common group to share!', 'share-2');
+    }
+
+    function exportPersonalActivityCSV() {
+      if (!appState.currentUser) {
+        authModalOpen();
+        return;
+      }
+      const user = appState.currentUser;
+      const prefix = `${user.id}_`;
+      const datesSet = new Set();
+
+      Object.keys(appState.logs || {}).forEach(k => {
+        if (k.startsWith(prefix)) datesSet.add(k.replace(prefix, ''));
+      });
+      Object.keys(appState.gratitudeData || {}).forEach(k => {
+        if (k.startsWith(prefix)) datesSet.add(k.replace(prefix, ''));
+      });
+      Object.keys(appState.physicalActivityData || {}).forEach(k => {
+        if (k.startsWith(prefix)) datesSet.add(k.replace(prefix, ''));
+      });
+
+      const sortedDates = Array.from(datesSet).sort().reverse();
+      const esc = (val) => `"${String(val || '').replace(/"/g, '""')}"`;
+
+      const headers = ['Date', 'Completed Habits', 'Count', 'Daily Score (pts)', 'Physical Activity', 'Duration', 'Gratitude & Affirmations', 'Active Book'];
+      const rows = [headers.join(',')];
+
+      sortedDates.forEach(d => {
+        const key = `${user.id}_${d}`;
+        const checkedIds = appState.logs[key] || [];
+        const habitNames = checkedIds.map(id => {
+          const found = appState.dailyHabits.find(h => h.id === id);
+          return found ? found.title : id;
+        }).join('; ');
+        const score = getDailyScore(user.id, d);
+        const act = (appState.physicalActivityData && appState.physicalActivityData[key]) || {};
+        const grat = (appState.gratitudeData && appState.gratitudeData[key]) || '';
+        const book = user.currentBook || '';
+
+        rows.push([
+          esc(d),
+          esc(habitNames),
+          checkedIds.length,
+          score,
+          esc(act.type || ''),
+          esc(act.duration || ''),
+          esc(grat),
+          esc(book)
+        ].join(','));
+      });
+
+      const csvContent = 'data:text/csv;charset=utf-8,' + encodeURIComponent(rows.join('\n'));
+      const a = document.createElement('a');
+      a.setAttribute('href', csvContent);
+      a.setAttribute('download', `${user.name.replace(/\s+/g, '_')}_AutoPilot_Activity_${formatLocalDate(new Date())}.csv`);
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      showToast('Your personal activity Excel/CSV downloaded!', 'file-spreadsheet');
     }
 
     function importDataJSON(event) {
